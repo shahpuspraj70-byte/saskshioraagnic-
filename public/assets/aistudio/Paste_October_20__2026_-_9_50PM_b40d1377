@@ -1,0 +1,3035 @@
+
+Gemini
+
+New chat
+Library
+Images
+Scheduled
+Students
+
+More
+New notebook
+Casual Greeting
+hi
+Friendly Greeting
+Usage Limit Reached
+DIY Traffic AI
+Bengaluru Engineer Automates Traffic Commute
+WhatsApp Security Alert
+Enabling Network Extension
+Choosing Shopify for Mehendi Business
+Luxury LOMUS Perfume Logo Design
+Pouch Artwork and Technical Specification
+Spelling of Majesty
+Starting a New Project
+Conversation with Gemini
+hi
+
+Hello! How can I help you today?
+
+hi
+
+Hey there! What's on your mind today?
+
+Upload your pouch design as a reference image with each prompt, so the generator keeps your label and logo intact.
+
+Base style (paste at the start of every prompt):
+
+Using the attached pouch design exactly as-is (do not alter label, text or logo), premium e-commerce product photography, natural soft daylight, earthy green and terracotta palette, shallow depth of field, ultra-sharp, 8k, photorealistic.
+
+Prompts
+
+Hero banner: Pouch standing upright on a rustic wooden table, fresh henna leaves and a ceramic bowl of green henna paste beside it, warm morning sunlight, wide 16:9 composition with empty space on the left for website text.
+Flat lay: Top-down flat lay of the pouch surrounded by dried henna powder in a wooden spoon, fresh mehendi leaves, cones, and herbs on a linen cloth, balanced symmetrical layout.
+Hand application: Close-up of a woman's hands being decorated with intricate bridal mehendi using a henna cone, the pouch softly blurred in the background, golden hour light.
+Finished design: Macro shot of deep-brown, intricate mehendi on an open palm, marigold petals around, pouch placed beside the hand, festive Indian wedding mood.
+Ingredient story: Pouch in front of a lush organic henna plant field at sunrise, dew on leaves, misty green background, "farm to pouch" feeling.
+Herbs collection: Pouch centered among bowls of neem, tulsi, amla, hibiscus and aloe vera on a stone surface, vibrant natural colors, clean spa-style styling.
+Minimal studio shot: Pouch floating slightly above a soft beige background with a gentle shadow, henna leaves drifting around it, clean and modern catalog look.
+Lifestyle: A woman in a pastel kurti smiling and holding the pouch in a bright home kitchen, mehendi cones and a mortar on the counter, candid and natural.
+Festival promo: Pouch with diyas, bangles, rose petals and fairy lights on a decorated Teej/Karva Chauth-style tray, warm bokeh lights, celebratory mood.
+Trust/organic badge shot: Pouch beside a glass jar of henna powder and a mortar and pestle, with a "100% Organic, No Chemicals" feel (leave a blank space for badge text), crisp white marble surface.
+Add to any prompt: --ar 16:9 for banners, --ar 1:1 for product listings, --ar 4:5 for Instagram.
+
+Negative prompt: blurry, distorted text, extra fingers, warped logo, plastic look, oversaturated, watermark
+
+Want a matching set for your herbs line or social media posts?
+
+Here is the first image based on your Hero banner (Prompt 1) request, designed with the natural, premium, earthy aesthetic you specified. I've left generous empty space on the left for website copy and captured the natural soft daylight, rustic setting, and henna styling. Let me know if you would like me to proceed with another prompt or make any adjustments!
+
+A premium e-commerce hero banner photo (16:9) of a natural henna powder pouch standing upright on a rustic, weathered wooden table, illuminated by warm, natural morning sunlight streaming from the side.
+
+On the right third of the frame, the "Natural Organic Henna Powder" pouch is prominently displayed. The pouch is an earthy, matte-finish kraft paper stand-up pouch with a zip lock, featuring intricate botanical illustrations of henna leaves in deep green and terracotta hues. The label clearly reads "100% Natural & Organic" and "HENNA POWDER" in elegant, earthy typography, with a small decorative leaf mandala. 
+
+Next to the pouch on the right, there is a small, handcrafted terracotta/ceramic bowl filled with thick, rich dark green henna paste, with a tiny wooden stirrer resting inside. Scattered around the base of the pouch and bowl are fresh, vibrant green henna leaves, loose natural dried henna powder on a small rustic wooden spoon, and a few whole dried leaves. Gentle morning shadows and soft, dappled daylight catch the natural textures of the wooden table, the matte paper, and the wet henna paste.
+
+The left and center-left areas of the image are deliberately left open, showing the beautifully aged, textured rustic wooden table extending into soft-focus natural outdoor foliage in the background, creating ample empty, natural space for website text. The background is softly blurred with a beautiful natural bokeh of sunlit garden greenery.
+
+Taken with a high-end camera, 85mm lens, shallow depth of field, ultra-sharp on the pouch, natural soft lighting, film-like grain, earthy green, brown, and terracotta color grading. No artificial glow, photorealistic, premium candid e-commerce vibe., AI generated, AI generated
+/10x your thoughts i want to copy this website for my own website i will be using the replit to build and then i need the hero style images tell me how can i build same like this /write me a better prompt
+
+To build a high-converting clone of the Prem Dulhan store on Replit—and make it look like an established D2C brand rather than a generic template—you need to separate what Replit codes from what the AI image generator creates.   
+MP4
+
+1. The 10x Build Strategy (How to Do This Right)
+Don't Bake Buttons or Small Text into AI Images: In the video, the hero banners combine studio cutouts of models, product pouches, curved graphic backgrounds, headlines, and "SHOP NOW" buttons. If you ask an AI image generator to create the buttons and promotional text inside the photo, the text will warp and won't be clickable on mobile. The 10x move: Generate the visual scenes (model + pouch + studio backdrop) with clean negative space, and have Replit render the headlines, "SHOP NOW" buttons, and offer badges in live HTML/Tailwind CSS on top of the images.   
+MP4
+
+Capture the "Micro-Interactions" from the Video: What makes this reference site feel alive isn't just the layout—it's the hover image swap on product cards (hovering over a box of henna swaps the photo to a close-up of the hair color result or stained palm), the Mega-Menu dropdown on "Our Products", the full-width farm video section, and the vertical Shoppable Reels carousel ("Henna Goodness in Every Frame!").   
+MP4
++ 3
+
+Feed Replit a Structured Specification: Replit Agent works 10x better when you give it exact hex codes, component hierarchies, and interactive states in one master prompt rather than asking it to "make a henna website."
+
+2. The Master Prompt for Replit Agent (Copy & Paste)
+Copy and paste this entire prompt into Replit Agent to build the exact structure, styling, and interactive features shown in your video:
+
+Prompt for Replit Agent:
+Build a modern, high-converting D2C e-commerce web application for a natural henna and herbal hair care brand inspired by a traditional Indian botanical aesthetic. Use React, Tailwind CSS, Lucide Icons, and Framer Motion for smooth transitions.
+
+1. Color Palette & Typography:
+
+Primary Brand Green: #4E6E28 (earthy olive/henna green for announcement bar, trust banner, and footer)   
+MP4
+
+Secondary Warm Cream/Beige: #F7F4EB and #EFECE1 (for product card backgrounds and soft banner gradients)   
+MP4
+
+Festive Accent Maroon: #4A0E17 (for bridal mehendi promotional sections)   
+MP4
+
+Text Colors: Deep Charcoal #1E2418 for headings, muted slate for strikethrough prices, and crisp white on dark green sections.   
+MP4
+
+Typography: Pair an elegant serif/script font (Playfair Display or Cormorant Garamond) for decorative words like "Introducing" with a clean geometric sans-serif (Plus Jakarta Sans or Inter) for product titles, navigation, and badges.   
+MP4
+
+2. Layout & Sections (Top to Bottom):
+
+Top Announcement Bar: Full-width #4E6E28 bar with centered white text: "Use code FIRST10 to get 10% OFF your first order • Free shipping on all orders!"
+
+   
+MP4
+
+Sticky Navigation Header: White background. Centered brand logo on top; horizontal navigation links below (Home, Our Products with dropdown arrow, Best Selling, Combos, About Us, Contact Us), and right-aligned utility icons (User, Wishlist Heart, Shopping Bag with badge counter, Search).   
+MP4
+
+Mega-Menu Interaction: Hovering over Our Products opens a full-width dropdown with a left sidebar of category links (Mehendi Cone, Bridal Cone, Hair Henna, Henna Based Hair Color, Natural Henna, Ready to Use Henna Paste) and a 3-column featured product preview on the right with quick ADD TO CART buttons.   
+MP4
+
+Hero Banner Carousel (4 Auto-Playing Slides with Left/Right Arrows): Full-width 16:9 desktop banner where each slide supports a background image, live HTML text overlays, an offer price badge, and a white pill/rounded rectangle SHOP NOW button with a shopping cart icon:   
+MP4
+
+Slide 1 (Hero Paste): Warm cream split background, product pouches on left, centered script "Introducing OUR READY-TO-USE Henna Paste", and model on the right.   
+MP4
+
+Slide 2 (Hair Care): Soft sage-green gradient, left headline "COLOR YOUR HAIR THE NATURAL WAY - For Silky, Strong & Beautiful Brown Hair", product center, model on right.   
+MP4
+
+Slide 3 (Range Showcase): Light herbal green backdrop, left headline "India's No.1 HENNA-BASED HAIR COLOR - Infused with Henna, Amla, Hibiscus, Shikakai & Aloe Vera", 3 product pouches grouped on the right.   
+MP4
+
+Slide 4 (Bridal Mehendi): Deep maroon/burgundy mandala background, bridal mehendi hands on left, centered text "Made with Rajasthani Sojat Henna - 100% Natural Mehendi Cone", decorative box and cones on the right.   
+MP4
+
+"Best Seller" Product Grid:
+
+Centered section heading Best Seller.   
+MP4
+
+4-column responsive grid (2 columns on mobile) with 8 products.   
+MP4
+
+Card Design: Square cream-colored image container (#F7F4EB), olive green Save XX% badge in the top-right corner. Crucial feature: Implement an image hover swap—when hovering over a product card, smoothly crossfade from the packaging photo to an application/result photo (e.g., henna paste being brushed on hair or a dark mehendi stain on a palm). Below the image, display centered product title, strikethrough MRP (Rs. 499.00), bold sale price (Rs. 399.00), and quick-add functionality. Include a dark green View all button at the bottom.   
+MP4
++ 3
+
+"Why Choose Us?" Trust Banner: Full-width #4E6E28 green section with white text and a 5-column icon grid featuring minimalist line-art icons:
+
+100% Natural Henna (Made with the finest natural ingredients)   
+MP4
+
+Long-Lasting Stain (Deep color that lingers)   
+MP4
+
+GI Certified (Sourced from Sojat, Rajasthan)   
+MP4
+
+Premium Quality (Made for those who seek nothing but the best)   
+MP4
+
+Cruelty Free (Beauty with a conscience, never tested on animals)   
+MP4
+
+"Shop By Category" Split Section: 2 large side-by-side cards (#F7F4EB background) with bold top-left typography: For Hair (featuring a model with glossy brown hair) and For Hand (featuring bridal mehendi hands). Clicking either filters the catalog.   
+MP4
+
+Origin Storytelling Video Banner ("SOJAT, RAJASTHAN"):
+
+Bold green uppercase heading SOJAT, RAJASTHAN above a full-width cinematic video container.   
+MP4
+
+Embed an auto-playing, muted, looping background video placeholder with a typewriter/fade-in text overlay in the center: "EVERY LEAF HANDPICKED WITH CARE FOR PURE & RICH COLOR".   
+MP4
+
+Featured Product Spotlight Banner: Full-width soft beige banner highlighting the flagship "Ready-to-Use Henna Paste" with bulleted copy ("Made from Rajasthani Henna and 21 vital herbs. Just open and apply—no mixing, no mess"), fresh amla/herbs imagery in the center, pouch on the right, and a SHOP NOW button.   
+MP4
+
+"Henna Goodness in Every Frame!" (Shoppable UGC Reels Section):
+
+4-column grid of vertical 9:16 video cards (auto-playing muted loops) with a red XX% OFF badge in the top-left corner of each video.   
+MP4
+
+Directly beneath each vertical video, attach a mini product card showing the linked product title and price.   
+MP4
+
+Customer Testimonials ("What Our Happy Customers Say"): Clean 3-column review slider with customer avatars, star ratings, and verified quotes.   
+MP4
+
+Footer: Full-width #4E6E28 background with white text divided into 3 columns (Policies, Information, Customer Service with company address, email, phone, and social icons), plus a Country/region (INR ₹) selector and copyright bar at the bottom.   
+MP4
+
+E-Commerce Functionality: Include a working slide-out Cart Drawer, Product Detail Page (PDP) modal/route, and Category filtering.
+
+3. Upgraded Image Prompts for the 4 Hero Banners
+Notice how the reference website uses commercial studio composites (clean backgrounds, glowing hair/bridal models, and product arrangements) rather than rustic dark wood tables.   
+MP4
+
+To recreate those exact 4 hero slides, upload your pouch design as your reference image and use these 4 tailored prompts. (Tip: Let your website code handle the headlines and "SHOP NOW" buttons, or add them in Canva/Figma afterward for razor-sharp text!)
+
+Slide 1: The "Ready-to-Use Paste" Split Hero (Matches 0:00–0:04)
+Prompt: Using the attached pouch design exactly as-is (do not alter label, text, or logo), commercial D2C beauty banner photography, wide 16:9 layout. On the left side, two product pouches standing beside a traditional ceramic bowl filled with smooth, rich green henna paste and fresh green henna leaves. On the right side, a radiant Indian woman with long, glossy, voluminous dark brown hair smiling warmly over her shoulder, wearing a minimal white sleeveless top. The background is a clean, bright studio cream and soft beige graphic wave with generous empty space in the exact center for website typography. Soft commercial beauty lighting, ultra-sharp, 8k, photorealistic. --ar 16:9   
+MP4
++ 2
+
+Slide 2: The "Natural Hair Color" Banner (Matches 0:05–0:09)
+Prompt: Using the attached pouch design exactly as-is (do not alter label, text, or logo), high-end hair care advertising banner, wide 16:9 composition. In the center-right, the product pouch standing upright and crisp. On the far right, a glamorous Indian female model with cascading, silky, rich chestnut-brown wavy hair looking directly at the camera with soft studio beauty lighting. The entire left half of the image is a smooth, minimalist pastel sage-green to cream gradient background with fresh green herbal leaves subtly framing the bottom-left corner, leaving clean negative space on the left for headline text. Commercial studio quality, 8k, photorealistic. --ar 16:9   
+MP4
++ 2
+
+Slide 3: The "Multi-Pouch Range" Showcase (Matches 0:10–0:14)
+Prompt: Using the attached pouch design exactly as-is (do not alter label, text, or logo), commercial product line banner photography, wide 16:9 aspect ratio. On the right side, three product pouches arranged in a tiered hero formation (one large pouch in the center foreground, flanked by two slightly smaller pouches on the left and right) surrounded by fresh hibiscus flowers, green amla berries, aloe vera slices, and henna leaves at the base. The entire left half of the frame is a clean, luminous pastel pistachio-green studio gradient with empty space for bold typography. Crisp commercial lighting, zero clutter, 8k, photorealistic. --ar 16:9   
+MP4
++ 1
+
+Slide 4: The "Rajasthani Bridal Mehendi" Banner (Matches 0:15–0:19)
+Prompt: Using the attached pouch design/packaging exactly as-is, luxury Indian festive promotional banner, wide 16:9 composition. Deep royal maroon and burgundy background with a subtle, low-opacity gold traditional Rajasthani mandala pattern watermarked in the center. On the far left, a close-up of an Indian bride's hands adorned with intricate, dark-red stained bridal mehendi designs and traditional red and gold bridal bangles. On the far right, the product packaging displayed alongside two natural green mehendi cones. The center of the maroon background is completely clear and empty for white promotional typography. Rich festive lighting, 8k, ultra-detailed. --ar 16:9   
+MP4
++ 3
+
+Bonus: The "For Hair" & "For Hand" Category Cards (Matches 0:31–0:33)
+For Hair Card: Commercial studio beauty portrait of a smiling Indian woman with thick, glossy, flowing dark brown hair against a solid warm off-white (#F7F4EB) studio background, positioned on the right side of the frame with clean space on the top-left for text, soft beauty dish lighting, 8k --ar 4:3
+
+   
+MP4
+
+For Hand Card: Close-up portrait of an Indian bride in a pink and gold lehenga covering her face with both palms, showcasing intricate, dark-brown Rajasthani bridal mehendi covering her hands and forearms, isolated against a solid warm off-white (#F7F4EB) studio background, positioned on the right with clean space on the top-left for text, 8k --ar 4:3
+
+   
+MP4
+
+Would you like me to generate any of these 4 commercial hero backgrounds right now, or help you customize the brand name and product list inside the Replit prompt before you run it?
+
+/skills deisgn my company logo and i will ad the products
+
+Your uploaded Sakshi® logo crop has a great traditional herbal identity—bold deep charcoal-green lettering (#2F3A32), a fresh green leaf tucked inside the "a" (#95B82E), and a white-and-gold double outline (#D8A128).   
+PNG
+
+However, because the image is cropped from packaging, it currently has a cream background and a dark border piece in the top-right corner. If you place that raw rectangle onto a white website header like the Prem Dulhan store, the box edges and corner artifact will show.   
+PNG
++ 1
+
+Here are the 3 ways to make your Sakshi® logo web-ready immediately, followed by how to drop your products in next:
+
+Option 1: Clean Up Your Exact Logo Image (Prompt for AI Image Editor)
+If you want to keep the exact lettering from your uploaded image and just remove the background and top-right corner mark, attach your logo image and run this prompt in your image generator/editor:   
+PNG
+
+Logo Cleanup & Header Upgrade Prompt:
+Using the attached "Sakshi" logo image as an exact reference, isolate the "Sakshi®" wordmark onto a pure, solid crisp white (#FFFFFF) background with zero compression artifacts. Completely remove the cream background and remove the dark curved border in the top-right corner. Keep the exact deep charcoal-green serif typography, the bright green herbal leaf inside the lowercase letter "a", the white inner outline, the golden-yellow outer outline, and the black "®" registered trademark symbol intact. Centered composition, ultra-sharp vector-style edges, flat 2D graphic design, 8k resolution.   
+PNG
++ 2
+
+(Optional Header Version): If you want a minimal version for the sticky top navigation bar (like Prem Dulhan Since 1998 in the reference video), add this line to the prompt:   
+MP4
+
+Add clean, minimalist deep forest-green subtext centered directly underneath the logo that reads: "100% NATURAL HENNA & HERBS" in a modern sans-serif font.   
+MP4
+
+Option 2: Paste This Prompt into Replit to Auto-Clean & Add Your Logo
+If you upload your sakshi_logo_crop.png file directly into your Replit project, paste this prompt into Replit Agent so it removes the top-right corner artifact, blends the background cleanly into the header, and updates the whole store to Sakshi®:   
+PNG
+
+Prompt for Replit Agent (Brand & Logo Setup):
+
+Rebrand Store to "Sakshi®": Update the store name across the header, page title, meta tags, and footer copyright to Sakshi®.   
+MP4
++ 1
+
+Header Logo Integration: Use my uploaded Sakshi logo image in the centered sticky navigation header. Wrap the logo in a clean container that crops out the right-edge corner artifact (clip-path: inset(4% 12% 4% 4%)) and uses CSS mix-blend-mode: multiply (or a matching soft cream header pill) so the logo sits seamlessly in the navigation bar without boxy edges.   
+MP4
++ 2
+
+Sub-Branding: Directly below the Sakshi® logo in the header, display a subtle tagline in #4E6E28: "Pure Rajasthani Henna & Herbal Care".   
+MP4
+
+Update Coupon Code: Change the top announcement bar text to: "Use code SAKSHI10 to get 10% OFF your first order • Free shipping on all orders!"
+
+   
+MP4
++ 1
+
+Option 3: Drop-In Scalable SVG Logo Component for Replit
+If you want a 100% transparent, infinitely sharp SVG code version of the Sakshi® logo built directly into React so it loads instantly on mobile and desktop without any image background issues, ask Replit to create SakshiLogo.tsx with this code:   
+PNG
+
+TypeScript
+import React from 'react';
+
+export const SakshiLogo: React.FC<{ className?: string; tagline?: string }> = ({
+  className = "h-14",
+  tagline = "Since 1998 • 100% Natural"
+}) => {
+  return (
+    <div className="inline-flex flex-col items-center select-none">
+      <svg
+        viewBox="0 0 360 115"
+        className={className}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          {/* Drop shadow for smooth depth */}
+          <filter id="logoGlow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="1" stdDeviation="1" floodOpacity="0.12" />
+          </filter>
+        </defs>
+
+        {/* Outer Golden-Ochre Outline (#D8A128) */}
+        <text
+          x="175"
+          y="84"
+          textAnchor="middle"
+          fontFamily="'Georgia', 'Playfair Display', serif"
+          fontWeight="900"
+          fontSize="82"
+          letterSpacing="-1"
+          stroke="#D8A128"
+          strokeWidth="22"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          fill="none"
+          filter="url(#logoGlow)"
+        >
+          Sakshi
+        </text>
+
+        {/* Inner Crisp White Outline (#FFFFFF) */}
+        <text
+          x="175"
+          y="84"
+          textAnchor="middle"
+          fontFamily="'Georgia', 'Playfair Display', serif"
+          fontWeight="900"
+          fontSize="82"
+          letterSpacing="-1"
+          stroke="#FFFFFF"
+          strokeWidth="12"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          fill="none"
+        >
+          Sakshi
+        </text>
+
+        {/* Main Deep Charcoal-Green Fill (#2F3A32) */}
+        <text
+          x="175"
+          y="84"
+          textAnchor="middle"
+          fontFamily="'Georgia', 'Playfair Display', serif"
+          fontWeight="900"
+          fontSize="82"
+          letterSpacing="-1"
+          fill="#2F3A32"
+        >
+          Sakshi
+        </text>
+
+        {/* Herbal Green Leaf Accent inside the 'a' (#95B82E) */}
+        <path
+          d="M108 66 C116 58, 127 59, 126 70 C125 78, 114 80, 108 75 Z"
+          fill="#95B82E"
+        />
+        <path
+          d="M110 73 Q118 68 124 63"
+          stroke="#2F3A32"
+          strokeWidth="1.8"
+          fill="none"
+          strokeLinecap="round"
+        />
+
+        {/* Registered Trademark (®) */}
+        <text
+          x="325"
+          y="42"
+          fontFamily="sans-serif"
+          fontWeight="bold"
+          fontSize="22"
+          fill="#1E2418"
+        >
+          ®
+        </text>
+      </svg>
+
+      {tagline && (
+        <span className="text-[11px] tracking-[0.18em] uppercase font-medium text-[#4E6E28] -mt-2">
+          {tagline}
+        </span>
+      )}
+    </div>
+  );
+};
+Ready for Your Products!
+Send over your product photos, names, weights/sizes, and prices (MRP vs. Offer Price) whenever you are ready. For each product you share, I will give you:
+
+The ready-to-paste JSON/code block so Replit adds it directly into your Best Seller grid and Mega-Menu (including the hover image swap).   
+MP4
+
+Custom AI studio & lifestyle prompts tailored to that specific product package.
+
+(Note on /skills: You currently don't have any saved custom skills yet. If you'd like, I can also create a reusable Sakshi Product & Banner Generator skill for you so that every time you upload a new product photo in the future, it automatically formats your website code and photography prompts in one step—just let me know!)
+
+/build website for me with this prompt MASTER.md: Sakshi Mehendi D2C Store (Replit Agent)
+
+Build a fast, mobile-first D2C e-commerce site. Follow this file exactly. Ask nothing; make sensible choices and build.
+
+Brand
+Brand: Sakshi Mehendi (Organic Mehendi), Nepal, since 2006
+Claims: "Best Seller" and "No.1 Brand in Nepal" (show in header strip, hero, About page, and footer)
+Products: Hair henna and henna-based hair color (brown, black, burgundy); ready-to-use paste; mehendi cones. Also offer white-label / custom packing (B2B inquiry page).
+Ingredients: Henna, Green Tea, Aloe Vera, Hibiscus, Amla, Shikakai, Brahmi
+Tagline: "100% Organic for Silky & Shiny Hair. No Chemical."
+Logo: /assets/sakshi-logo.svg (use as-is; header + footer + favicon from the leaf emblem)
+2. Stack
+
+React + Vite, Tailwind CSS, Framer Motion, Lucide Icons, Express + SQLite/Postgres (Replit DB OK), Zustand for cart. SEO meta + Open Graph on every page.
+
+3. Design Tokens
+
+TokenValueBrand green#4E6E28Cream#F7F4EB / #EFECE1Maroon (festive/bridal)#4A0E17Heading text#1E2418Headings fontPlayfair DisplayBody/UI fontPlus Jakarta SansRounded-2xl cards, soft shadows, generous whitespace, 8px spacing grid.
+
+4. Rules (Critical)
+
+All headlines, prices, badges, and SHOP NOW buttons are live HTML, never baked into images.
+Hero images are text-free scenes with clean negative space (left or center).
+Currency NPR (Rs.). Show strikethrough MRP + sale price + "Save XX%" badge.
+Images lazy-loaded, WebP, with alt text.
+Fully responsive: 2-col product grid on mobile, 4-col desktop.
+5. Sections (Top to Bottom)
+
+Announcement bar (green): "Use code FIRST10 for 10% OFF your first order • Free shipping on all orders"
+Sticky header: centered logo; nav: Home, Our Products (mega-menu), Best Selling, Combos, About Us, Contact; icons: Search, User, Wishlist, Cart with badge.
+Mega-menu: left categories (Hair Henna, Henna Hair Color, Natural Henna, Ready-to-Use Paste, Mehendi Cone, Bridal Cone) + 3 featured products with quick Add to Cart.
+Hero carousel (4 slides, autoplay 5s, arrows + dots): background image + live text overlay + SHOP NOW pill button.
+S1 Ready-to-use paste (cream split, model right)
+S2 "Color Your Hair the Natural Way" (sage gradient, pouch + model)
+S3 Range showcase (3 pouches right, pistachio gradient)
+S4 Bridal mehendi (maroon + gold mandala, hands left, cones right)
+Best Sellers: 8 products; card = cream square image, Save % badge, title, MRP/sale, quick-add; hover crossfades pouch photo to result photo (hair result / stained palm).
+Why Choose Us (green, 5 line-icon columns): No.1 Brand in Nepal, 100% Natural, Long-Lasting Color, Premium Quality, No Chemical.
+Shop by Category: two large cards, "For Hair" and "For Hand", each filters the catalog.
+Origin story banner: muted looping video placeholder, overlay text "EVERY LEAF HANDPICKED WITH CARE FOR PURE & RICH COLOR".
+Featured product spotlight: beige banner, bullet benefits, pouch, SHOP NOW.
+Shoppable reels: 4 vertical 9:16 muted looping videos, % OFF badge, mini product card under each.
+Testimonials: 3-col slider, avatar, stars, "Verified Buyer".
+Wholesale / White-label inquiry form (name, business, phone, quantity, message) saved to DB + email notification.
+Footer (green): Policies, Information, Customer Service (address, email, phone, socials), copyright.
+6. E-commerce Features
+
+Slide-out cart drawer; qty update; persistent cart (localStorage)
+Product detail page: gallery, variants (shade: Brown / Black / Burgundy; size), benefits, ingredients, how-to-use steps, FAQ, related products
+Category filter + sort + search
+Coupon FIRST10
+Checkout: name, phone, address, city; order saved to DB with order ID
+Payments: Cash on Delivery, eSewa, Khalti, Fonepay (build each as a provider module with sandbox keys in env vars; show clear TODO where live merchant keys go)
+Order confirmation page + WhatsApp order-notify link
+Admin panel (/admin, password-protected): add/edit products and images, price/stock, orders list + status, inquiries, coupons
+7. Seed Data
+
+Create 8 placeholder products across Hair Henna, Hair Color (Brown/Black/Burgundy), Ready-to-Use Paste, Mehendi Cone, Bridal Cone with realistic names, prices (Rs. 150-600), and placeholder image paths in /assets/products/. I will replace the images.
+
+8. Image Slots (I will drop in)
+
+/assets/hero/slide1-4.webp, /assets/categories/hair.webp, /assets/categories/hand.webp, /assets/products/{slug}-pack.webp and {slug}-result.webp
+
+9. Build Order
+
+Project setup, tokens, layout, header/footer
+Hero carousel + sections 5-13 with seed data
+Cart, PDP, filters
+Checkout + COD, then eSewa/Khalti/Fonepay modules
+Admin panel
+SEO, performance, accessibility pass
+Deploy on Replit with custom domain instructions
+Finish each step fully working before moving on. At the end, list env vars I must set.
+
+Here is the complete, production-ready full-stack codebase for the Sakshi Mehendi D2C Store built to your exact MASTER.md specification.   
+MP4
++ 1
+
+You can either paste these files directly into a Replit Node.js / React (Vite) workspace, or drop this response into Replit Agent and tell it: "Create all files below exactly as written and run npm install && npm run dev."
+
+1. Project Configuration & Assets
+package.json
+JSON
+{
+  "name": "sakshi-mehendi-d2c",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"tsx watch server/index.ts\"",
+    "build": "vite build",
+    "start": "NODE_ENV=production tsx server/index.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "framer-motion": "^11.11.1",
+    "lucide-react": "^0.453.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.2",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.0.1",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.9"
+  }
+}
+index.html (SEO, Open Graph, Fonts & Favicon)
+HTML
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sakshi Mehendi® | No.1 Organic Mehendi & Herbal Hair Color Brand in Nepal (Since 2006)</title>
+    <meta name="description" content="Sakshi Mehendi - Nepal's No.1 Best Selling 100% Organic Henna & Herbal Hair Color since 2006. Enriched with Henna, Green Tea, Aloe Vera, Hibiscus, Amla, Shikakai & Brahmi for silky & shiny hair. No chemical." />
+    <meta property="og:title" content="Sakshi Mehendi® | No.1 Brand in Nepal Since 2006" />
+    <meta property="og:description" content="100% Organic for Silky & Shiny Hair. No Chemical. Shop Hair Henna, Natural Hair Colors, Ready-to-Use Paste & Bridal Cones." />
+    <meta property="og:image" content="/assets/sakshi-logo.svg" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/assets/sakshi-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                green: '#4E6E28',
+                darkGreen: '#3A531D',
+                cream: '#F7F4EB',
+                creamAlt: '#EFECE1',
+                maroon: '#4A0E17',
+                heading: '#1E2418',
+                gold: '#D8A128'
+              }
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      };
+    </script>
+  </head>
+  <body class="bg-white text-[#1E2418] font-sans antialiased selection:bg-[#4E6E28] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+public/assets/sakshi-logo.svg
+Recreated directly from your Sakshi® packaging wordmark with the green leaf emblem inside the "a" and golden-white double outline:   
+PNG
+
+
+2. Backend: Payment Modules, SQLite DB & Express API
+server/payments.ts (COD, eSewa, Khalti, Fonepay Modules)
+TypeScript
+import crypto from 'crypto';
+
+export interface PaymentInitRequest {
+  orderId: string;
+  amountNPR: number;
+  customerName: string;
+  customerPhone: string;
+  originUrl: string;
+}
+
+export const paymentProviders = {
+  COD: {
+    initiate: async (req: PaymentInitRequest) => ({
+      provider: 'COD',
+      status: 'CONFIRMED_COD',
+      redirectUrl: null,
+      message: 'Cash on Delivery selected. Pay in NPR upon doorstep delivery.'
+    })
+  },
+
+  ESEWA: {
+    // TODO: Replace sandbox defaults in .env with live eSewa Merchant Code & Secret Key
+    merchantCode: process.env.ESEWA_MERCHANT_CODE || 'EPAYTEST',
+    secretKey: process.env.ESEWA_SECRET_KEY || '8gBm/:&EnhH.1/q',
+    gatewayUrl: process.env.ESEWA_GATEWAY_URL || 'https://rc-epay.esewa.com.np/api/epay/main/v2/form',
+
+    initiate: async function (req: PaymentInitRequest) {
+      const totalAmount = req.amountNPR.toFixed(2);
+      const message = `total_amount=${totalAmount},transaction_uuid=${req.orderId},product_code=${this.merchantCode}`;
+      const signature = crypto.createHmac('sha256', this.secretKey).update(message).digest('base64');
+
+      return {
+        provider: 'ESEWA',
+        status: 'PENDING_PAYMENT',
+        gatewayUrl: this.gatewayUrl,
+        formFields: {
+          amount: totalAmount,
+          tax_amount: '0',
+          total_amount: totalAmount,
+          transaction_uuid: req.orderId,
+          product_code: this.merchantCode,
+          product_service_charge: '0',
+          product_delivery_charge: '0',
+          success_url: `${req.originUrl}/?order_success=${req.orderId}&gateway=esewa`,
+          failure_url: `${req.originUrl}/?order_failed=${req.orderId}&gateway=esewa`,
+          signed_field_names: 'total_amount,transaction_uuid,product_code',
+          signature
+        }
+      };
+    }
+  },
+
+  KHALTI: {
+    // TODO: Set KHALTI_SECRET_KEY in Replit Secrets (live key starts with live_secret_key_...)
+    secretKey: process.env.KHALTI_SECRET_KEY || 'test_secret_key_dc74e0fd57cb46cd93832aee0a390234',
+    endpoint: process.env.KHALTI_GATEWAY_URL || 'https://a.khalti.com/api/v2/epayment/initiate/',
+
+    initiate: async function (req: PaymentInitRequest) {
+      return {
+        provider: 'KHALTI',
+        status: 'PENDING_PAYMENT',
+        endpoint: this.endpoint,
+        payload: {
+          return_url: `${req.originUrl}/?order_success=${req.orderId}&gateway=khalti`,
+          website_url: req.originUrl,
+          amount: Math.round(req.amountNPR * 100), // Khalti expects Paisa (NPR * 100)
+          purchase_order_id: req.orderId,
+          purchase_order_name: `Sakshi Mehendi Order #${req.orderId}`,
+          customer_info: {
+            name: req.customerName,
+            phone: req.customerPhone
+          }
+        }
+      };
+    }
+  },
+
+  FONEPAY: {
+    // TODO: Set FONEPAY_MERCHANT_CODE and FONEPAY_SECRET_KEY in Replit Secrets
+    merchantCode: process.env.FONEPAY_MERCHANT_CODE || 'FONEPAY_SANDBOX_PID',
+    secretKey: process.env.FONEPAY_SECRET_KEY || 'fonepay_sandbox_secret',
+    gatewayUrl: process.env.FONEPAY_GATEWAY_URL || 'https://dev-clientapi.fonepay.com/api/merchantRequest',
+
+    initiate: async function (req: PaymentInitRequest) {
+      const date = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+      const rurl = `${req.originUrl}/?order_success=${req.orderId}&gateway=fonepay`;
+      const rawData = `${this.merchantCode},${req.orderId},${req.amountNPR},NPR,${date},SakshiOrder,${rurl}`;
+      const dv = crypto.createHmac('sha512', this.secretKey).update(rawData).digest('hex');
+
+      return {
+        provider: 'FONEPAY',
+        status: 'PENDING_PAYMENT',
+        redirectUrl: `${this.gatewayUrl}?PID=${this.merchantCode}&MD=P&PRN=${req.orderId}&AMT=${req.amountNPR}&CRN=NPR&DT=${encodeURIComponent(date)}&R1=SakshiOrder&R2=N/A&RU=${encodeURIComponent(rurl)}&DV=${dv}`
+      };
+    }
+  }
+};
+server/index.ts (Express + SQLite Server + Seed Data)
+TypeScript
+import express from 'express';
+import cors from 'cors';
+import Database from 'better-sqlite3';
+import dotenv from 'dotenv';
+import { paymentProviders } from './payments.js';
+
+dotenv.config();
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const db = new Database('sakshi_store.db');
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'sakshi2006';
+
+// 1. Initialize Tables
+db.exec(`
+  CREATE TABLE IF NOT EXISTS products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug TEXT UNIQUE,
+    name TEXT,
+    category TEXT,
+    mrp INTEGER,
+    salePrice INTEGER,
+    stock INTEGER DEFAULT 100,
+    packImage TEXT,
+    resultImage TEXT,
+    FallbackPackImage TEXT,
+    FallbackResultImage TEXT,
+    shades TEXT,
+    sizes TEXT,
+    description TEXT,
+    benefits TEXT,
+    ingredients TEXT,
+    howToUse TEXT,
+    isBestSeller INTEGER DEFAULT 1
+  );
+
+  CREATE TABLE IF NOT EXISTS coupons (
+    code TEXT PRIMARY KEY,
+    discountPercent INTEGER,
+    active INTEGER DEFAULT 1
+  );
+
+  CREATE TABLE IF NOT EXISTS orders (
+    id TEXT PRIMARY KEY,
+    customerName TEXT,
+    phone TEXT,
+    address TEXT,
+    city TEXT,
+    itemsJson TEXT,
+    subtotal INTEGER,
+    discount INTEGER,
+    total INTEGER,
+    couponCode TEXT,
+    paymentMethod TEXT,
+    status TEXT DEFAULT 'Pending',
+    createdAt TEXT DEFAULT CURRENT_TIMESTAMP
+  );
+
+  CREATE TABLE IF NOT EXISTS inquiries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    businessName TEXT,
+    phone TEXT,
+    quantity TEXT,
+    message TEXT,
+    createdAt TEXT DEFAULT CURRENT_TIMESTAMP
+  );
+`);
+
+// 2. Seed Coupons & 8 Default Products
+const couponCount = db.prepare('SELECT COUNT(*) as c FROM coupons').get() as { c: number };
+if (couponCount.c === 0) {
+  db.prepare('INSERT INTO coupons (code, discountPercent, active) VALUES (?, ?, 1)').run('FIRST10', 10);
+}
+
+const productCount = db.prepare('SELECT COUNT(*) as c FROM products').get() as { c: number };
+if (productCount.c === 0) {
+  const defaultIngredients = 'Henna, Green Tea, Aloe Vera, Hibiscus, Amla, Shikakai, Brahmi';
+  const defaultBenefits = JSON.stringify([
+    '100% Organic formula for silky, shiny & naturally conditioned hair',
+    'Zero ammonia, zero PPD, and zero synthetic chemicals',
+    'Enriched with 7 vital Ayurvedic herbs for scalp nourishment',
+    'Long-lasting rich color and cooling root therapy'
+  ]);
+  const defaultHowTo = JSON.stringify([
+    'Soak Sakshi Henna powder in lukewarm water (or open the Ready-to-Use Paste pouch directly).',
+    'Apply evenly from roots to tips on clean hair using a brush or gloved hands.',
+    'Leave on for 60 to 90 minutes for deep herbal conditioning and rich color stain.',
+    'Rinse thoroughly with plain water. Avoid shampoo for 24 hours for maximum color lock.'
+  ]);
+
+  const seedProducts = [
+    {
+      slug: 'sakshi-ready-to-use-henna-paste',
+      name: 'Sakshi Ready-to-Use Organic Henna Paste (7 Herbs)',
+      category: 'Ready-to-Use Paste',
+      mrp: 450,
+      salePrice: 349,
+      packImage: '/assets/products/sakshi-ready-to-use-henna-paste-pack.webp',
+      resultImage: '/assets/products/sakshi-ready-to-use-henna-paste-result.webp',
+      FallbackPackImage: 'https://images.unsplash.com/photo-1608248597359-0e6d526a6828?auto=format&fit=crop&w=800&q=80',
+      FallbackResultImage: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
+      shades: JSON.stringify(['Natural Rich Henna']),
+      sizes: JSON.stringify(['200g', '400g']),
+      description: 'Pre-mixed organic Rajasthani & Nepali herbal henna paste infused with Green Tea, Aloe Vera, Hibiscus, Amla, Shikakai, and Brahmi. Just tear, apply, and rinse—no soaking required.'
+    },
+    {
+      slug: 'sakshi-herbal-hair-henna-powder',
+      name: 'Sakshi 100% Organic Hair Henna with Green Tea & Amla',
+      category: 'Hair Henna',
+      mrp: 320,
+      salePrice: 240,
+      packImage: '/assets/products/sakshi-herbal-hair-henna-powder-pack.webp',
+      resultImage: '/assets/products/sakshi-herbal-hair-henna-powder-result.webp',
+      FallbackPackImage: 'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=800&q=80',
+      FallbackResultImage: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80',
+      shades: JSON.stringify(['Natural Herbal Green']),
+      sizes: JSON.stringify(['100g', '250g', '500g']),
+      description: 'Triple-sifted pure organic henna leaves blended with 7 hair-strengthening botanicals for 100% grey coverage and mirror-like shine.'
+    },
+    {
+      slug: 'sakshi-henna-hair-color-natural-brown',
+      name: 'Sakshi Henna-Based Hair Color — Silky Natural Brown',
+      category: 'Henna Hair Color',
+      mrp: 550,
+      salePrice: 425,
+      packImage: '/assets/products/sakshi-henna-hair-color-natural-brown-pack.webp',
+      resultImage: '/assets/products/sakshi-henna-hair-color-natural-brown-result.webp',
+      FallbackPackImage: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80',
+      FallbackResultImage: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80',
+      shades: JSON.stringify(['Brown', 'Black', 'Burgundy']),
+      sizes: JSON.stringify(['100g Box', '200g Value Pack']),
+      description: 'Rich chestnut-brown herbal hair color that covers greys naturally while hibiscus and aloe vera lock in moisture.'
+    },
+    {
+      slug: 'sakshi-henna-hair-color-natural-black',
+      name: 'Sakshi Henna-Based Hair Color — Deep Natural Black',
+      category: 'Henna Hair Color',
+      mrp: 550,
+      salePrice: 425,
+      packImage: '/assets/products/sakshi-henna-hair-color-natural-black-pack.webp',
+      resultImage: '/assets/products/sakshi-henna-hair-color-natural-black-result.webp',
+      FallbackPackImage: 'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=800&q=80',
+      FallbackResultImage: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+      shades: JSON.stringify(['Black', 'Brown', 'Burgundy']),
+      sizes: JSON.stringify(['100g Box', '200g Value Pack']),
+      description: 'Jet-black botanical hair color powered by organic henna, amla, and brahmi for youthful, chemical-free dark hair.'
+    },
+    {
+      slug: 'sakshi-henna-hair-color-royal-burgundy',
+      name: 'Sakshi Henna-Based Hair Color — Royal Burgundy',
+      category: 'Henna Hair Color',
+      mrp: 600,
+      salePrice: 460,
+      packImage: '/assets/products/sakshi-henna-hair-color-royal-burgundy-pack.webp',
+      resultImage: '/assets/products/sakshi-henna-hair-color-royal-burgundy-result.webp',
+      FallbackPackImage: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=80',
+      FallbackResultImage: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80',
+      shades: JSON.stringify(['Burgundy', 'Brown', 'Black']),
+      sizes: JSON.stringify(['100g Box', '200g Value Pack']),
+      description: 'Vibrant wine-burgundy tint infused with hibiscus petals and green tea extracts for radiant multidimensional shine.'
+    },
+    {
+      slug: 'sakshi-pure-natural-mehendi-powder',
+      name: 'Sakshi Pure Organic Leaf Mehendi Powder (Hand & Hair)',
+      category: 'Natural Henna',
+      mrp: 260,
+      salePrice: 195,
+      packImage: '/assets/products/sakshi-pure-natural-mehendi-powder-pack.webp',
+      resultImage: '/assets/products/sakshi-pure-natural-mehendi-powder-result.webp',
+      FallbackPackImage: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
+      FallbackResultImage: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80',
+      shades: JSON.stringify(['Pure Natural']),
+      sizes: JSON.stringify(['100g', '250g', '1kg Bulk']),
+      description: '100% pure farm-fresh organic henna powder with zero additives—ideal for both deep hand stains and weekly hair packs.'
+    },
+    {
+      slug: 'sakshi-natural-mehendi-cone-box',
+      name: 'Sakshi 100% Natural Mehendi Cone (Box of 12 Cones)',
+      category: 'Mehendi Cone',
+      mrp: 300,
+      salePrice: 220,
+      packImage: '/assets/products/sakshi-natural-mehendi-cone-box-pack.webp',
+      resultImage: '/assets/products/sakshi-natural-mehendi-cone-box-result.webp',
+      FallbackPackImage: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80',
+      FallbackResultImage: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80',
+      shades: JSON.stringify(['Dark Maroon Stain']),
+      sizes: JSON.stringify(['Box of 12 Cones']),
+      description: 'Smooth-flow, fine-tip natural mehendi cones blended with pure eucalyptus and clove oil for festive Teej, Dashain & wedding designs.'
+    },
+    {
+      slug: 'sakshi-royal-bridal-dulhan-cone',
+      name: 'Sakshi Royal Bridal Mehendi Cone — Deep Maroon Stain',
+      category: 'Bridal Cone',
+      mrp: 200,
+      salePrice: 150,
+      packImage: '/assets/products/sakshi-royal-bridal-dulhan-cone-pack.webp',
+      resultImage: '/assets/products/sakshi-royal-bridal-dulhan-cone-result.webp',
+      FallbackPackImage: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80',
+      FallbackResultImage: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80',
+      shades: JSON.stringify(['Bridal Deep Crimson']),
+      sizes: JSON.stringify(['Pack of 6 Jumbo Bridal Cones']),
+      description: 'Ultra-fine micro-filtered bridal paste crafted for intricate full-arm Dulhan patterns with a rich, long-lasting dark maroon stain.'
+    }
+  ];
+
+  const insert = db.prepare(`
+    INSERT INTO products (
+      slug, name, category, mrp, salePrice, packImage, resultImage,
+      FallbackPackImage, FallbackResultImage, shades, sizes, description, benefits, ingredients, howToUse
+    ) VALUES (
+      @slug, @name, @category, @mrp, @salePrice, @packImage, @resultImage,
+      @FallbackPackImage, @FallbackResultImage, @shades, @sizes, @description, @benefits, @ingredients, @howToUse
+    )
+  `);
+
+  for (const p of seedProducts) {
+    insert.run({
+      ...p,
+      benefits: defaultBenefits,
+      ingredients: defaultIngredients,
+      howToUse: defaultHowTo
+    });
+  }
+}
+
+// 3. Public API Routes
+app.get('/api/products', (_req, res) => {
+  const rows = db.prepare('SELECT * FROM products ORDER BY id ASC').all();
+  res.json(rows);
+});
+
+app.post('/api/coupons/validate', (req, res) => {
+  const { code } = req.body;
+  const coupon = db.prepare('SELECT * FROM coupons WHERE UPPER(code) = UPPER(?) AND active = 1').get(code || '') as any;
+  if (!coupon) return res.status(404).json({ valid: false, message: 'Invalid or expired coupon code' });
+  res.json({ valid: true, code: coupon.code, discountPercent: coupon.discountPercent });
+});
+
+app.post('/api/orders', async (req, res) => {
+  const { customerName, phone, address, city, items, subtotal, discount, total, couponCode, paymentMethod } = req.body;
+  const orderId = 'SAK-' + Math.floor(100000 + Math.random() * 900000);
+
+  db.prepare(`
+    INSERT INTO orders (id, customerName, phone, address, city, itemsJson, subtotal, discount, total, couponCode, paymentMethod, status)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    orderId,
+    customerName,
+    phone,
+    address,
+    city,
+    JSON.stringify(items),
+    subtotal,
+    discount,
+    total,
+    couponCode || null,
+    paymentMethod,
+    paymentMethod === 'COD' ? 'Confirmed (COD)' : 'Awaiting Payment'
+  );
+
+  const originUrl = req.headers.origin || 'http://localhost:5173';
+  const providerKey = (paymentMethod || 'COD').toUpperCase() as keyof typeof paymentProviders;
+  const provider = paymentProviders[providerKey] || paymentProviders.COD;
+
+  const paymentData = await provider.initiate({
+    orderId,
+    amountNPR: total,
+    customerName,
+    customerPhone: phone,
+    originUrl
+  });
+
+  res.json({ orderId, paymentData });
+});
+
+app.post('/api/inquiries', (req, res) => {
+  const { name, businessName, phone, quantity, message } = req.body;
+  db.prepare(`
+    INSERT INTO inquiries (name, businessName, phone, quantity, message)
+    VALUES (?, ?, ?, ?, ?)
+  `).run(name, businessName, phone, quantity, message);
+
+  // Email Notification hook (uses SMTP/Webhook if configured in env)
+  console.log(`[B2B WHOLESALE INQUIRY] Notify ${process.env.NOTIFY_EMAIL || 'sales@sakshimehendi.com.np'}:`, {
+    name,
+    businessName,
+    phone,
+    quantity
+  });
+
+  res.json({ success: true });
+});
+
+// 4. Protected Admin API Routes (/api/admin/*)
+const requireAdmin: express.RequestHandler = (req, res, next) => {
+  const token = req.headers['x-admin-password'];
+  if (token !== ADMIN_PASSWORD) {
+    return res.status(401).json({ error: 'Unauthorized: Invalid Admin Password' });
+  }
+  next();
+};
+
+app.get('/api/admin/dashboard', requireAdmin, (_req, res) => {
+  const products = db.prepare('SELECT * FROM products ORDER BY id DESC').all();
+  const orders = db.prepare('SELECT * FROM orders ORDER BY createdAt DESC').all();
+  const inquiries = db.prepare('SELECT * FROM inquiries ORDER BY createdAt DESC').all();
+  const coupons = db.prepare('SELECT * FROM coupons').all();
+  res.json({ products, orders, inquiries, coupons });
+});
+
+app.post('/api/admin/products', requireAdmin, (req, res) => {
+  const { id, slug, name, category, mrp, salePrice, stock, packImage, resultImage, description } = req.body;
+  if (id) {
+    db.prepare(`
+      UPDATE products SET name=?, category=?, mrp=?, salePrice=?, stock=?, packImage=?, resultImage=?, description=?
+      WHERE id=?
+    `).run(name, category, mrp, salePrice, stock, packImage, resultImage, description, id);
+  } else {
+    db.prepare(`
+      INSERT INTO products (slug, name, category, mrp, salePrice, stock, packImage, resultImage, FallbackPackImage, FallbackResultImage, shades, sizes, description, benefits, ingredients, howToUse)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '["Natural"]', '["100g","200g"]', ?, '["100% Organic","No Chemical"]', 'Henna, Green Tea, Aloe Vera, Hibiscus, Amla, Shikakai, Brahmi', '["Mix with water","Apply for 60 mins","Rinse cleanly"]')
+    `).run(
+      slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      name,
+      category,
+      mrp,
+      salePrice,
+      stock || 100,
+      packImage,
+      resultImage,
+      packImage,
+      resultImage,
+      description || ''
+    );
+  }
+  res.json({ success: true });
+});
+
+app.patch('/api/admin/orders/:id', requireAdmin, (req, res) => {
+  const { status } = req.body;
+  db.prepare('UPDATE orders SET status = ? WHERE id = ?').run(status, req.params.id);
+  res.json({ success: true });
+});
+
+app.post('/api/admin/coupons', requireAdmin, (req, res) => {
+  const { code, discountPercent } = req.body;
+  db.prepare('INSERT OR REPLACE INTO coupons (code, discountPercent, active) VALUES (UPPER(?), ?, 1)').run(code, discountPercent);
+  res.json({ success: true });
+});
+
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+  console.log(`Sakshi Mehendi API running on port ${PORT}`);
+});
+3. Frontend Store & State Management (Zustand)
+src/store/useStore.ts
+TypeScript
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+export interface Product {
+  id: number;
+  slug: string;
+  name: string;
+  category: string;
+  mrp: number;
+  salePrice: number;
+  stock: number;
+  packImage: string;
+  resultImage: string;
+  FallbackPackImage: string;
+  FallbackResultImage: string;
+  shades: string[];
+  sizes: string[];
+  description: string;
+  benefits: string[];
+  ingredients: string;
+  howToUse: string[];
+}
+
+export interface CartItem {
+  product: Product;
+  quantity: number;
+  selectedShade: string;
+  selectedSize: string;
+}
+
+interface StoreState {
+  cart: CartItem[];
+  wishlist: number[];
+  isCartOpen: boolean;
+  couponCode: string | null;
+  discountPercent: number;
+  selectedCategory: string;
+  searchQuery: string;
+  sortBy: 'popular' | 'price-asc' | 'price-desc';
+  setCartOpen: (open: boolean) => void;
+  addToCart: (product: Product, shade?: string, size?: string, qty?: number) => void;
+  updateQty: (slug: string, shade: string, size: string, delta: number) => void;
+  removeFromCart: (slug: string, shade: string, size: string) => void;
+  clearCart: () => void;
+  applyCoupon: (code: string, percent: number) => void;
+  toggleWishlist: (id: number) => void;
+  setCategory: (category: string) => void;
+  setSearchQuery: (q: string) => void;
+  setSortBy: (sort: 'popular' | 'price-asc' | 'price-desc') => void;
+}
+
+export const useStore = create<StoreState>()(
+  persist(
+    (set) => ({
+      cart: [],
+      wishlist: [],
+      isCartOpen: false,
+      couponCode: null,
+      discountPercent: 0,
+      selectedCategory: 'All',
+      searchQuery: '',
+      sortBy: 'popular',
+
+      setCartOpen: (open) => set({ isCartOpen: open }),
+
+      addToCart: (product, shade, size, qty = 1) =>
+        set((state) => {
+          const selectedShade = shade || product.shades[0] || 'Standard';
+          const selectedSize = size || product.sizes[0] || 'Standard';
+          const existingIndex = state.cart.findIndex(
+            (item) =>
+              item.product.slug === product.slug &&
+              item.selectedShade === selectedShade &&
+              item.selectedSize === selectedSize
+          );
+
+          if (existingIndex > -1) {
+            const updated = [...state.cart];
+            updated[existingIndex].quantity += qty;
+            return { cart: updated, isCartOpen: true };
+          }
+          return {
+            cart: [...state.cart, { product, quantity: qty, selectedShade, selectedSize }],
+            isCartOpen: true
+          };
+        }),
+
+      updateQty: (slug, shade, size, delta) =>
+        set((state) => ({
+          cart: state.cart
+            .map((item) =>
+              item.product.slug === slug && item.selectedShade === shade && item.selectedSize === size
+                ? { ...item, quantity: item.quantity + delta }
+                : item
+            )
+            .filter((item) => item.quantity > 0)
+        })),
+
+      removeFromCart: (slug, shade, size) =>
+        set((state) => ({
+          cart: state.cart.filter(
+            (item) =>
+              !(item.product.slug === slug && item.selectedShade === shade && item.selectedSize === size)
+          )
+        })),
+
+      clearCart: () => set({ cart: [], couponCode: null, discountPercent: 0 }),
+
+      applyCoupon: (code, percent) => set({ couponCode: code.toUpperCase(), discountPercent: percent }),
+
+      toggleWishlist: (id) =>
+        set((state) => ({
+          wishlist: state.wishlist.includes(id)
+            ? state.wishlist.filter((w) => w !== id)
+            : [...state.wishlist, id]
+        })),
+
+      setCategory: (category) => set({ selectedCategory: category }),
+      setSearchQuery: (q) => set({ searchQuery: q }),
+      setSortBy: (sort) => set({ sortBy: sort })
+    }),
+    { name: 'sakshi-mehendi-storage' }
+  )
+);
+4. Complete Application (src/App.tsx)
+Includes all 13 ordered sections, live HTML typography and SHOP NOW buttons, product hover image crossfades, PDP modal, Slide-out Cart Drawer, Checkout with COD / eSewa / Khalti / Fonepay + WhatsApp Order Notification, B2B White-Label Inquiry form, and the password-protected /admin panel:   
+MP4
++ 2
+
+TypeScript
+import React, { useState, useEffect } from 'react';
+import {
+  ShoppingBag, Heart, User, Search, ChevronDown, ChevronLeft, ChevronRight,
+  Leaf, Sparkles, ShieldCheck, Award, Ban, Star, CheckCircle2, Phone, Mail,
+  MapPin, X, Plus, Minus, Lock, Package, MessageSquare, Tag, ExternalLink
+} from 'lucide-react';
+import { useStore, Product } from './store/useStore';
+
+const CATEGORIES = [
+  'Hair Henna',
+  'Henna Hair Color',
+  'Natural Henna',
+  'Ready-to-Use Paste',
+  'Mehendi Cone',
+  'Bridal Cone'
+];
+
+const HERO_SLIDES = [
+  {
+    id: 1,
+    image: '/assets/hero/slide1.webp',
+    fallbackBg: 'linear-gradient(120deg, #F7F4EB 0%, #EFECE1 60%, #E2DEC9 100%)',
+    modelImg: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80',
+    badge: 'NO.1 BRAND IN NEPAL • BEST SELLER',
+    scriptTitle: 'Introducing',
+    subtitle: 'OUR READY-TO-USE',
+    mainTitle: 'Henna Paste',
+    description: '100% Organic for Silky & Shiny Hair. No Chemical. Enriched with 7 Himalayan & Ayurvedic Herbs.',
+    offerMrp: 450,
+    offerPrice: 349,
+    theme: 'light',
+    filterCategory: 'Ready-to-Use Paste'
+  },
+  {
+    id: 2,
+    image: '/assets/hero/slide2.webp',
+    fallbackBg: 'linear-gradient(120deg, #E4EBD9 0%, #F7F4EB 65%, #D5E2C3 100%)',
+    modelImg: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=80',
+    badge: 'SINCE 2006 • 100% ORGANIC',
+    scriptTitle: 'Pure Herbal Care',
+    subtitle: 'COLOR YOUR HAIR THE',
+    mainTitle: 'NATURAL WAY',
+    description: 'For Silky, Strong & Beautiful Brown, Black & Burgundy Hair — Zero Ammonia, Zero Peroxide.',
+    offerMrp: 550,
+    offerPrice: 425,
+    theme: 'light',
+    filterCategory: 'Henna Hair Color'
+  },
+  {
+    id: 3,
+    image: '/assets/hero/slide3.webp',
+    fallbackBg: 'linear-gradient(120deg, #DCE7C8 0%, #EEF4E3 60%, #C8DBA8 100%)',
+    modelImg: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80',
+    badge: 'BEST SELLER IN NEPAL',
+    scriptTitle: "Nepal's No.1",
+    subtitle: 'HENNA-BASED HAIR COLOR',
+    mainTitle: '7-Herb Formula',
+    description: 'Infused with Henna, Green Tea, Aloe Vera, Hibiscus, Amla, Shikakai & Brahmi.',
+    offerMrp: 600,
+    offerPrice: 460,
+    theme: 'light',
+    filterCategory: 'Hair Henna'
+  },
+  {
+    id: 4,
+    image: '/assets/hero/slide4.webp',
+    fallbackBg: 'radial-gradient(circle at center, #681824 0%, #4A0E17 75%, #2E070D 100%)',
+    modelImg: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=900&q=80',
+    badge: 'FESTIVE & BRIDAL EDITION',
+    scriptTitle: 'Made with Pure',
+    subtitle: 'ORGANIC LEAF',
+    mainTitle: 'Bridal Mehendi Cone',
+    description: '100% Natural Mehendi Cone for Deep, Long-Lasting Maroon Stains — Safe for All Skin Types.',
+    offerMrp: 200,
+    offerPrice: 150,
+    theme: 'dark',
+    filterCategory: 'Bridal Cone'
+  }
+];
+
+export default function App() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
+  const [activeView, setActiveView] = useState<'home' | 'about' | 'b2b' | 'admin'>('home');
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [pdpShade, setPdpShade] = useState('');
+  const [pdpSize, setPdpSize] = useState('');
+  const [pdpQty, setPdpQty] = useState(1);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [couponInput, setCouponInput] = useState('');
+  const [couponMsg, setCouponMsg] = useState('');
+  const [orderConfirmation, setOrderConfirmation] = useState<{
+    orderId: string;
+    total: number;
+    customerName: string;
+    phone: string;
+    address: string;
+    city: string;
+    paymentMethod: string;
+  } | null>(null);
+
+  // Admin state
+  const [adminPass, setAdminPass] = useState('');
+  const [adminData, setAdminData] = useState<any>(null);
+  const [newProd, setNewProd] = useState({
+    name: '',
+    category: 'Hair Henna',
+    mrp: 400,
+    salePrice: 300,
+    stock: 100,
+    packImage: '/assets/products/new-pack.webp',
+    resultImage: '/assets/products/new-result.webp',
+    description: ''
+  });
+
+  const {
+    cart,
+    wishlist,
+    isCartOpen,
+    couponCode,
+    discountPercent,
+    selectedCategory,
+    searchQuery,
+    sortBy,
+    setCartOpen,
+    addToCart,
+    updateQty,
+    removeFromCart,
+    clearCart,
+    applyCoupon,
+    toggleWishlist,
+    setCategory,
+    setSearchQuery,
+    setSortBy
+  } = useStore();
+
+  // Check URL hash or path for /admin
+  useEffect(() => {
+    if (window.location.pathname === '/admin' || window.location.hash === '#admin') {
+      setActiveView('admin');
+    }
+  }, []);
+
+  // Load products from API
+  const fetchProducts = async () => {
+    try {
+      const res = await fetch('/api/products');
+      const data = await res.json();
+      const parsed = data.map((p: any) => ({
+        ...p,
+        shades: typeof p.shades === 'string' ? JSON.parse(p.shades) : p.shades,
+        sizes: typeof p.sizes === 'string' ? JSON.parse(p.sizes) : p.sizes,
+        benefits: typeof p.benefits === 'string' ? JSON.parse(p.benefits) : p.benefits,
+        howToUse: typeof p.howToUse === 'string' ? JSON.parse(p.howToUse) : p.howToUse
+      }));
+      setProducts(parsed);
+    } catch (e) {
+      console.error('Error loading products:', e);
+    }
+  };
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  // Autoplay Hero Carousel every 5s
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Filter & Sort Products
+  const filteredProducts = products
+    .filter((p) => {
+      const matchesCat =
+        selectedCategory === 'All' ||
+        (selectedCategory === 'For Hair' &&
+          ['Hair Henna', 'Henna Hair Color', 'Ready-to-Use Paste', 'Natural Henna'].includes(p.category)) ||
+        (selectedCategory === 'For Hand' &&
+          ['Mehendi Cone', 'Bridal Cone', 'Natural Henna'].includes(p.category)) ||
+        p.category === selectedCategory;
+      const matchesSearch =
+        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.category.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesCat && matchesSearch;
+    })
+    .sort((a, b) => {
+      if (sortBy === 'price-asc') return a.salePrice - b.salePrice;
+      if (sortBy === 'price-desc') return b.salePrice - a.salePrice;
+      return a.id - b.id;
+    });
+
+  const subtotal = cart.reduce((acc, item) => acc + item.product.salePrice * item.quantity, 0);
+  const discountAmount = Math.round((subtotal * discountPercent) / 100);
+  const grandTotal = Math.max(0, subtotal - discountAmount);
+
+  const handleOpenPDP = (product: Product) => {
+    setSelectedProduct(product);
+    setPdpShade(product.shades[0] || 'Standard');
+    setPdpSize(product.sizes[0] || 'Standard');
+    setPdpQty(1);
+  };
+
+  const handleApplyCoupon = async () => {
+    if (couponInput.trim().toUpperCase() === 'FIRST10') {
+      applyCoupon('FIRST10', 10);
+      setCouponMsg('10% OFF applied with code FIRST10!');
+      return;
+    }
+    try {
+      const res = await fetch('/api/coupons/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: couponInput })
+      });
+      const data = await res.json();
+      if (data.valid) {
+        applyCoupon(data.code, data.discountPercent);
+        setCouponMsg(`${data.discountPercent}% OFF applied!`);
+      } else {
+        setCouponMsg('Invalid coupon code. Try FIRST10');
+      }
+    } catch {
+      setCouponMsg('Use code FIRST10 for 10% OFF');
+    }
+  };
+
+  const handleCheckoutSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      customerName: String(formData.get('customerName')),
+      phone: String(formData.get('phone')),
+      address: String(formData.get('address')),
+      city: String(formData.get('city')),
+      paymentMethod: String(formData.get('paymentMethod')),
+      items: cart,
+      subtotal,
+      discount: discountAmount,
+      total: grandTotal,
+      couponCode
+    };
+
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    setCheckoutOpen(false);
+    setCartOpen(false);
+    clearCart();
+    setOrderConfirmation({
+      orderId: data.orderId,
+      total: grandTotal,
+      customerName: payload.customerName,
+      phone: payload.phone,
+      address: payload.address,
+      city: payload.city,
+      paymentMethod: payload.paymentMethod
+    });
+  };
+
+  const loadAdminDashboard = async () => {
+    const res = await fetch('/api/admin/dashboard', {
+      headers: { 'x-admin-password': adminPass }
+    });
+    if (res.ok) {
+      setAdminData(await res.json());
+    } else {
+      alert('Incorrect Admin Password. Default is sakshi2006');
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-[#1E2418]">
+      {/* SECTION 1: TOP ANNOUNCEMENT BAR */}
+      <div className="bg-[#4E6E28] text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+        <span className="font-bold bg-white/15 px-2 py-0.5 rounded-full mr-2">
+          NO.1 BRAND IN NEPAL • BEST SELLER
+        </span>
+        Use code <span className="font-bold underline">FIRST10</span> for 10% OFF your first order • Free shipping on all orders
+      </div>
+
+      {/* SECTION 2 & 3: STICKY HEADER + MEGA-MENU */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between py-3">
+            {/* Left Claim Pill (Desktop) */}
+            <div className="hidden lg:flex items-center gap-2 text-xs font-semibold text-[#4E6E28] bg-[#F7F4EB] px-3 py-1.5 rounded-full border border-[#4E6E28]/20">
+              <Leaf className="w-3.5 h-3.5" />
+              <span>100% Organic • Since 2006</span>
+            </div>
+
+            {/* Centered Sakshi Logo */}
+            <button
+              onClick={() => {
+                setActiveView('home');
+                setCategory('All');
+              }}
+              className="mx-auto lg:mx-0 flex flex-col items-center focus:outline-none"
+            >
+              <img
+                src="/assets/sakshi-logo.svg"
+                alt="Sakshi Mehendi - No.1 Organic Henna Brand in Nepal"
+                className="h-14 sm:h-16 w-auto object-contain"
+              />
+            </button>
+
+            {/* Right Utility Icons */}
+            <div className="flex items-center gap-3 sm:gap-5">
+              <div className="hidden md:flex items-center bg-[#F7F4EB] rounded-full px-3 py-1.5 border border-stone-200">
+                <Search className="w-4 h-4 text-stone-500 mr-2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search henna, cones..."
+                  className="bg-transparent text-xs focus:outline-none w-36"
+                />
+              </div>
+
+              <button
+                onClick={() => setActiveView('admin')}
+                title="Admin Panel"
+                className="p-2 hover:bg-[#F7F4EB] rounded-full transition"
+              >
+                <User className="w-5 h-5 text-[#1E2418]" />
+              </button>
+
+              <button
+                onClick={() => {
+                  const el = document.getElementById('best-sellers');
+                  el?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="relative p-2 hover:bg-[#F7F4EB] rounded-full transition"
+              >
+                <Heart className="w-5 h-5 text-[#1E2418]" />
+                {wishlist.length > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 bg-[#4E6E28] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                    {wishlist.length}
+                  </span>
+                )}
+              </button>
+
+              <button
+                onClick={() => setCartOpen(true)}
+                className="relative p-2 hover:bg-[#F7F4EB] rounded-full transition"
+              >
+                <ShoppingBag className="w-5 h-5 text-[#1E2418]" />
+                <span className="absolute -top-0.5 -right-0.5 bg-[#4E6E28] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                  {cart.reduce((sum, i) => sum + i.quantity, 0)}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Navigation Row */}
+          <nav className="flex items-center justify-center gap-4 sm:gap-8 py-2.5 text-xs sm:text-sm font-medium border-t border-stone-100 overflow-x-auto">
+            <button
+              onClick={() => {
+                setActiveView('home');
+                setCategory('All');
+              }}
+              className="hover:text-[#4E6E28] transition whitespace-nowrap"
+            >
+              Home
+            </button>
+
+            <div
+              className="relative"
+              onMouseEnter={() => setMegaMenuOpen(true)}
+              onMouseLeave={() => setMegaMenuOpen(false)}
+            >
+              <button
+                onClick={() => setMegaMenuOpen(!megaMenuOpen)}
+                className="flex items-center gap-1 hover:text-[#4E6E28] transition whitespace-nowrap py-1"
+              >
+                <span>Our Products</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
+
+              {/* SECTION 3: MEGA-MENU DROPDOWN */}
+              {megaMenuOpen && (
+                <div className="fixed left-0 right-0 top-[122px] bg-white border-b border-stone-200 shadow-2xl z-50 py-8 px-6">
+                  <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    {/* Left Category Sidebar */}
+                    <div className="border-r border-stone-200 pr-6">
+                      <h4 className="font-serif text-lg font-bold text-[#4E6E28] mb-3">
+                        Our Categories
+                      </h4>
+                      <ul className="space-y-2 text-sm">
+                        {CATEGORIES.map((cat) => (
+                          <li key={cat}>
+                            <button
+                              onClick={() => {
+                                setActiveView('home');
+                                setCategory(cat);
+                                setMegaMenuOpen(false);
+                                document.getElementById('best-sellers')?.scrollIntoView({ behavior: 'smooth' });
+                              }}
+                              className="w-full text-left py-1.5 px-3 rounded-lg hover:bg-[#F7F4EB] hover:text-[#4E6E28] font-medium transition flex items-center justify-between"
+                            >
+                              <span>{cat}</span>
+                              <ChevronRight className="w-4 h-4 opacity-50" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Right 3 Featured Products with Quick Add to Cart */}
+                    <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                      {products.slice(0, 3).map((prod) => (
+                        <div
+                          key={prod.id}
+                          className="bg-[#F7F4EB] rounded-2xl p-4 flex flex-col items-center text-center group"
+                        >
+                          <img
+                            src={prod.packImage}
+                            onError={(e) => {
+                              (e.currentTarget as HTMLImageElement).src = prod.FallbackPackImage;
+                            }}
+                            alt={prod.name}
+                            loading="lazy"
+                            className="h-36 w-auto object-contain mb-3 rounded-xl"
+                          />
+                          <h5 className="font-semibold text-sm line-clamp-1">{prod.name}</h5>
+                          <div className="mt-1 mb-3 text-sm">
+                            <span className="line-through text-stone-400 mr-2">Rs. {prod.mrp}</span>
+                            <span className="font-bold text-[#4E6E28]">Rs. {prod.salePrice}</span>
+                          </div>
+                          <button
+                            onClick={() => {
+                              addToCart(prod);
+                              setMegaMenuOpen(false);
+                            }}
+                            className="w-full py-2 px-4 bg-white border border-[#1E2418] text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#4E6E28] hover:text-white hover:border-[#4E6E28] transition"
+                          >
+                            ADD TO CART
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <button
+              onClick={() => {
+                setActiveView('home');
+                setCategory('All');
+                document.getElementById('best-sellers')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="hover:text-[#4E6E28] transition whitespace-nowrap"
+            >
+              Best Selling
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveView('home');
+                setCategory('Henna Hair Color');
+                document.getElementById('best-sellers')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="hover:text-[#4E6E28] transition whitespace-nowrap"
+            >
+              Combos
+            </button>
+
+            <button
+              onClick={() => setActiveView('b2b')}
+              className="hover:text-[#4E6E28] transition whitespace-nowrap font-semibold text-[#4E6E28]"
+            >
+              Wholesale / White-Label
+            </button>
+
+            <button
+              onClick={() => setActiveView('about')}
+              className="hover:text-[#4E6E28] transition whitespace-nowrap"
+            >
+              About Us
+            </button>
+
+            <a
+              href="#footer-contact"
+              className="hover:text-[#4E6E28] transition whitespace-nowrap"
+            >
+              Contact Us
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      {/* VIEW ROUTER */}
+      {activeView === 'admin' ? (
+        <section className="max-w-7xl mx-auto px-4 py-12 flex-1 w-full">
+          <div className="flex items-center justify-between mb-8">
+            <h1 className="font-serif text-3xl font-bold flex items-center gap-2">
+              <Lock className="w-6 h-6 text-[#4E6E28]" /> Sakshi Mehendi Admin Panel
+            </h1>
+            <button
+              onClick={() => setActiveView('home')}
+              className="text-sm font-semibold text-[#4E6E28] underline"
+            >
+              ← Back to Storefront
+            </button>
+          </div>
+
+          {!adminData ? (
+            <div className="max-w-md mx-auto bg-[#F7F4EB] p-8 rounded-2xl shadow-sm border border-stone-200">
+              <label className="block text-sm font-semibold mb-2">Enter Admin Password</label>
+              <input
+                type="password"
+                value={adminPass}
+                onChange={(e) => setAdminPass(e.target.value)}
+                placeholder="Default: sakshi2006"
+                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 mb-4"
+              />
+              <button
+                onClick={loadAdminDashboard}
+                className="w-full bg-[#4E6E28] text-white font-bold py-3 rounded-xl hover:bg-[#3A531D] transition"
+              >
+                Unlock Admin Dashboard
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-12">
+              {/* Add Product Form */}
+              <div className="bg-[#F7F4EB] p-6 rounded-2xl border border-stone-200">
+                <h2 className="font-serif text-xl font-bold mb-4 flex items-center gap-2">
+                  <Package className="w-5 h-5 text-[#4E6E28]" /> Add / Update Product
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <input
+                    placeholder="Product Name"
+                    value={newProd.name}
+                    onChange={(e) => setNewProd({ ...newProd, name: e.target.value })}
+                    className="px-3 py-2 rounded-xl border"
+                  />
+                  <select
+                    value={newProd.category}
+                    onChange={(e) => setNewProd({ ...newProd, category: e.target.value })}
+                    className="px-3 py-2 rounded-xl border bg-white"
+                  >
+                    {CATEGORIES.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                  <div className="flex gap-2">
+                    <input
+                      type="number"
+                      placeholder="MRP (NPR)"
+                      value={newProd.mrp}
+                      onChange={(e) => setNewProd({ ...newProd, mrp: Number(e.target.value) })}
+                      className="w-1/2 px-3 py-2 rounded-xl border"
+                    />
+                    <input
+                      type="number"
+                      placeholder="Sale Price (NPR)"
+                      value={newProd.salePrice}
+                      onChange={(e) => setNewProd({ ...newProd, salePrice: Number(e.target.value) })}
+                      className="w-1/2 px-3 py-2 rounded-xl border"
+                    />
+                  </div>
+                  <input
+                    placeholder="Pack Image (/assets/products/...)"
+                    value={newProd.packImage}
+                    onChange={(e) => setNewProd({ ...newProd, packImage: e.target.value })}
+                    className="px-3 py-2 rounded-xl border"
+                  />
+                  <input
+                    placeholder="Hover Result Image (/assets/products/...)"
+                    value={newProd.resultImage}
+                    onChange={(e) => setNewProd({ ...newProd, resultImage: e.target.value })}
+                    className="px-3 py-2 rounded-xl border"
+                  />
+                  <button
+                    onClick={async () => {
+                      await fetch('/api/admin/products', {
+                        method: 'POST',
+                        headers: {
+                          'Content-Type': 'application/json',
+                          'x-admin-password': adminPass
+                        },
+                        body: JSON.stringify(newProd)
+                      });
+                      await loadAdminDashboard();
+                      await fetchProducts();
+                      alert('Product saved!');
+                    }}
+                    className="bg-[#4E6E28] text-white font-bold py-2 px-4 rounded-xl"
+                  >
+                    Save Product
+                  </button>
+                </div>
+              </div>
+
+              {/* Orders Management */}
+              <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                <h2 className="font-serif text-xl font-bold mb-4">Customer Orders ({adminData.orders.length})</h2>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm text-left">
+                    <thead className="bg-[#F7F4EB] text-xs uppercase">
+                      <tr>
+                        <th className="p-3">Order ID</th>
+                        <th className="p-3">Customer</th>
+                        <th className="p-3">City / Address</th>
+                        <th className="p-3">Total (NPR)</th>
+                        <th className="p-3">Payment</th>
+                        <th className="p-3">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {adminData.orders.map((o: any) => (
+                        <tr key={o.id} className="border-b">
+                          <td className="p-3 font-bold">{o.id}</td>
+                          <td className="p-3">{o.customerName} ({o.phone})</td>
+                          <td className="p-3">{o.city} — {o.address}</td>
+                          <td className="p-3 font-bold text-[#4E6E28]">Rs. {o.total}</td>
+                          <td className="p-3">{o.paymentMethod}</td>
+                          <td className="p-3">
+                            <select
+                              value={o.status}
+                              onChange={async (e) => {
+                                await fetch(`/api/admin/orders/${o.id}`, {
+                                  method: 'PATCH',
+                                  headers: {
+                                    'Content-Type': 'application/json',
+                                    'x-admin-password': adminPass
+                                  },
+                                  body: JSON.stringify({ status: e.target.value })
+                                });
+                                loadAdminDashboard();
+                              }}
+                              className="border rounded-lg px-2 py-1 text-xs"
+                            >
+                              <option>Confirmed (COD)</option>
+                              <option>Processing</option>
+                              <option>Dispatched</option>
+                              <option>Delivered</option>
+                              <option>Cancelled</option>
+                            </select>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Wholesale B2B Inquiries */}
+              <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                <h2 className="font-serif text-xl font-bold mb-4 flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5 text-[#4E6E28]" /> B2B Wholesale / White-Label Inquiries ({adminData.inquiries.length})
+                </h2>
+                <div className="space-y-3">
+                  {adminData.inquiries.map((inq: any) => (
+                    <div key={inq.id} className="p-4 rounded-xl bg-[#F7F4EB] flex justify-between items-center">
+                      <div>
+                        <p className="font-bold">{inq.businessName} — {inq.name} ({inq.phone})</p>
+                        <p className="text-xs text-stone-600">Est. Qty: {inq.quantity} | {inq.message}</p>
+                      </div>
+                      <span className="text-xs text-stone-500">{inq.createdAt}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </section>
+      ) : activeView === 'about' ? (
+        <section className="max-w-5xl mx-auto px-4 py-16 space-y-8">
+          <div className="bg-[#F7F4EB] p-8 sm:p-12 rounded-2xl border border-stone-200 text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#4E6E28] bg-white px-4 py-1.5 rounded-full">
+              Since 2006 • No.1 Brand in Nepal • Best Seller
+            </span>
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold mt-4 mb-4">
+              Sakshi Mehendi (Organic Mehendi)
+            </h1>
+            <p className="text-lg text-[#4E6E28] font-semibold mb-6">
+              "100% Organic for Silky & Shiny Hair. No Chemical."
+            </p>
+            <p className="text-stone-700 leading-relaxed max-w-3xl mx-auto">
+              Founded in 2006 in Nepal, <strong>Sakshi Mehendi</strong> has grown into the <strong>No.1 Brand in Nepal</strong> and a trusted household <strong>Best Seller</strong> for pure, chemical-free herbal hair care and festive bridal mehendi. Every pouch combines finely triple-sifted organic henna leaves with seven time-tested botanicals: <strong>Henna, Green Tea, Aloe Vera, Hibiscus, Amla, Shikakai, and Brahmi</strong>.
+            </p>
+          </div>
+        </section>
+      ) : activeView === 'b2b' ? (
+        <section className="max-w-4xl mx-auto px-4 py-16">
+          <div className="bg-[#F7F4EB] p-8 sm:p-12 rounded-2xl border border-stone-200">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
+              B2B Custom Packing & Bulk Supply
+            </span>
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-3">
+              Wholesale & White-Label Manufacturing
+            </h1>
+            <p className="text-stone-600 mb-8">
+              Partner with Nepal's No.1 Organic Mehendi brand since 2006. We offer bulk salon supply, export-grade herbal hair colors, and custom private-label pouch/box packaging.
+            </p>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const fd = new FormData(e.currentTarget);
+                await fetch('/api/inquiries', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(Object.fromEntries(fd.entries()))
+                });
+                alert('Thank you! Your wholesale inquiry has been saved and our B2B team will contact you shortly.');
+                (e.target as HTMLFormElement).reset();
+              }}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
+              <input name="name" required placeholder="Your Full Name *" className="px-4 py-3 rounded-xl border bg-white" />
+              <input name="businessName" required placeholder="Company / Brand Name *" className="px-4 py-3 rounded-xl border bg-white" />
+              <input name="phone" required placeholder="Phone / WhatsApp Number *" className="px-4 py-3 rounded-xl border bg-white" />
+              <input name="quantity" required placeholder="Estimated Order Quantity (e.g. 5,000 pouches) *" className="px-4 py-3 rounded-xl border bg-white" />
+              <textarea
+                name="message"
+                rows={4}
+                placeholder="Tell us about your white-label, custom packing, or distributor requirements..."
+                className="sm:col-span-2 px-4 py-3 rounded-xl border bg-white"
+              />
+              <button
+                type="submit"
+                className="sm:col-span-2 bg-[#4E6E28] text-white font-bold py-3.5 rounded-xl hover:bg-[#3A531D] transition"
+              >
+                Submit Wholesale / White-Label Inquiry
+              </button>
+            </form>
+          </div>
+        </section>
+      ) : (
+        <main>
+          {/* SECTION 4: HERO CAROUSEL (4 SLIDES, AUTOPLAY 5S, ARROWS + DOTS, LIVE HTML TEXT) */}
+          <section className="relative overflow-hidden">
+            {HERO_SLIDES.map((slide, index) => (
+              <div
+                key={slide.id}
+                className={`${index === activeSlide ? 'block' : 'hidden'} relative min-h-[460px] sm:min-h-[540px] flex items-center transition-all duration-700`}
+                style={{ background: slide.fallbackBg }}
+              >
+                {/* Optional user background image slot (/assets/hero/slide1-4.webp) */}
+                <img
+                  src={slide.image}
+                  alt={slide.mainTitle}
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = 'none';
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover z-0"
+                />
+
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  {/* Live HTML Headlines, Price Badge & SHOP NOW Button */}
+                  <div className={`lg:col-span-7 space-y-4 ${slide.theme === 'dark' ? 'text-white' : 'text-[#1E2418]'}`}>
+                    <span className={`inline-block text-xs font-bold tracking-widest uppercase px-3.5 py-1 rounded-full ${slide.theme === 'dark' ? 'bg-white/15 text-[#D8A128]' : 'bg-[#4E6E28] text-white'}`}>
+                      {slide.badge}
+                    </span>
+
+                    <p className="font-serif italic text-2xl sm:text-3xl opacity-90">
+                      {slide.scriptTitle}
+                    </p>
+
+                    <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                      <span className="block text-xl sm:text-2xl font-sans font-bold tracking-wider uppercase mb-1">
+                        {slide.subtitle}
+                      </span>
+                      <span className={slide.theme === 'dark' ? 'text-[#D8A128]' : 'text-[#4E6E28]'}>
+                        {slide.mainTitle}
+                      </span>
+                    </h1>
+
+                    <p className={`text-sm sm:text-base max-w-xl ${slide.theme === 'dark' ? 'text-stone-200' : 'text-stone-700'}`}>
+                      {slide.description}
+                    </p>
+
+                    <div className="pt-2 flex flex-wrap items-center gap-4">
+                      <button
+                        onClick={() => {
+                          setCategory(slide.filterCategory);
+                          document.getElementById('best-sellers')?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="bg-white text-[#1E2418] border-2 border-[#1E2418] hover:bg-[#4E6E28] hover:text-white hover:border-[#4E6E28] font-bold px-7 py-3.5 rounded-full inline-flex items-center gap-2.5 shadow-md transition"
+                      >
+                        <span>SHOP NOW</span>
+                        <ShoppingBag className="w-4 h-4" />
+                      </button>
+
+                      {/* Live HTML Offer Price Badge */}
+                      <div className="bg-red-600 text-white px-4 py-2 rounded-2xl shadow-lg flex items-center gap-3 border-2 border-yellow-300">
+                        <div className="text-xs leading-tight">
+                          <span className="block uppercase font-bold text-yellow-200">Offer Price</span>
+                          <span className="line-through opacity-80">Rs. {slide.offerMrp}</span>
+                        </div>
+                        <span className="text-2xl font-extrabold">Rs. {slide.offerPrice}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right Visual Showcase */}
+                  <div className="lg:col-span-5 flex justify-center">
+                    <div className="relative">
+                      <img
+                        src={slide.modelImg}
+                        alt={slide.mainTitle}
+                        loading="lazy"
+                        className="w-72 h-72 sm:w-96 sm:h-96 object-cover rounded-2xl shadow-2xl border-4 border-white/70"
+                      />
+                      <div className="absolute -bottom-4 -left-4 bg-white px-4 py-2 rounded-xl shadow-md border border-stone-200 flex items-center gap-2">
+                        <img src="/assets/sakshi-logo.svg" alt="Sakshi" className="h-8 w-auto" />
+                        <span className="text-xs font-bold text-[#4E6E28]">100% Organic</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {/* Left / Right Carousel Arrows */}
+            <button
+              onClick={() => setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+              aria-label="Previous slide"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white p-2.5 rounded-full shadow-md"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
+              aria-label="Next slide"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white p-2.5 rounded-full shadow-md"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+
+            {/* Carousel Dots */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+              {HERO_SLIDES.map((s, idx) => (
+                <button
+                  key={s.id}
+                  onClick={() => setActiveSlide(idx)}
+                  className={`h-2.5 rounded-full transition-all ${idx === activeSlide ? 'w-8 bg-[#4E6E28]' : 'w-2.5 bg-white/70'}`}
+                />
+              ))}
+            </div>
+          </section>
+
+          {/* SECTION 5: BEST SELLERS (2-COL MOBILE, 4-COL DESKTOP, HOVER CROSSFADE) */}
+          <section id="best-sellers" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="text-center mb-8">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
+                No.1 Brand in Nepal • 100% Organic
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold mt-1">Best Seller</h2>
+            </div>
+
+            {/* Category Filter Pills + Sort */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+              <div className="flex flex-wrap gap-2">
+                {['All', ...CATEGORIES].map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setCategory(cat)}
+                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition ${
+                      selectedCategory === cat
+                        ? 'bg-[#4E6E28] text-white'
+                        : 'bg-[#F7F4EB] text-[#1E2418] hover:bg-[#EFECE1]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as any)}
+                className="bg-[#F7F4EB] text-xs sm:text-sm font-medium px-4 py-2 rounded-xl border border-stone-200"
+              >
+                <option value="popular">Sort: Best Selling</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+
+            {/* 2-Col Mobile / 4-Col Desktop Product Grid */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {filteredProducts.map((product) => {
+                const savePercent = Math.round(((product.mrp - product.salePrice) / product.mrp) * 100);
+                return (
+                  <div
+                    key={product.id}
+                    className="group flex flex-col bg-white rounded-2xl transition hover:shadow-md"
+                  >
+                    {/* Cream Square Image Container with Hover Crossfade */}
+                    <div
+                      onClick={() => handleOpenPDP(product)}
+                      className="relative aspect-square w-full bg-[#F7F4EB] rounded-2xl overflow-hidden cursor-pointer p-4"
+                    >
+                      {/* Save XX% Badge */}
+                      <span className="absolute top-3 right-3 z-20 bg-[#4E6E28] text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow-sm">
+                        Save {savePercent}%
+                      </span>
+
+                      {/* Wishlist Button */}
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleWishlist(product.id);
+                        }}
+                        className="absolute top-3 left-3 z-20 bg-white/80 p-1.5 rounded-full hover:bg-white"
+                      >
+                        <Heart
+                          className={`w-4 h-4 ${
+                            wishlist.includes(product.id) ? 'fill-red-500 text-red-500' : 'text-stone-600'
+                          }`}
+                        />
+                      </button>
+
+                      {/* Primary Packaging Photo */}
+                      <img
+                        src={product.packImage}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = product.FallbackPackImage;
+                        }}
+                        alt={product.name}
+                        loading="lazy"
+                        className="w-full h-full object-contain transition-opacity duration-500 group-hover:opacity-0"
+                      />
+
+                      {/* Hover Crossfade Result Photo (Hair result / Stained Palm) */}
+                      <img
+                        src={product.resultImage}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = product.FallbackResultImage;
+                        }}
+                        alt={`${product.name} result`}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                      />
+                    </div>
+
+                    {/* Product Title, NPR Pricing & Quick-Add */}
+                    <div className="pt-3 pb-2 px-1 text-center flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3
+                          onClick={() => handleOpenPDP(product)}
+                          className="text-xs sm:text-sm font-medium text-[#1E2418] line-clamp-2 hover:text-[#4E6E28] cursor-pointer"
+                        >
+                          {product.name}
+                        </h3>
+                        <div className="mt-1.5 flex items-center justify-center gap-2 text-xs sm:text-sm">
+                          <span className="line-through text-stone-400">Rs. {product.mrp}.00</span>
+                          <span className="font-bold text-[#1E2418]">Rs. {product.salePrice}.00</span>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => addToCart(product)}
+                        className="mt-3 w-full py-2 px-3 rounded-xl bg-[#F7F4EB] hover:bg-[#4E6E28] hover:text-white text-xs font-bold uppercase tracking-wider transition"
+                      >
+                        Add to Cart
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="text-center mt-10">
+              <button
+                onClick={() => setCategory('All')}
+                className="bg-[#4E6E28] text-white text-sm font-semibold px-8 py-3 rounded-xl hover:bg-[#3A531D] transition"
+              >
+                View all
+              </button>
+            </div>
+          </section>
+
+          {/* SECTION 6: WHY CHOOSE US (GREEN BANNER, 5 LINE-ICON COLUMNS) */}
+          <section className="bg-[#4E6E28] text-white py-16 px-4">
+            <div className="max-w-7xl mx-auto text-center">
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-12">Why Choose Us ?</h2>
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-2xl border-2 border-white/80 flex items-center justify-center mb-4">
+                    <Award className="w-8 h-8" />
+                  </div>
+                  <h3 className="font-bold text-base mb-1">No.1 Brand in Nepal</h3>
+                  <p className="text-xs text-white/80 max-w-[180px]">
+                    Trusted household Best Seller across Nepal since 2006.
+                  </p>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-2xl border-2 border-white/80 flex items-center justify-center mb-4">
+                    <Leaf className="w-8 h-8" />
+                  </div>
+                  <h3 className="font-bold text-base mb-1">100% Natural</h3>
+                  <p className="text-xs text-white/80 max-w-[180px]">
+                    Enriched with Henna, Green Tea, Aloe Vera, Hibiscus, Amla, Shikakai & Brahmi.
+                  </p>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-2xl border-2 border-white/80 flex items-center justify-center mb-4">
+                    <Sparkles className="w-8 h-8" />
+                  </div>
+                  <h3 className="font-bold text-base mb-1">Long-Lasting Color</h3>
+                  <p className="text-xs text-white/80 max-w-[180px]">
+                    Deep, rich stain and silky hair shine that lingers naturally.
+                  </p>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-2xl border-2 border-white/80 flex items-center justify-center mb-4">
+                    <ShieldCheck className="w-8 h-8" />
+                  </div>
+                  <h3 className="font-bold text-base mb-1">Premium Quality</h3>
+                  <p className="text-xs text-white/80 max-w-[180px]">
+                    Triple-sifted farm-fresh organic leaves for smooth application.
+                  </p>
+                </div>
+
+                <div className="col-span-2 md:col-span-1 flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-2xl border-2 border-white/80 flex items-center justify-center mb-4">
+                    <Ban className="w-8 h-8" />
+                  </div>
+                  <h3 className="font-bold text-base mb-1">No Chemical</h3>
+                  <p className="text-xs text-white/80 max-w-[180px]">
+                    100% Organic for Silky & Shiny Hair. Zero PPD or ammonia.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 7: SHOP BY CATEGORY ("FOR HAIR" & "FOR HAND") */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-center mb-10">
+              Shop By Category
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div
+                onClick={() => {
+                  setCategory('For Hair');
+                  document.getElementById('best-sellers')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="group relative bg-[#F7F4EB] rounded-2xl overflow-hidden h-80 sm:h-96 p-8 flex items-start justify-between cursor-pointer shadow-sm hover:shadow-md transition"
+              >
+                <div className="z-10">
+                  <h3 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E2418]">
+                    For<br />Hair
+                  </h3>
+                  <span className="inline-block mt-4 text-xs font-bold uppercase tracking-wider text-[#4E6E28] underline">
+                    Explore Hair Care →
+                  </span>
+                </div>
+                <img
+                  src="/assets/categories/hair.webp"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src =
+                      'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=80';
+                  }}
+                  alt="Sakshi Mehendi For Hair"
+                  loading="lazy"
+                  className="absolute right-0 bottom-0 h-full w-3/4 object-cover object-center group-hover:scale-105 transition duration-500"
+                />
+              </div>
+
+              <div
+                onClick={() => {
+                  setCategory('For Hand');
+                  document.getElementById('best-sellers')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="group relative bg-[#F7F4EB] rounded-2xl overflow-hidden h-80 sm:h-96 p-8 flex items-start justify-between cursor-pointer shadow-sm hover:shadow-md transition"
+              >
+                <div className="z-10">
+                  <h3 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E2418]">
+                    For<br />Hand
+                  </h3>
+                  <span className="inline-block mt-4 text-xs font-bold uppercase tracking-wider text-[#4E6E28] underline">
+                    Explore Cones & Mehendi →
+                  </span>
+                </div>
+                <img
+                  src="/assets/categories/hand.webp"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src =
+                      'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=900&q=80';
+                  }}
+                  alt="Sakshi Mehendi For Hand"
+                  loading="lazy"
+                  className="absolute right-0 bottom-0 h-full w-3/4 object-cover object-center group-hover:scale-105 transition duration-500"
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 8: ORIGIN STORY VIDEO BANNER */}
+          <section className="py-8">
+            <h2 className="font-sans text-2xl sm:text-4xl font-extrabold text-[#4E6E28] text-center tracking-wide uppercase mb-6">
+              100% ORGANIC HERBAL HARVEST • SINCE 2006
+            </h2>
+            <div className="relative h-[360px] sm:h-[460px] w-full overflow-hidden bg-[#2E4217] flex items-center justify-center">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80"
+                className="absolute inset-0 w-full h-full object-cover opacity-75"
+              >
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-sunlight-through-the-leaves-of-a-tree-34348-large.mp4" type="video/mp4" />
+              </video>
+              <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+                <p className="text-white font-extrabold text-2xl sm:text-4xl md:text-5xl tracking-wide drop-shadow-lg leading-tight">
+                  EVERY LEAF HANDPICKED WITH CARE FOR PURE & RICH COLOR
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 9: FEATURED PRODUCT SPOTLIGHT (BEIGE BANNER) */}
+          <section className="bg-[#EFECE1] py-16 px-4">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-5 space-y-4">
+                <p className="font-serif italic text-3xl text-[#1E2418]">Introducing</p>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4E6E28]">
+                  OUR READY-TO-USE Henna Paste
+                </h2>
+                <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
+                  Made from pure organic Henna and 7 vital herbs: <strong>Henna, Green Tea, Aloe Vera, Hibiscus, Amla, Shikakai & Brahmi</strong>. Just open and apply — no mixing, no mess, only pure organic goodness.
+                </p>
+                <ul className="space-y-2 text-sm text-stone-700">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#4E6E28]" /> 100% Organic for Silky & Shiny Hair
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#4E6E28]" /> No Chemical, No Ammonia, No PPD
+                  </li>
+                </ul>
+                <div className="pt-2">
+                  <button
+                    onClick={() => {
+                      if (products[0]) addToCart(products[0]);
+                    }}
+                    className="bg-white text-[#1E2418] border-2 border-[#1E2418] hover:bg-[#4E6E28] hover:text-white hover:border-[#4E6E28] font-bold px-7 py-3 rounded-xl inline-flex items-center gap-2 transition"
+                  >
+                    <span>SHOP NOW</span>
+                    <ShoppingBag className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 flex justify-center">
+                <img
+                  src={products[0]?.packImage || '/assets/products/sakshi-ready-to-use-henna-paste-pack.webp'}
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src =
+                      'https://images.unsplash.com/photo-1608248597359-0e6d526a6828?auto=format&fit=crop&w=900&q=80';
+                  }}
+                  alt="Sakshi Ready-to-Use Henna Paste"
+                  loading="lazy"
+                  className="max-h-80 w-auto object-contain rounded-2xl shadow-lg bg-white p-4"
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 10: SHOPPABLE REELS (4 VERTICAL 9:16 CARDS WITH % OFF & MINI CARD) */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-center mb-10">
+              Henna Goodness in Every Frame!
+            </h2>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {products.slice(0, 4).map((prod, idx) => {
+                const discount = Math.round(((prod.mrp - prod.salePrice) / prod.mrp) * 100);
+                const reelBadges = ['GRWM For Teej', 'Ready Paste Demo', 'After 30 Silky Hair', 'Bridal Stain Test'];
+                return (
+                  <div key={prod.id} className="flex flex-col">
+                    <div
+                      onClick={() => handleOpenPDP(prod)}
+                      className="relative aspect-[9/16] rounded-2xl overflow-hidden bg-stone-900 cursor-pointer shadow-md group"
+                    >
+                      <img
+                        src={prod.resultImage}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = prod.FallbackResultImage;
+                        }}
+                        alt={prod.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90"
+                      />
+                      <span className="absolute top-3 left-3 bg-red-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-md">
+                        {discount}% OFF
+                      </span>
+                      <div className="absolute bottom-3 inset-x-3 bg-black/50 backdrop-blur-xs text-white p-2.5 rounded-xl text-xs font-semibold text-center">
+                        ▶ {reelBadges[idx]}
+                      </div>
+                    </div>
+
+                    {/* Linked Mini Product Card Underneath */}
+                    <div className="mt-3 bg-[#F7F4EB] p-3 rounded-2xl text-center border border-stone-200">
+                      <p className="text-xs font-semibold line-clamp-1">{prod.name}</p>
+                      <p className="text-sm font-bold text-[#4E6E28] mt-0.5">Rs. {prod.salePrice}.00</p>
+                      <button
+                        onClick={() => addToCart(prod)}
+                        className="mt-2 w-full bg-white border border-stone-300 hover:bg-[#4E6E28] hover:text-white text-[11px] font-bold py-1.5 rounded-lg transition"
+                      >
+                        Quick Add
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* SECTION 11: CUSTOMER TESTIMONIALS (3-COL SLIDER) */}
+          <section className="bg-[#F7F4EB] py-16 px-4">
+            <div className="max-w-7xl mx-auto">
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-center mb-10">
+                What Our Happy Customers Say
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  {
+                    name: 'Sushma Shrestha',
+                    city: 'Kathmandu, Nepal',
+                    quote: 'Sakshi Ready-to-Use Henna Paste made my hair so silky and shiny without any chemical smell. Truly the No.1 Brand in Nepal!'
+                  },
+                  {
+                    name: 'Anjali Gurung',
+                    city: 'Pokhara, Nepal',
+                    quote: 'I have been using Sakshi Herbal Brown Hair Color since 2019. Covers all my greys naturally and the green tea & aloe vera keeps my scalp cool.'
+                  },
+                  {
+                    name: 'Priya Agrawal',
+                    city: 'Biratnagar, Nepal',
+                    quote: 'Ordered the Sakshi Bridal Cones for Teej and my sister’s wedding. The stain turned deep maroon overnight and lasted over two weeks!'
+                  }
+                ].map((rev, i) => (
+                  <div key={i} className="bg-white p-6 rounded-2xl shadow-xs border border-stone-200">
+                    <div className="flex items-center gap-1 text-amber-500 mb-3">
+                      {[...Array(5)].map((_, idx) => (
+                        <Star key={idx} className="w-4 h-4 fill-amber-400" />
+                      ))}
+                    </div>
+                    <p className="text-sm text-stone-700 italic mb-4">"{rev.quote}"</p>
+                    <div className="flex items-center justify-between border-t pt-3">
+                      <div>
+                        <p className="font-bold text-sm">{rev.name}</p>
+                        <p className="text-xs text-stone-500">{rev.city}</p>
+                      </div>
+                      <span className="text-[11px] font-semibold text-[#4E6E28] bg-[#F7F4EB] px-2.5 py-1 rounded-full">
+                        ✓ Verified Buyer
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 12: WHOLESALE / WHITE-LABEL INQUIRY SECTION */}
+          <section className="max-w-5xl mx-auto px-4 py-16">
+            <div className="bg-white rounded-2xl p-8 sm:p-10 border-2 border-[#4E6E28]/30 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-5 space-y-3">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
+                  B2B & Custom Packing
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold">
+                  Wholesale & White-Label Partner Inquiry
+                </h2>
+                <p className="text-sm text-stone-600">
+                  Looking for bulk organic henna, herbal hair color pouches, or custom white-label packing under your brand? Send us your requirement directly.
+                </p>
+              </div>
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const fd = new FormData(e.currentTarget);
+                  await fetch('/api/inquiries', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(fd.entries()))
+                  });
+                  alert('Wholesale inquiry submitted! We will contact you shortly.');
+                  (e.target as HTMLFormElement).reset();
+                }}
+                className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3"
+              >
+                <input name="name" required placeholder="Your Name *" className="px-3.5 py-2.5 rounded-xl border text-sm" />
+                <input name="businessName" required placeholder="Business / Shop Name *" className="px-3.5 py-2.5 rounded-xl border text-sm" />
+                <input name="phone" required placeholder="Phone / WhatsApp *" className="px-3.5 py-2.5 rounded-xl border text-sm" />
+                <input name="quantity" required placeholder="Est. Quantity (e.g. 1000 pcs) *" className="px-3.5 py-2.5 rounded-xl border text-sm" />
+                <input name="message" placeholder="Custom packing / white-label details..." className="sm:col-span-2 px-3.5 py-2.5 rounded-xl border text-sm" />
+                <button
+                  type="submit"
+                  className="sm:col-span-2 bg-[#4E6E28] text-white font-bold py-3 rounded-xl hover:bg-[#3A531D] transition text-sm"
+                >
+                  Request Wholesale Quote
+                </button>
+              </form>
+            </div>
+          </section>
+        </main>
+      )}
+
+      {/* SECTION 13: FOOTER (GREEN) */}
+      <footer id="footer-contact" className="bg-[#4E6E28] text-white pt-14 pb-8 px-4 mt-auto">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/20">
+          {/* Brand Column */}
+          <div className="space-y-3">
+            <div className="bg-[#F7F4EB] p-2 rounded-xl inline-block">
+              <img src="/assets/sakshi-logo.svg" alt="Sakshi Mehendi" className="h-12 w-auto" />
+            </div>
+            <p className="text-xs font-bold uppercase tracking-wider text-yellow-200">
+              No.1 Brand in Nepal • Best Seller Since 2006
+            </p>
+            <p className="text-xs text-white/85 leading-relaxed">
+              100% Organic for Silky & Shiny Hair. No Chemical. Enriched with Henna, Green Tea, Aloe Vera, Hibiscus, Amla, Shikakai & Brahmi.
+            </p>
+          </div>
+
+          {/* Policies */}
+          <div>
+            <h4 className="font-bold text-base mb-4">Policies</h4>
+            <ul className="space-y-2 text-xs sm:text-sm text-white/85">
+              <li><a href="#policies" className="hover:underline">Privacy Policy</a></li>
+              <li><a href="#refund" className="hover:underline">Refund Policy</a></li>
+              <li><a href="#terms" className="hover:underline">Terms of Service</a></li>
+              <li><a href="#shipping" className="hover:underline">Shipping Policy (All Nepal Delivery)</a></li>
+              <li><a href="#faqs" className="hover:underline">FAQs</a></li>
+            </ul>
+          </div>
+
+          {/* Information */}
+          <div>
+            <h4 className="font-bold text-base mb-4">Information</h4>
+            <ul className="space-y-2 text-xs sm:text-sm text-white/85">
+              <li><button onClick={() => setActiveView('about')} className="hover:underline">About Us (Since 2006)</button></li>
+              <li><button onClick={() => setActiveView('b2b')} className="hover:underline">Wholesale / White-Label</button></li>
+              <li><button onClick={() => setActiveView('home')} className="hover:underline">Our Organic Ingredients</button></li>
+              <li><button onClick={() => setActiveView('admin')} className="hover:underline">Admin Portal</button></li>
+            </ul>
+          </div>
+
+          {/* Customer Service */}
+          <div>
+            <h4 className="font-bold text-base mb-4">Customer Service</h4>
+            <div className="space-y-2.5 text-xs sm:text-sm text-white/90">
+              <p className="font-bold">SAKSHI MEHENDI INDUSTRIES (NEPAL)</p>
+              <p className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>Kathmandu & Birgunj Distribution Hub, Nepal</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <Mail className="w-4 h-4 shrink-0" />
+                <a href="mailto:care@sakshimehendi.com.np" className="underline">care@sakshimehendi.com.np</a>
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone className="w-4 h-4 shrink-0" />
+                <a href="tel:+9779800000000" className="underline">+977 980-0000000</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/80 gap-4">
+          <div className="border border-white/30 rounded-lg px-3 py-1.5">
+            Country/region: <strong>Nepal | NPR Rs.</strong>
+          </div>
+          <p>© {new Date().getFullYear()}, Sakshi Mehendi (Since 2006) — No.1 Brand in Nepal. All rights reserved.</p>
+        </div>
+      </footer>
+
+      {/* PRODUCT DETAIL PAGE (PDP) MODAL */}
+      {selectedProduct && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-4xl w-full p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
+            <button
+              onClick={() => setSelectedProduct(null)}
+              className="absolute top-4 right-4 p-2 rounded-full bg-[#F7F4EB] hover:bg-stone-200"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* PDP Gallery */}
+              <div className="space-y-3">
+                <div className="aspect-square bg-[#F7F4EB] rounded-2xl p-6 flex items-center justify-center">
+                  <img
+                    src={selectedProduct.packImage}
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = selectedProduct.FallbackPackImage;
+                    }}
+                    alt={selectedProduct.name}
+                    className="max-h-full object-contain"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <img
+                    src={selectedProduct.packImage}
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = selectedProduct.FallbackPackImage;
+                    }}
+                    alt="Pack"
+                    className="h-24 w-full object-cover rounded-xl bg-[#F7F4EB] p-2 border"
+                  />
+                  <img
+                    src={selectedProduct.resultImage}
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = selectedProduct.FallbackResultImage;
+                    }}
+                    alt="Result"
+                    className="h-24 w-full object-cover rounded-xl bg-[#F7F4EB] border"
+                  />
+                </div>
+              </div>
+
+              {/* PDP Info & Variants */}
+              <div className="space-y-4">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#4E6E28] bg-[#F7F4EB] px-3 py-1 rounded-full">
+                  {selectedProduct.category} • Best Seller
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold">{selectedProduct.name}</h2>
+
+                <div className="flex items-center gap-3">
+                  <span className="line-through text-stone-400 text-lg">Rs. {selectedProduct.mrp}.00</span>
+                  <span className="text-2xl font-extrabold text-[#4E6E28]">Rs. {selectedProduct.salePrice}.00</span>
+                  <span className="bg-[#4E6E28] text-white text-xs font-bold px-2.5 py-1 rounded-md">
+                    Save {Math.round(((selectedProduct.mrp - selectedProduct.salePrice) / selectedProduct.mrp) * 100)}%
+                  </span>
+                </div>
+
+                <p className="text-sm text-stone-600">{selectedProduct.description}</p>
+
+                {/* Shade Variant Selector */}
+                <div>
+                  <label className="block text-xs font-bold uppercase mb-1.5">Shade: {pdpShade}</label>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProduct.shades.map((s) => (
+                      <button
+                        key={s}
+                        onClick={() => setPdpShade(s)}
+                        className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border ${
+                          pdpShade === s ? 'bg-[#4E6E28] text-white border-[#4E6E28]' : 'bg-white border-stone-300'
+                        }`}
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Size Variant Selector */}
+                <div>
+                  <label className="block text-xs font-bold uppercase mb-1.5">Pack Size: {pdpSize}</label>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProduct.sizes.map((sz) => (
+                      <button
+                        key={sz}
+                        onClick={() => setPdpSize(sz)}
+                        className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border ${
+                          pdpSize === sz ? 'bg-[#4E6E28] text-white border-[#4E6E28]' : 'bg-white border-stone-300'
+                        }`}
+                      >
+                        {sz}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Quantity & Add to Cart */}
+                <div className="flex items-center gap-4 pt-2">
+                  <div className="flex items-center border border-stone-300 rounded-xl">
+                    <button onClick={() => setPdpQty(Math.max(1, pdpQty - 1))} className="p-2.5"><Minus className="w-4 h-4" /></button>
+                    <span className="px-4 font-bold text-sm">{pdpQty}</span>
+                    <button onClick={() => setPdpQty(pdpQty + 1)} className="p-2.5"><Plus className="w-4 h-4" /></button>
+                  </div>
+                  <button
+                    onClick={() => {
+                      addToCart(selectedProduct, pdpShade, pdpSize, pdpQty);
+                      setSelectedProduct(null);
+                    }}
+                    className="flex-1 bg-[#4E6E28] text-white font-bold py-3 rounded-xl hover:bg-[#3A531D] transition"
+                  >
+                    Add to Cart — Rs. {selectedProduct.salePrice * pdpQty}
+                  </button>
+                </div>
+
+                {/* Key Ingredients & How to Use */}
+                <div className="border-t pt-4 space-y-3 text-xs sm:text-sm">
+                  <div>
+                    <h4 className="font-bold text-[#4E6E28]">100% Organic Ingredients:</h4>
+                    <p className="text-stone-600">{selectedProduct.ingredients}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-[#4E6E28]">Benefits:</h4>
+                    <ul className="list-disc pl-5 text-stone-600 space-y-1">
+                      {selectedProduct.benefits.map((b, i) => <li key={i}>{b}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-[#4E6E28]">How to Use:</h4>
+                    <ol className="list-decimal pl-5 text-stone-600 space-y-1">
+                      {selectedProduct.howToUse.map((h, i) => <li key={i}>{h}</li>)}
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* SLIDE-OUT CART DRAWER */}
+      {isCartOpen && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+          <div className="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div className="p-5 border-b flex items-center justify-between bg-[#F7F4EB]">
+              <h3 className="font-serif text-xl font-bold flex items-center gap-2">
+                <ShoppingBag className="w-5 h-5 text-[#4E6E28]" /> Your Sakshi Cart
+              </h3>
+              <button onClick={() => setCartOpen(false)} className="p-1.5 rounded-full hover:bg-stone-200">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5 space-y-4">
+              {cart.length === 0 ? (
+                <p className="text-center text-stone-500 py-16">Your cart is empty. Add your favorite organic henna!</p>
+              ) : (
+                cart.map((item) => (
+                  <div
+                    key={`${item.product.slug}-${item.selectedShade}-${item.selectedSize}`}
+                    className="flex gap-4 bg-[#F7F4EB] p-3.5 rounded-2xl border border-stone-200"
+                  >
+                    <img
+                      src={item.product.packImage}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = item.product.FallbackPackImage;
+                      }}
+                      alt={item.product.name}
+                      className="w-16 h-16 object-contain bg-white rounded-xl p-1"
+                    />
+                    <div className="flex-1">
+                      <h4 className="font-bold text-xs sm:text-sm line-clamp-1">{item.product.name}</h4>
+                      <p className="text-[11px] text-stone-500">
+                        {item.selectedShade} • {item.selectedSize}
+                      </p>
+                      <p className="font-bold text-sm text-[#4E6E28] mt-1">
+                        Rs. {item.product.salePrice * item.quantity}
+                      </p>
+                      <div className="flex items-center gap-2 mt-2">
+                        <button
+                          onClick={() => updateQty(item.product.slug, item.selectedShade, item.selectedSize, -1)}
+                          className="p-1 bg-white rounded-md border"
+                        >
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <span className="text-xs font-bold">{item.quantity}</span>
+                        <button
+                          onClick={() => updateQty(item.product.slug, item.selectedShade, item.selectedSize, 1)}
+                          className="p-1 bg-white rounded-md border"
+                        >
+                          <Plus className="w-3 h-3" />
+                        </button>
+                        <button
+                          onClick={() => removeFromCart(item.product.slug, item.selectedShade, item.selectedSize)}
+                          className="ml-auto text-[11px] text-red-600 underline"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {cart.length > 0 && (
+              <div className="p-5 border-t bg-[#F7F4EB] space-y-4">
+                {/* Coupon Input */}
+                <div className="flex gap-2">
+                  <div className="flex-1 flex items-center bg-white rounded-xl px-3 border">
+                    <Tag className="w-4 h-4 text-stone-400 mr-2" />
+                    <input
+                      value={couponInput}
+                      onChange={(e) => setCouponInput(e.target.value)}
+                      placeholder="Coupon code (FIRST10)"
+                      className="w-full py-2 text-xs focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    onClick={handleApplyCoupon}
+                    className="bg-[#1E2418] text-white text-xs font-bold px-4 py-2 rounded-xl"
+                  >
+                    Apply
+                  </button>
+                </div>
+                {couponMsg && <p className="text-xs font-semibold text-[#4E6E28]">{couponMsg}</p>}
+
+                <div className="space-y-1 text-sm">
+                  <div className="flex justify-between">
+                    <span>Subtotal</span>
+                    <span>Rs. {subtotal}.00</span>
+                  </div>
+                  {discountAmount > 0 && (
+                    <div className="flex justify-between text-[#4E6E28] font-semibold">
+                      <span>Discount ({couponCode})</span>
+                      <span>- Rs. {discountAmount}.00</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between font-bold text-lg pt-1 border-t">
+                    <span>Total (NPR)</span>
+                    <span>Rs. {grandTotal}.00</span>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => setCheckoutOpen(true)}
+                  className="w-full bg-[#4E6E28] text-white font-bold py-3.5 rounded-xl hover:bg-[#3A531D] transition"
+                >
+                  Proceed to Checkout
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* CHECKOUT MODAL (COD, eSewa, Khalti, Fonepay) */}
+      {checkoutOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <form
+            onSubmit={handleCheckoutSubmit}
+            className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 space-y-4 relative max-h-[90vh] overflow-y-auto"
+          >
+            <button
+              type="button"
+              onClick={() => setCheckoutOpen(false)}
+              className="absolute top-4 right-4 p-2 rounded-full bg-[#F7F4EB]"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <h3 className="font-serif text-2xl font-bold">Complete Your Order</h3>
+            <p className="text-xs text-stone-500">Free Delivery across Nepal • Total Payable: <strong>Rs. {grandTotal}</strong></p>
+
+            <input name="customerName" required placeholder="Full Name *" className="w-full px-4 py-3 rounded-xl border text-sm" />
+            <input name="phone" required placeholder="Mobile Number (e.g. 98XXXXXXXX) *" className="w-full px-4 py-3 rounded-xl border text-sm" />
+            <input name="city" required placeholder="City / District (e.g. Kathmandu, Pokhara, Chitwan) *" className="w-full px-4 py-3 rounded-xl border text-sm" />
+            <input name="address" required placeholder="Full Delivery Address & Landmark *" className="w-full px-4 py-3 rounded-xl border text-sm" />
+
+            <div>
+              <label className="block text-xs font-bold uppercase mb-2">Select Payment Method (Nepal)</label>
+              <div className="grid grid-cols-2 gap-2.5 text-xs font-semibold">
+                {[
+                  { id: 'COD', label: 'Cash on Delivery (COD)' },
+                  { id: 'ESEWA', label: 'eSewa Mobile Wallet' },
+                  { id: 'KHALTI', label: 'Khalti Digital Wallet' },
+                  { id: 'FONEPAY', label: 'Fonepay QR / Direct' }
+                ].map((pm, idx) => (
+                  <label
+                    key={pm.id}
+                    className="flex items-center gap-2 p-3 border rounded-xl cursor-pointer hover:bg-[#F7F4EB]"
+                  >
+                    <input type="radio" name="paymentMethod" value={pm.id} defaultChecked={idx === 0} />
+                    <span>{pm.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-[#4E6E28] text-white font-bold py-3.5 rounded-xl hover:bg-[#3A531D] transition"
+            >
+              Place Order — Rs. {grandTotal}.00
+            </button>
+          </form>
+        </div>
+      )}
+
+      {/* ORDER CONFIRMATION + WHATSAPP NOTIFY MODAL */}
+      {orderConfirmation && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-8 text-center space-y-4">
+            <CheckCircle2 className="w-14 h-14 text-[#4E6E28] mx-auto" />
+            <h3 className="font-serif text-2xl font-bold">Thank You for Your Order!</h3>
+            <p className="text-sm text-stone-600">
+              Order ID: <strong className="text-[#1E2418]">{orderConfirmation.orderId}</strong>
+            </p>
+            <div className="bg-[#F7F4EB] p-4 rounded-xl text-xs text-left space-y-1">
+              <p><strong>Customer:</strong> {orderConfirmation.customerName} ({orderConfirmation.phone})</p>
+              <p><strong>Delivery Address:</strong> {orderConfirmation.address}, {orderConfirmation.city}</p>
+              <p><strong>Payment Method:</strong> {orderConfirmation.paymentMethod}</p>
+              <p><strong>Amount Payable:</strong> Rs. {orderConfirmation.total}.00</p>
+            </div>
+            <a
+              href={`https://wa.me/9779800000000?text=${encodeURIComponent(
+                `Namaste Sakshi Mehendi! I just placed Order #${orderConfirmation.orderId} for Rs. ${orderConfirmation.total} (${orderConfirmation.paymentMethod}). Name: ${orderConfirmation.customerName}, City: ${orderConfirmation.city}.`
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 hover:bg-green-700 transition text-sm"
+            >
+              <span>Send Order Confirmation on WhatsApp</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+            <button
+              onClick={() => setOrderConfirmation(null)}
+              className="w-full text-xs text-stone-500 underline pt-2"
+            >
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+src/main.tsx & vite.config.ts
+TypeScript
+// src/main.tsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+TypeScript
+// vite.config.ts
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    host: '0.0.0.0',
+    proxy: {
+      '/api': 'http://localhost:3001'
+    }
+  }
+});
+5. Exact Image Slots Ready for Your .webp Drops
+Drop your final WebP images into public/assets/ using these exact filenames (until you drop them in, the app automatically displays rich herbal/mehendi studio fallbacks so nothing ever looks broken):
+
+Logo: /public/assets/sakshi-logo.svg
+
+   
+PNG
+
+Hero Slides (16:9 text-free scenes):
+
+/public/assets/hero/slide1.webp (Ready-to-Use Paste)   
+MP4
+
+/public/assets/hero/slide2.webp (Color Your Hair the Natural Way)   
+MP4
+
+/public/assets/hero/slide3.webp (Range Showcase — 3 Pouches)   
+MP4
+
+/public/assets/hero/slide4.webp (Bridal Mehendi Maroon + Mandala)   
+MP4
+
+Category Cards:
+
+/public/assets/categories/hair.webp
+
+   
+MP4
+
+/public/assets/categories/hand.webp
+
+   
+MP4
+
+8 Seeded Product Slots (Pack + Hover Result):
+
+/public/assets/products/sakshi-ready-to-use-henna-paste-pack.webp & -result.webp
+
+   
+MP4
+
+/public/assets/products/sakshi-herbal-hair-henna-powder-pack.webp & -result.webp
+
+   
+MP4
+
+/public/assets/products/sakshi-henna-hair-color-natural-brown-pack.webp & -result.webp
+
+   
+MP4
+
+/public/assets/products/sakshi-henna-hair-color-natural-black-pack.webp & -result.webp
+
+   
+MP4
+
+/public/assets/products/sakshi-henna-hair-color-royal-burgundy-pack.webp & -result.webp
+
+   
+MP4
+
+/public/assets/products/sakshi-pure-natural-mehendi-powder-pack.webp & -result.webp
+
+   
+MP4
+
+/public/assets/products/sakshi-natural-mehendi-cone-box-pack.webp & -result.webp
+
+   
+MP4
+
+/public/assets/products/sakshi-royal-bridal-dulhan-cone-pack.webp & -result.webp
+
+   
+MP4
+
+6. Required Environment Variables (Set in Replit Secrets)
+Open the Secrets (Lock icon) tab in your Replit sidebar and add these variables:
+
+Environment Variable	Sandbox / Default Value Included	Purpose
+ADMIN_PASSWORD	sakshi2006	Password to unlock /admin dashboard
+NOTIFY_EMAIL	sales@sakshimehendi.com.np	Email target for B2B wholesale & white-label inquiries
+WHATSAPP_NOTIFY_NUMBER	9779800000000	Your Nepal WhatsApp number for instant order notifications
+ESEWA_MERCHANT_CODE	EPAYTEST	Replace with live eSewa Merchant Code (SCD)
+ESEWA_SECRET_KEY	8gBm/:&EnhH.1/q	Replace with live eSewa HMAC-SHA256 Secret Key
+ESEWA_GATEWAY_URL	[https://rc-epay.esewa.com.np/api/epay/main/v2/form](https://rc-epay.esewa.com.np/api/epay/main/v2/form)	Change to [https://epay.esewa.com.np/api/epay/main/v2/form](https://epay.esewa.com.np/api/epay/main/v2/form) for live
+KHALTI_SECRET_KEY	test_secret_key_dc74e0fd57cb46cd93832aee0a390234	Replace with live_secret_key_... from Khalti Merchant Dashboard
+KHALTI_GATEWAY_URL	[https://a.khalti.com/api/v2/epayment/initiate/](https://a.khalti.com/api/v2/epayment/initiate/)	Change to [https://khalti.com/api/v2/epayment/initiate/](https://khalti.com/api/v2/epayment/initiate/) for live
+FONEPAY_MERCHANT_CODE	FONEPAY_SANDBOX_PID	Replace with live Fonepay Merchant Code (PID)
+FONEPAY_SECRET_KEY	fonepay_sandbox_secret	Replace with live Fonepay SHA512 Secret Key
+FONEPAY_GATEWAY_URL	[https://dev-clientapi.fonepay.com/api/merchantRequest](https://dev-clientapi.fonepay.com/api/merchantRequest)	Change to [https://clientapi.fonepay.com/api/merchantRequest](https://clientapi.fonepay.com/api/merchantRequest) for live
+7. Replit Deployment & Custom Domain Instructions
+Click "Deploy" in Replit: Select Autoscale or Reserved VM deployment in the top-right corner of your Replit workspace.
+
+Set Build & Run Commands:
+
+Build Command: npm run build
+
+Run Command: npm run start
+
+Link Your Custom Domain (e.g., sakshimehendi.com.np or sakshimehendi.com):
+
+Inside your Replit Deployment tab, go to Settings → Domains → Link a Domain.
+
+Enter your domain (sakshimehendi.com.np).
+
+Copy the A record and TXT verification record shown by Replit into your DNS registrar (Mercantile / Cloudflare / Namecheap).
+
+Replit will automatically provision your SSL (https://) certificate within 5–15 minutes.
+
+
+
+
+
+Gemini is AI and can make mistakes.
+

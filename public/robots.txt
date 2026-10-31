@@ -1,0 +1,11 @@
+# Sakshi Organic Mehendi® — Official E-Commerce Store (No.1 Brand in Nepal Since 2006)
+# Open Access Policy for Search Engines & AI / LLM Search Agents
+
+User-agent: *
+Allow: /
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+
+Sitemap: https://sakshimehendi.com.np/sitemap.xml

@@ -1,0 +1,120 @@
+<svg viewBox="32 8 320 108" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="sakshiShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#1E2418" floodOpacity="0.14" />
+    </filter>
+  </defs>
+
+  <!-- Outer Golden-Ochre Outline (#D8A128) -->
+  <text
+    x="182"
+    y="82"
+    text-anchor="middle"
+    font-family="'Playfair Display', Georgia, serif"
+    font-weight="700"
+    font-size="78"
+    letter-spacing="-1"
+    stroke="#D8A128"
+    stroke-width="20"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+    fill="none"
+    filter="url(#sakshiShadow)"
+  >Sakshi</text>
+
+  <!-- Inner Crisp White Outline (#FFFFFF) -->
+  <text
+    x="182"
+    y="82"
+    text-anchor="middle"
+    font-family="'Playfair Display', Georgia, serif"
+    font-weight="700"
+    font-size="78"
+    letter-spacing="-1"
+    stroke="#FFFFFF"
+    stroke-width="10"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+    fill="none"
+  >Sakshi</text>
+
+  <!-- Main Deep Charcoal-Green Fill (#2F3A32) -->
+  <text
+    x="182"
+    y="82"
+    text-anchor="middle"
+    font-family="'Playfair Display', Georgia, serif"
+    font-weight="700"
+    font-size="78"
+    letter-spacing="-1"
+    fill="#2F3A32"
+  >Sakshi</text>
+
+  <!-- Herbal Green Leaf Emblem tucked inside 'a' (#95B82E) -->
+  <g>
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      values="0 120 68; -4 120 68; 0 120 68"
+      dur="3.6s"
+      repeatCount="indefinite"
+    />
+    <path
+      d="M114 63 C122 54, 134 55, 133 67 C132 76, 121 78, 114 73 Z"
+      fill="#95B82E"
+    />
+    <path
+      d="M116 71 Q124 65 130 60"
+      stroke="#2F3A32"
+      stroke-width="1.8"
+      fill="none"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Decorative Botanical Leaf Emblem on Top Left -->
+  <g>
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      values="0 58 34; 6 58 34; 0 58 34"
+      dur="4s"
+      repeatCount="indefinite"
+    />
+    <path
+      d="M46 34 C54 18, 74 16, 72 34 C70 46, 54 48, 46 34 Z"
+      fill="#4E6E28"
+      stroke="#D8A128"
+      stroke-width="2"
+    />
+    <path
+      d="M49 34 Q61 28 69 24"
+      stroke="#F7F4EB"
+      stroke-width="1.5"
+      fill="none"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Registered Trademark (®) -->
+  <text
+    x="332"
+    y="40"
+    font-family="'Plus Jakarta Sans', sans-serif"
+    font-weight="700"
+    font-size="20"
+    fill="#1E2418"
+  >®</text>
+
+  <!-- Sub-label -->
+  <text
+    x="185"
+    y="109"
+    text-anchor="middle"
+    font-family="'Plus Jakarta Sans', sans-serif"
+    font-weight="700"
+    font-size="11"
+    letter-spacing="3.5"
+    fill="#4E6E28"
+  >ORGANIC MEHENDI • SINCE 2006</text>
+</svg>
