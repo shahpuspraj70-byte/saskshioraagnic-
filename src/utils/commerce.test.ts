@@ -505,6 +505,7 @@ test('Nepal #1 SEO dynamic meta, JSON-LD schema, and vercel.json headers are pro
   const vercelJson = JSON.parse(
     fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf-8')
   );
+  assert.equal(vercelJson.installCommand, 'npm install --legacy-peer-deps');
   const headerKeys = vercelJson.headers[0].headers.map((h: any) => h.key);
   assert.ok(headerKeys.includes('Content-Security-Policy'));
   assert.ok(headerKeys.includes('Strict-Transport-Security'));
@@ -512,6 +513,14 @@ test('Nepal #1 SEO dynamic meta, JSON-LD schema, and vercel.json headers are pro
   assert.ok(headerKeys.includes('X-Frame-Options'));
   assert.ok(headerKeys.includes('Referrer-Policy'));
   assert.ok(headerKeys.includes('Permissions-Policy'));
+
+  const pkgJson = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'package.json'), 'utf-8')
+  );
+  assert.equal(pkgJson.devDependencies.esbuild, '^0.27.0');
+
+  const npmrc = fs.readFileSync(path.join(process.cwd(), '.npmrc'), 'utf-8');
+  assert.ok(npmrc.includes('legacy-peer-deps=true'));
 });
 
 test('Vercel Merchant CMS helper validates secret triggers, admin password, and canonical seed state', async () => {
@@ -534,3 +543,4 @@ test('Vercel Merchant CMS helper validates secret triggers, admin password, and 
   assert.ok(initial.coupons.some((c) => c.code === 'FIRST10'));
   assert.ok(initial.coupons.some((c) => c.code === 'BUNDLE15'));
 });
+
