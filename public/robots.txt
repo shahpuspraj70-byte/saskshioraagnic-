@@ -1,11 +1,224 @@
-# Sakshi Organic Mehendi® — Official E-Commerce Store (No.1 Brand in Nepal Since 2006)
-# Open Access Policy for Search Engines & AI / LLM Search Agents
+# Sakshi Organic Mehendi® — Official Storefront (https://saskshioraagnic-zkvy.vercel.app)
+# Section 1: Legitimate Search Engines & AI Search Assistants (ChatGPT Search, Google AI/Gemini, Microsoft Copilot, Perplexity)
 
 User-agent: *
 Allow: /
+Allow: /?product=*
+Allow: /?category=*
 Allow: /api/products
 Allow: /api/reviews
 Disallow: /admin
 Disallow: /api/admin/
+Disallow: /*?portal=*
 
-Sitemap: https://sakshimehendi.com.np/sitemap.xml
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: Googlebot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: Google-Extended
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: GoogleOther
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: Bingbot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: Perplexity-User
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: Applebot-Extended
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: Claude-Web
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: anthropic-ai
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: DeepSeekBot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: DeepSeek-AI
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: Kimi
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: MoonshotBot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: FacebookBot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: DuckAssistBot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+User-agent: YouBot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Allow: /api/reviews
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+# Section 2: OpenAI Model Training Crawler (Kept Separate from OAI-SearchBot)
+User-agent: GPTBot
+Allow: /
+Allow: /?product=*
+Allow: /?category=*
+Allow: /api/products
+Disallow: /admin
+Disallow: /api/admin/
+Disallow: /*?portal=*
+
+Sitemap: https://saskshioraagnic-zkvy.vercel.app/sitemap.xml

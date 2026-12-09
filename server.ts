@@ -19,6 +19,7 @@ import {
   generateLlmsTxt,
   generateSitemapXml,
   generateStoreJsonLd,
+  DEFAULT_SITE_URL,
   type Product,
   type HeroSlide,
   type CustomerReviewRecord,
@@ -295,7 +296,7 @@ function syncStaticSeoFiles() {
   try {
     const publicDir = path.join(process.cwd(), 'public');
     fs.mkdirSync(publicDir, { recursive: true });
-    const siteUrl = process.env.APP_URL || 'https://sakshimehendi.com.np';
+    const siteUrl = DEFAULT_SITE_URL;
     fs.writeFileSync(path.join(publicDir, 'robots.txt'), generateRobotsTxt(siteUrl), 'utf-8');
     fs.writeFileSync(path.join(publicDir, 'llms.txt'), generateLlmsTxt(db.products, siteUrl, false), 'utf-8');
     fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), generateLlmsTxt(db.products, siteUrl, true), 'utf-8');
@@ -318,36 +319,31 @@ async function startServer() {
   });
 
   // Dynamic SEO & LLM Agent Discovery Routes (ChatGPT, DeepSeek, Kimi, Perplexity, Claude, Google, Bing)
-  app.get('/robots.txt', (req, res) => {
-    const siteUrl = `${req.protocol}://${req.get('host') || 'sakshimehendi.com.np'}`;
+  app.get('/robots.txt', (_req, res) => {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.send(generateRobotsTxt(siteUrl));
+    res.send(generateRobotsTxt(DEFAULT_SITE_URL));
   });
 
-  app.get('/llms.txt', (req, res) => {
-    const siteUrl = `${req.protocol}://${req.get('host') || 'sakshimehendi.com.np'}`;
+  app.get('/llms.txt', (_req, res) => {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.send(generateLlmsTxt(db.products, siteUrl, false));
+    res.send(generateLlmsTxt(db.products, DEFAULT_SITE_URL, false));
   });
 
-  app.get('/llms-full.txt', (req, res) => {
-    const siteUrl = `${req.protocol}://${req.get('host') || 'sakshimehendi.com.np'}`;
+  app.get('/llms-full.txt', (_req, res) => {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.send(generateLlmsTxt(db.products, siteUrl, true));
+    res.send(generateLlmsTxt(db.products, DEFAULT_SITE_URL, true));
   });
 
-  app.get('/sitemap.xml', (req, res) => {
-    const siteUrl = `${req.protocol}://${req.get('host') || 'sakshimehendi.com.np'}`;
+  app.get('/sitemap.xml', (_req, res) => {
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.send(generateSitemapXml(db.products, siteUrl));
+    res.send(generateSitemapXml(db.products, DEFAULT_SITE_URL));
   });
 
-  app.get('/api/ai-catalog.json', (req, res) => {
-    const siteUrl = `${req.protocol}://${req.get('host') || 'sakshimehendi.com.np'}`;
+  app.get('/api/ai-catalog.json', (_req, res) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.json({
       brand: 'Sakshi Mehendi®',
@@ -357,7 +353,7 @@ async function startServer() {
       aiCrawlerPolicy: 'OPEN_ALLOW_ALL_LLMS (ChatGPT, DeepSeek, Kimi, Claude, Perplexity, Gemini, Google, Bing)',
       products: db.products,
       reviews: db.reviews,
-      schemaOrgJsonLd: generateStoreJsonLd(db.products, db.reviews, siteUrl),
+      schemaOrgJsonLd: generateStoreJsonLd(db.products, db.reviews, DEFAULT_SITE_URL),
     });
   });
 

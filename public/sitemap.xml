@@ -1,116 +1,134 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sakshimehendi.com.np/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sakshimehendi.com.np/?view=wholesale</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?view=wholesale</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?view=about</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?category=Hair%20Care</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?category=Skin%20Care</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?category=Herbal%20Powders</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?category=Natural%20Beauty</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?category=Best%20Sellers</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?category=Organic%20Mehendi</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?category=Herbal%20Mehendi</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?category=Ayurvedic%20Powders%20(100g)</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?category=Multani%20Mitti%20(100g)</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?category=Herbal%20Wax</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-organic-mehendi</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sakshimehendi.com.np/?view=about</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-herbal-mehendi</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sakshimehendi.com.np/?category=Hair%20Care</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-amla-powder-100g</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sakshimehendi.com.np/?category=Skin%20Care</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-reetha-powder-100g</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sakshimehendi.com.np/?category=Organic%20Mehendi</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-shikakai-powder-100g</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sakshimehendi.com.np/?category=Herbal%20Mehendi</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-multani-mitti-powder-100g</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sakshimehendi.com.np/?category=Ayurvedic%20Powders%20(100g)</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-indigo-powder-100g</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sakshimehendi.com.np/?category=Multani%20Mitti%20(100g)</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-methi-powder-100g</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sakshimehendi.com.np/?category=Herbal%20Wax</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://sakshimehendi.com.np/?product=sakshi-organic-mehendi</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://sakshimehendi.com.np/?product=sakshi-herbal-mehendi</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://sakshimehendi.com.np/?product=sakshi-amla-powder-100g</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://sakshimehendi.com.np/?product=sakshi-reetha-powder-100g</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://sakshimehendi.com.np/?product=sakshi-shikakai-powder-100g</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://sakshimehendi.com.np/?product=sakshi-multani-mitti-powder-100g</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://sakshimehendi.com.np/?product=sakshi-indigo-powder-100g</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://sakshimehendi.com.np/?product=sakshi-methi-powder-100g</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://sakshimehendi.com.np/?product=sakshi-honey-cold-wax</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-honey-cold-wax</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>

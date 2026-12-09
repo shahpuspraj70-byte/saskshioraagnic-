@@ -8,6 +8,7 @@ import {
   type AdminCouponRecord,
   type CustomerReviewRecord,
 } from './commerce';
+import { upgradeToWebpUrl } from './imageOptimization';
 
 export const MERCHANT_CMS_STORAGE_KEY = 'sakshi-merchant-cms-v1';
 export const DEFAULT_ADMIN_PASSCODE = 'sakshi2006';
@@ -178,11 +179,20 @@ export function loadLocalCmsState(): MerchantCmsState {
     return {
       products:
         Array.isArray(parsed.products) && parsed.products.length > 0
-          ? parsed.products
+          ? parsed.products.map((p) => ({
+              ...p,
+              packImage: upgradeToWebpUrl(p.packImage),
+              resultImage: upgradeToWebpUrl(p.resultImage),
+            }))
           : structuredClone(SEED_PRODUCTS),
       heroSlides:
         Array.isArray(parsed.heroSlides) && parsed.heroSlides.length > 0
-          ? parsed.heroSlides
+          ? parsed.heroSlides.map((s) => ({
+              ...s,
+              image: upgradeToWebpUrl(s.image),
+              packImage: s.packImage ? upgradeToWebpUrl(s.packImage) : s.packImage,
+              resultImage: s.resultImage ? upgradeToWebpUrl(s.resultImage) : s.resultImage,
+            }))
           : structuredClone(HERO_SLIDES),
       orders: Array.isArray(parsed.orders)
         ? parsed.orders

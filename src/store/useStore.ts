@@ -6,18 +6,22 @@ import {
   type Product,
   type CartItem,
   type GeoDeliveryLocation,
+  type PriceRangeFilter,
+  type CatalogSortOption,
 } from '../utils/commerce';
 import { SEED_PRODUCTS } from '../data/seedData';
 
-export type SortOption = 'popular' | 'price-asc' | 'price-desc';
+export type SortOption = CatalogSortOption;
 
 interface StoreState {
   cart: CartItem[];
   wishlist: number[];
+  recentlyViewedIds: number[];
   isCartOpen: boolean;
   couponCode: string | null;
   discountPercent: number;
   selectedCategory: string;
+  priceRange: PriceRangeFilter;
   searchQuery: string;
   sortBy: SortOption;
   deliveryLocation: GeoDeliveryLocation | null;
@@ -28,7 +32,9 @@ interface StoreState {
   clearCart: () => void;
   applyCoupon: (code: string | null, percent: number) => void;
   toggleWishlist: (id: number) => void;
+  recordRecentlyViewed: (id: number) => void;
   setCategory: (category: string) => void;
+  setPriceRange: (range: PriceRangeFilter) => void;
   setSearchQuery: (q: string) => void;
   setSortBy: (sort: SortOption) => void;
   setDeliveryLocation: (loc: GeoDeliveryLocation | null) => void;
@@ -55,12 +61,20 @@ function loadPersistedState(): Partial<StoreState> {
           .filter((id: number) => Number.isInteger(id) && id >= 1 && id <= 9)
       : [];
 
+    const safeRecentlyViewed = Array.isArray(parsed?.recentlyViewedIds)
+      ? parsed.recentlyViewedIds
+          .map((id: unknown) => Number(id))
+          .filter((id: number) => Number.isInteger(id) && id >= 1 && id <= 9)
+          .slice(0, 6)
+      : [];
+
     if (validated.tampered) {
       window.localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify({
           cart: validated.cart,
           wishlist: safeWishlist,
+          recentlyViewedIds: safeRecentlyViewed,
           couponCode: validated.couponCode,
           discountPercent: validated.discountPercent,
           deliveryLocation: parsed?.deliveryLocation ?? null,
@@ -71,6 +85,7 @@ function loadPersistedState(): Partial<StoreState> {
     return {
       cart: validated.cart,
       wishlist: safeWishlist,
+      recentlyViewedIds: safeRecentlyViewed,
       couponCode: validated.couponCode,
       discountPercent: validated.discountPercent,
       deliveryLocation: parsed?.deliveryLocation ?? null,
@@ -92,6 +107,7 @@ function savePersistedState(state: StoreState) {
     const toPersist = {
       cart: validated.cart,
       wishlist: state.wishlist,
+      recentlyViewedIds: state.recentlyViewedIds,
       couponCode: validated.couponCode,
       discountPercent: validated.discountPercent,
       deliveryLocation: state.deliveryLocation,
@@ -115,10 +131,14 @@ const persisted = loadPersistedState();
 let state: StoreState = {
   cart: Array.isArray(persisted.cart) ? persisted.cart : [],
   wishlist: Array.isArray(persisted.wishlist) ? persisted.wishlist : [],
+  recentlyViewedIds: Array.isArray(persisted.recentlyViewedIds)
+    ? persisted.recentlyViewedIds
+    : [],
   isCartOpen: false,
   couponCode: persisted.couponCode ?? null,
   discountPercent: typeof persisted.discountPercent === 'number' ? persisted.discountPercent : 0,
   selectedCategory: 'All',
+  priceRange: 'all',
   searchQuery: '',
   sortBy: 'popular',
   deliveryLocation: persisted.deliveryLocation ?? null,
@@ -263,6 +283,15 @@ let state: StoreState = {
     emitChange();
   },
 
+  recordRecentlyViewed: (id) => {
+    if (typeof id !== 'number' || !Number.isFinite(id)) return;
+    const filtered = state.recentlyViewedIds.filter((existing) => existing !== id);
+    const updated = [id, ...filtered].slice(0, 6);
+    state = { ...state, recentlyViewedIds: updated };
+    savePersistedState(state);
+    emitChange();
+  },
+
   setCategory: (category) => {
     state = { ...state, selectedCategory: sanitizeUserInput(category, 80) };
     emitChange();
@@ -275,6 +304,11 @@ let state: StoreState = {
 
   setSortBy: (sort) => {
     state = { ...state, sortBy: sort };
+    emitChange();
+  },
+
+  setPriceRange: (range) => {
+    state = { ...state, priceRange: range };
     emitChange();
   },
 

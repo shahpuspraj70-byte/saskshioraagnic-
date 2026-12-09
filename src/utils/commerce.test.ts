@@ -544,3 +544,208 @@ test('Vercel Merchant CMS helper validates secret triggers, admin password, and 
   assert.ok(initial.coupons.some((c) => c.code === 'BUNDLE15'));
 });
 
+test('PageSpeed image optimization: all SEED_PRODUCTS and HERO_SLIDES use WebP with 400w and 800w responsive variants under budget', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { SEED_PRODUCTS, HERO_SLIDES } = await import('../data/seedData.ts');
+  const {
+    upgradeToWebpUrl,
+    getResponsiveSrcSet,
+    getThumbnailWebpUrl,
+  } = await import('./imageOptimization.ts');
+
+  // Verify helper upgrades legacy .png paths to .webp and produces valid srcset
+  assert.equal(
+    upgradeToWebpUrl('/assets/aistudio/pomelli_photoshoot_image_1_1_1031_43a9a173.png'),
+    '/assets/aistudio/pomelli_photoshoot_image_1_1_1031_43a9a173.webp'
+  );
+  assert.equal(
+    getThumbnailWebpUrl('/assets/aistudio/pomelli_photoshoot_image_1_1_1031_43a9a173.png'),
+    '/assets/aistudio/pomelli_photoshoot_image_1_1_1031_43a9a173-400w.webp'
+  );
+  const srcSet = getResponsiveSrcSet('/assets/aistudio/pomelli_photoshoot_image_1_1_1031_43a9a173.webp');
+  assert.ok(srcSet?.includes('-400w.webp 400w'));
+  assert.ok(srcSet?.includes('-800w.webp 800w'));
+
+  const uniqueAssets = new Set<string>();
+  for (const p of SEED_PRODUCTS) {
+    assert.ok(p.packImage.endsWith('.webp'), `${p.slug} packImage must be .webp`);
+    assert.ok(p.resultImage.endsWith('.webp'), `${p.slug} resultImage must be .webp`);
+    uniqueAssets.add(p.packImage);
+    uniqueAssets.add(p.resultImage);
+  }
+  for (const s of HERO_SLIDES) {
+    assert.ok(s.image.endsWith('.webp'), `Hero slide ${s.id} image must be .webp`);
+    uniqueAssets.add(s.image);
+    if (s.packImage) uniqueAssets.add(s.packImage);
+    if (s.resultImage) uniqueAssets.add(s.resultImage);
+  }
+
+  let total400wBytes = 0;
+  let total800wBytes = 0;
+  for (const assetUrl of uniqueAssets) {
+    const baseDisk = path.join(process.cwd(), 'public', assetUrl);
+    const w400Disk = path.join(process.cwd(), 'public', assetUrl.replace(/\.webp$/, '-400w.webp'));
+    const w800Disk = path.join(process.cwd(), 'public', assetUrl.replace(/\.webp$/, '-800w.webp'));
+
+    assert.ok(fs.existsSync(baseDisk), `Missing base WebP: ${baseDisk}`);
+    assert.ok(fs.existsSync(w400Disk), `Missing 400w WebP: ${w400Disk}`);
+    assert.ok(fs.existsSync(w800Disk), `Missing 800w WebP: ${w800Disk}`);
+
+    total400wBytes += fs.statSync(w400Disk).size;
+    total800wBytes += fs.statSync(w800Disk).size;
+  }
+
+  // Total 400w WebP payload across all 10 images must be < 250 KiB (actual ~183 KiB, down from 31,297 KiB!)
+  assert.ok(
+    total400wBytes < 250 * 1024,
+    `Expected total 400w WebP < 250 KiB, got ${Math.round(total400wBytes / 1024)} KiB`
+  );
+  // Total 800w WebP payload across all 10 images must be < 700 KiB (actual ~544 KiB, down from 31,297 KiB!)
+  assert.ok(
+    total800wBytes < 700 * 1024,
+    `Expected total 800w WebP < 700 KiB, got ${Math.round(total800wBytes / 1024)} KiB`
+  );
+});
+
+test('AI Product Discovery & Smart Discovery: Schema.org Product/WebSite/Organization, robots.txt GPTBot separation, sitemap.xml, descriptive alt text, and price/category/sort filters', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    filterAndSortProducts,
+    getDescriptiveProductAlt,
+    generateRobotsTxt,
+    generateSitemapXml,
+    generateStoreJsonLd,
+    DEFAULT_SITE_URL,
+  } = await import('./commerce.ts');
+  const { SEED_PRODUCTS } = await import('../data/seedData.ts');
+
+  assert.equal(DEFAULT_SITE_URL, 'https://saskshioraagnic-zkvy.vercel.app');
+
+  // 1. Verify descriptive alt text contains product name, brand, weight, and ingredients
+  const altPack = getDescriptiveProductAlt(SEED_PRODUCTS[0], 'pack');
+  assert.ok(altPack.includes('Sakshi 100% Organic Mehendi'));
+  assert.ok(altPack.includes('Sakshi Organic'));
+  assert.ok(altPack.includes('400g Pack'));
+
+  // 2. Verify discovery category filters: Herbal Powders (6 items), Natural Beauty (4 items), Best Sellers, New Arrivals
+  const herbalPowders = filterAndSortProducts(
+    SEED_PRODUCTS,
+    'Herbal Powders',
+    '',
+    'popular',
+    'all'
+  );
+  assert.equal(herbalPowders.length, 6);
+
+  const naturalBeauty = filterAndSortProducts(
+    SEED_PRODUCTS,
+    'Natural Beauty',
+    '',
+    'popular',
+    'all'
+  );
+  assert.equal(naturalBeauty.length, 5);
+
+  // 3. Verify price range filters
+  const under175 = filterAndSortProducts(
+    SEED_PRODUCTS,
+    'All',
+    '',
+    'price-asc',
+    'under-175'
+  );
+  assert.ok(under175.length > 0);
+  assert.ok(under175.every((p) => p.salePrice <= 175));
+
+  const midPrice = filterAndSortProducts(
+    SEED_PRODUCTS,
+    'All',
+    '',
+    'price-asc',
+    '175-250'
+  );
+  assert.ok(midPrice.length > 0);
+  assert.ok(midPrice.every((p) => p.salePrice >= 175 && p.salePrice <= 250));
+
+  const over250 = filterAndSortProducts(
+    SEED_PRODUCTS,
+    'All',
+    '',
+    'price-desc',
+    'over-250'
+  );
+  assert.equal(over250.length, 2); // Organic Mehendi (320) & Herbal Mehendi (350)
+
+  // 4. Verify sorting modes: rating-desc and newest
+  const ratingSorted = filterAndSortProducts(
+    SEED_PRODUCTS,
+    'All',
+    '',
+    'rating-desc',
+    'all'
+  );
+  assert.equal(ratingSorted.length, 9);
+  assert.ok((ratingSorted[0].reviewCount ?? 0) >= (ratingSorted[8].reviewCount ?? 0));
+
+  const newestSorted = filterAndSortProducts(
+    SEED_PRODUCTS,
+    'All',
+    '',
+    'newest',
+    'all'
+  );
+  assert.equal(newestSorted[0].slug, 'sakshi-honey-cold-wax');
+
+  // 5. Verify robots.txt separates search crawlers (OAI-SearchBot, Googlebot, Bingbot) from GPTBot and blocks private admin routes
+  const robotsDisk = fs.readFileSync(
+    path.join(process.cwd(), 'public', 'robots.txt'),
+    'utf-8'
+  );
+  const robotsGen = generateRobotsTxt();
+  for (const r of [robotsDisk, robotsGen]) {
+    assert.ok(r.includes('User-agent: OAI-SearchBot'));
+    assert.ok(r.includes('User-agent: Googlebot'));
+    assert.ok(r.includes('User-agent: Bingbot'));
+    assert.ok(r.includes('Section 2: OpenAI Model Training Crawler (Kept Separate from OAI-SearchBot)'));
+    assert.ok(r.includes('User-agent: GPTBot'));
+    assert.ok(r.includes('Disallow: /admin'));
+    assert.ok(r.includes('Sitemap: https://saskshioraagnic-zkvy.vercel.app/sitemap.xml'));
+  }
+
+  // 6. Verify XML sitemap includes all 9 product canonical URLs
+  const sitemapDisk = fs.readFileSync(
+    path.join(process.cwd(), 'public', 'sitemap.xml'),
+    'utf-8'
+  );
+  const sitemapGen = generateSitemapXml(SEED_PRODUCTS);
+  for (const prod of SEED_PRODUCTS) {
+    const expectedUrl = `https://saskshioraagnic-zkvy.vercel.app/?product=${prod.slug}`;
+    assert.ok(sitemapDisk.includes(expectedUrl), `public/sitemap.xml missing ${expectedUrl}`);
+    assert.ok(sitemapGen.includes(expectedUrl), `generateSitemapXml missing ${expectedUrl}`);
+  }
+
+  // 7. Verify Schema.org JSON-LD contains Organization, WebSite SearchAction, and all 9 Product items with required AI discovery fields
+  const jsonLd = generateStoreJsonLd(SEED_PRODUCTS, []);
+  const graph = jsonLd['@graph'] as any[];
+  const websiteNode = graph.find((n) => n['@type'] === 'WebSite');
+  assert.ok(websiteNode, 'WebSite schema must exist');
+  assert.equal(websiteNode.potentialAction['@type'], 'SearchAction');
+
+  const itemListNode = graph.find((n) => n['@type'] === 'ItemList');
+  assert.equal(itemListNode.itemListElement.length, 9);
+  for (const entry of itemListNode.itemListElement) {
+    const item = entry.item;
+    assert.equal(item['@type'], 'Product');
+    assert.ok(item.sku.startsWith('sakshi-'));
+    assert.ok(item.url.startsWith('https://saskshioraagnic-zkvy.vercel.app/?product='));
+    assert.equal(item.brand.name, 'Sakshi Organic Mehendi');
+    assert.ok(item.material.length > 5, 'Verified ingredients (material) must be present');
+    assert.equal(item.offers.priceCurrency, 'NPR');
+    assert.equal(item.offers.availability, 'https://schema.org/InStock');
+  }
+});
+
+
+

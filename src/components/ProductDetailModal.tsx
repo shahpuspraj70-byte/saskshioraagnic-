@@ -11,15 +11,23 @@ import {
   Leaf,
   FlaskConical,
   ClipboardList,
+  Truck,
+  Package,
 } from 'lucide-react';
 import {
   calculateSavePercent,
   calculateUnitPriceLabel,
   getProductPriceForSize,
+  getDescriptiveProductAlt,
   type Product,
 } from '../utils/commerce';
 import { PRODUCT_FAQS, DEFAULT_CERTIFICATIONS } from '../data/seedData';
 import { useStore } from '../store/useStore';
+import {
+  getResponsiveSrcSet,
+  getThumbnailWebpUrl,
+  upgradeToWebpUrl,
+} from '../utils/imageOptimization';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -34,7 +42,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   onClose,
   onSelectProduct,
 }) => {
-  const { addToCart } = useStore();
+  const { addToCart, deliveryLocation } = useStore();
   const [selectedShade, setSelectedShade] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
   const [qty, setQty] = useState(1);
@@ -127,20 +135,20 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="pdp-product-title"
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
     >
-      <div className="bg-white rounded-2xl max-w-5xl w-full p-5 sm:p-8 relative max-h-[92vh] overflow-y-auto border border-stone-200 shadow-2xl space-y-8">
+      <div className="bg-white rounded-t-3xl sm:rounded-2xl max-w-5xl w-full p-4 sm:p-8 relative max-h-[94vh] sm:max-h-[92vh] overflow-y-auto border border-stone-200 shadow-2xl space-y-6 sm:space-y-8">
         <button
           type="button"
           aria-label="Close product details"
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2 rounded-full bg-[#F7F4EB] hover:bg-stone-200 text-[#1E2418] transition-colors"
+          className="sticky sm:absolute top-2 sm:top-4 right-2 sm:right-4 float-right z-20 p-2.5 rounded-full bg-[#F7F4EB] hover:bg-stone-200 text-[#1E2418] transition-colors shadow-xs"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* TOP SECTION: GALLERY + BUY MODULE */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        {/* TOP SECTION: LARGE PRODUCT GALLERY + BUY MODULE */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start clear-both">
           {/* Left Column: Gallery + Purity Highlights */}
           <div className="md:col-span-5 space-y-3">
             <div className="relative aspect-square bg-[#F7F4EB] rounded-2xl p-2 flex items-center justify-center border border-stone-200/80 overflow-hidden">
@@ -153,14 +161,23 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 100% Organic
               </span>
               <img
-                src={activeImage === 'pack' ? product.packImage : product.resultImage}
-                alt={product.name}
+                src={upgradeToWebpUrl(
+                  activeImage === 'pack' ? product.packImage : product.resultImage
+                )}
+                srcSet={getResponsiveSrcSet(
+                  activeImage === 'pack' ? product.packImage : product.resultImage
+                )}
+                sizes="(max-width: 768px) 90vw, 420px"
+                alt={getDescriptiveProductAlt(product, activeImage)}
+                width={420}
+                height={420}
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover rounded-xl"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setActiveImage('pack')}
@@ -171,8 +188,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 }`}
               >
                 <img
-                  src={product.packImage}
-                  alt="Packaging view"
+                  src={getThumbnailWebpUrl(product.packImage)}
+                  alt={getDescriptiveProductAlt(product, 'pack')}
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-11 h-11 object-cover rounded-lg bg-white shrink-0"
                 />
@@ -189,8 +210,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 }`}
               >
                 <img
-                  src={product.resultImage}
-                  alt="Botanical showcase view"
+                  src={getThumbnailWebpUrl(product.resultImage)}
+                  alt={getDescriptiveProductAlt(product, 'result')}
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-11 h-11 object-cover rounded-lg bg-white shrink-0"
                 />
@@ -200,7 +225,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </button>
             </div>
 
-            {/* Purity & Processing Highlights Box (Inspired by buyindusvalley.in) */}
+            {/* Purity & Processing Highlights Box */}
             <div className="bg-[#F7F4EB] p-3.5 rounded-xl border border-stone-200/90 space-y-2">
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#4E6E28] flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4" />
@@ -222,10 +247,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
           {/* Right Column: Contiguous Purchase Module */}
           <div className="md:col-span-7 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pr-8">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#4E6E28]">
-                {product.category} · In Stock ({product.stock} units)
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#4E6E28]">
+                  {product.category}
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                  <span>In Stock ({product.stock} packs)</span>
+                </span>
+              </div>
               <div className="inline-flex items-center gap-1.5 bg-[#F7F4EB] px-3 py-1 rounded-lg border border-stone-200 text-xs font-bold text-[#1E2418] tabular-nums">
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                 <span>{rating.toFixed(1)}</span>
@@ -239,7 +270,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <div>
               <h2
                 id="pdp-product-title"
-                className="font-serif text-2xl sm:text-3xl font-bold text-[#1E2418] leading-snug"
+                className="font-serif text-xl sm:text-3xl font-bold text-[#1E2418] leading-snug"
               >
                 {product.name}
               </h2>
@@ -248,18 +279,25 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   {product.subtitle}
                 </p>
               )}
+              <p className="text-[11px] text-stone-500 mt-1">
+                Brand: <strong>Sakshi Organic Mehendi®</strong> · SKU:{' '}
+                <code className="font-mono text-stone-700">
+                  SAKSHI-{product.slug}
+                </code>{' '}
+                · Net Weight: <strong>{activeSize}</strong>
+              </p>
             </div>
 
-            {/* Pricing + Unit Price Calculation (buyindusvalley.in pattern) */}
+            {/* Pricing + Unit Price Calculation */}
             <div className="bg-[#F7F4EB] p-3.5 rounded-xl border border-stone-200/80 space-y-1">
-              <div className="flex flex-wrap items-baseline gap-3 tabular-nums">
+              <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3 tabular-nums">
                 <span className="text-xs font-semibold text-stone-500 uppercase">
                   MRP:
                 </span>
-                <span className="line-through text-stone-400 text-base">
+                <span className="line-through text-stone-400 text-sm sm:text-base">
                   Rs. {activeMrp}.00
                 </span>
-                <span className="text-2xl font-extrabold text-[#4E6E28]">
+                <span className="text-xl sm:text-2xl font-extrabold text-[#4E6E28]">
                   Rs. {activeSalePrice}.00
                 </span>
                 {savePercent > 0 && (
@@ -280,10 +318,37 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               {product.description}
             </p>
 
+            {/* Pack Size & Weight Variant Selector */}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                Select Weight &amp; Packaging:{' '}
+                <span className="text-[#4E6E28]">{activeSize}</span>
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {product.sizes.map((size) => {
+                  const sizePriceObj = getProductPriceForSize(product, size);
+                  return (
+                    <button
+                      key={size}
+                      type="button"
+                      onClick={() => setSelectedSize(size)}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors whitespace-nowrap ${
+                        activeSize === size
+                          ? 'bg-[#4E6E28] text-white border-[#4E6E28] shadow-xs'
+                          : 'bg-white text-[#1E2418] border-stone-300 hover:border-[#4E6E28]'
+                      }`}
+                    >
+                      {size} — Rs. {sizePriceObj.salePrice}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Shade / Formula Variant Selector */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
-                Variant / Formula: <span className="text-[#4E6E28]">{selectedShade}</span>
+                Formula / Variant: <span className="text-[#4E6E28]">{selectedShade}</span>
               </label>
               <div className="flex flex-wrap gap-2">
                 {product.shades.map((shade) => (
@@ -291,7 +356,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     key={shade}
                     type="button"
                     onClick={() => setSelectedShade(shade)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap ${
                       selectedShade === shade
                         ? 'bg-[#4E6E28] text-white border-[#4E6E28]'
                         : 'bg-white text-[#1E2418] border-stone-300 hover:border-[#4E6E28]'
@@ -303,53 +368,31 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
             </div>
 
-            {/* Pack Size Variant Selector */}
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
-                Net Weight / Pack Size:{' '}
-                <span className="text-[#4E6E28]">{activeSize}</span>
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {product.sizes.map((size) => {
-                  const sizePriceObj = getProductPriceForSize(product, size);
-                  return (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => setSelectedSize(size)}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap ${
-                        activeSize === size
-                          ? 'bg-[#4E6E28] text-white border-[#4E6E28]'
-                          : 'bg-white text-[#1E2418] border-stone-300 hover:border-[#4E6E28]'
-                      }`}
-                    >
-                      {size} — Rs. {sizePriceObj.salePrice}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Quantity Stepper + Primary Add to Cart CTA */}
-            <div className="flex items-center gap-3 pt-1">
-              <div className="flex items-center border border-stone-300 rounded-xl bg-[#F7F4EB]">
-                <button
-                  type="button"
-                  aria-label="Decrease quantity"
-                  onClick={() => setQty(Math.max(1, qty - 1))}
-                  className="p-3 hover:bg-stone-200 rounded-l-xl transition-colors"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <span className="px-4 font-bold text-sm tabular-nums">{qty}</span>
-                <button
-                  type="button"
-                  aria-label="Increase quantity"
-                  onClick={() => setQty(qty + 1)}
-                  className="p-3 hover:bg-stone-200 rounded-r-xl transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
+            {/* Quantity Stepper + Prominent Add to Cart CTA */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+              <div className="flex items-center justify-between sm:justify-start border border-stone-300 rounded-xl bg-[#F7F4EB] px-2 sm:px-0">
+                <span className="sm:hidden text-xs font-bold text-stone-600 pl-2">
+                  Quantity:
+                </span>
+                <div className="flex items-center">
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    onClick={() => setQty(Math.max(1, qty - 1))}
+                    className="p-3 hover:bg-stone-200 rounded-l-xl transition-colors"
+                  >
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <span className="px-4 font-bold text-sm tabular-nums">{qty}</span>
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    onClick={() => setQty(qty + 1)}
+                    className="p-3 hover:bg-stone-200 rounded-r-xl transition-colors"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
               <button
@@ -358,26 +401,28 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   addToCart(product, selectedShade, activeSize, qty);
                   onClose();
                 }}
-                className="flex-1 bg-[#4E6E28] hover:bg-[#3A531D] text-white font-bold py-3.5 px-6 rounded-xl transition-colors inline-flex items-center justify-center gap-2 text-sm whitespace-nowrap tabular-nums"
+                className="flex-1 bg-[#4E6E28] hover:bg-[#3A531D] text-white font-bold py-3.5 px-5 rounded-xl transition-colors inline-flex items-center justify-center gap-2 text-xs sm:text-sm tabular-nums shadow-sm"
               >
-                <ShoppingBag className="w-4 h-4" />
+                <ShoppingBag className="w-4 h-4 shrink-0" />
                 <span>Add to Cart ({activeSize}) — Rs. {activeSalePrice * qty}.00</span>
               </button>
             </div>
 
-            {/* Active Botanical & Mineral Ingredients + Key Benefits */}
+            {/* Verified Ingredients, Benefits, Usage Instructions & Nepal Shipping Info */}
             <div className="border-t border-stone-200 pt-4 space-y-3 text-xs sm:text-sm">
-              <div className="bg-[#F7F4EB]/70 p-3 rounded-xl border border-stone-200/70">
+              {/* Verified Ingredients */}
+              <div className="bg-[#F7F4EB]/80 p-3 rounded-xl border border-stone-200/80">
                 <h3 className="font-sans font-bold text-[#4E6E28] mb-0.5 flex items-center gap-1.5">
-                  <Leaf className="w-4 h-4" />
-                  <span>100% Organic Herbal Ingredients:</span>
+                  <Leaf className="w-4 h-4 shrink-0" />
+                  <span>Verified 100% Organic &amp; Herbal Ingredients:</span>
                 </h3>
                 <p className="text-stone-700 font-medium">{product.ingredients}</p>
               </div>
 
+              {/* Supported Benefits */}
               <div>
                 <h3 className="font-sans font-bold text-[#4E6E28] mb-1.5">
-                  Why Choose This Product (Key Benefits):
+                  Key Product Benefits:
                 </h3>
                 <ul className="space-y-1.5 text-stone-700">
                   {product.benefits.map((b, i) => (
@@ -388,6 +433,39 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   ))}
                 </ul>
               </div>
+
+              {/* Usage Instructions */}
+              {product.howToUse && product.howToUse.length > 0 && (
+                <div className="bg-white p-3 rounded-xl border border-stone-200">
+                  <h3 className="font-sans font-bold text-[#1E2418] mb-1.5 flex items-center gap-1.5">
+                    <FlaskConical className="w-4 h-4 text-[#4E6E28] shrink-0" />
+                    <span>How to Use ({activeSize}):</span>
+                  </h3>
+                  <ol className="list-decimal pl-4 space-y-1 text-xs text-stone-700">
+                    {product.howToUse.map((step, idx) => (
+                      <li key={idx} className="leading-relaxed">
+                        {step}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
+              {/* Shipping & Delivery Information */}
+              <div className="bg-[#F7F4EB] p-3 rounded-xl border border-stone-200 flex items-start gap-2.5 text-xs">
+                <Truck className="w-4 h-4 text-[#4E6E28] shrink-0 mt-0.5" />
+                <div className="space-y-0.5 text-stone-700">
+                  <p className="font-bold text-[#1E2418]">
+                    Nepal Express Shipping &amp; Delivery Information
+                  </p>
+                  <p>
+                    {deliveryLocation
+                      ? `Delivering to ${deliveryLocation.city} (${deliveryLocation.eta}).`
+                      : 'Same-day / 24-hour dispatch in Kathmandu Valley & Birgunj; 1–2 day express delivery across Pokhara, Biratnagar, Chitwan, Butwal & all Nepal.'}{' '}
+                    Free shipping on orders above Rs. 1,000 (Rs. 85 standard delivery below Rs. 1,000).
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -395,7 +473,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         {/* RICH PDP DETAILS NAVIGATION & SECTIONS (DIY RECIPES, SPECIFICATIONS, REVIEWS & FAQS) */}
         <div className="border-t border-stone-200 pt-6 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-serif text-xl font-bold text-[#1E2418]">
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1E2418]">
               Complete Product Details &amp; DIY Application Guide
             </h3>
             <div
@@ -405,7 +483,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             >
               {[
                 { id: 'all' as const, label: 'All Details' },
-                { id: 'recipes' as const, label: 'DIY Recipes (Hair & Face)' },
+                { id: 'recipes' as const, label: 'DIY Recipes' },
                 { id: 'specs' as const, label: 'Specifications' },
                 { id: 'reviews' as const, label: `Reviews (${reviewCount})` },
               ].map((t) => (
@@ -427,7 +505,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </div>
           </div>
 
-          {/* 1. STEP-BY-STEP DIY RECIPES FOR HAIR & SKIN (Inspired by buyindusvalley.in) */}
+          {/* 1. STEP-BY-STEP DIY RECIPES FOR HAIR & SKIN */}
           {(detailTab === 'all' || detailTab === 'recipes') && (
             <div className="space-y-4">
               <div className="flex items-center gap-2">
@@ -473,7 +551,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <div className="flex items-center gap-2">
                 <ClipboardList className="w-5 h-5 text-[#4E6E28]" />
                 <h4 className="font-serif text-lg font-bold text-[#1E2418]">
-                  Product Specifications &amp; Quality Standards
+                  Product Specifications &amp; Packaging
                 </h4>
               </div>
 
@@ -510,10 +588,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
                 <div className="bg-[#F7F4EB] p-3.5 rounded-xl border border-stone-200">
                   <p className="text-stone-500 font-semibold uppercase text-[10px]">
-                    Available Pack Sizes
+                    Weight &amp; Packaging
                   </p>
                   <p className="font-bold text-[#1E2418] mt-0.5">
-                    {specs.netWeight}
+                    {specs.netWeight} (Hygienic Sealed Pack)
                   </p>
                 </div>
                 <div className="bg-[#F7F4EB] p-3.5 rounded-xl border border-stone-200">
@@ -598,8 +676,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
         {/* RELATED ORGANIC & HERBAL PRODUCTS */}
         <div className="pt-6 border-t border-stone-200">
-          <h3 className="font-serif text-lg font-bold mb-3 text-[#1E2418]">
-            Customers Also Bought (Similar Sakshi® Organic Products)
+          <h3 className="font-serif text-lg font-bold mb-3 text-[#1E2418] flex items-center gap-2">
+            <Package className="w-4 h-4 text-[#4E6E28]" />
+            <span>Related Sakshi® Organic Products</span>
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {relatedProducts.map((rel) => (
@@ -611,20 +690,24 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               >
                 <div>
                   <img
-                    src={rel.packImage}
-                    alt={rel.name}
+                    src={getThumbnailWebpUrl(rel.packImage)}
+                    alt={getDescriptiveProductAlt(rel, 'pack')}
+                    width={180}
+                    height={180}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full aspect-square object-contain mb-2 bg-white rounded-lg p-2"
                   />
-                  <span className="text-[10px] font-bold uppercase text-[#4E6E28]">
+                  <span className="text-[10px] font-bold uppercase text-[#4E6E28] block">
                     {rel.category}
                   </span>
-                  <p className="text-xs font-semibold line-clamp-2 text-[#1E2418] mt-0.5">
+                  <p className="text-xs font-bold text-[#1E2418] mt-0.5 leading-snug">
                     {rel.name}
                   </p>
                 </div>
                 <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-stone-200/60 tabular-nums">
-                  <span className="text-xs font-bold text-[#4E6E28]">
+                  <span className="text-xs font-extrabold text-[#4E6E28]">
                     Rs. {rel.salePrice}
                   </span>
                   <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-amber-600">
@@ -636,8 +719,30 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             ))}
           </div>
         </div>
+
+        {/* STICKY MOBILE BOTTOM BUY BAR FOR EASY 1-THUMB CHECKOUT */}
+        <div className="sm:hidden sticky bottom-0 -mx-4 -mb-4 p-3 bg-white/95 backdrop-blur-md border-t border-stone-200 flex items-center justify-between gap-3 z-20 shadow-lg">
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold text-stone-500 truncate">
+              {activeSize} · In Stock
+            </p>
+            <p className="text-base font-extrabold text-[#4E6E28] tabular-nums">
+              Rs. {activeSalePrice * qty}.00
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              addToCart(product, selectedShade, activeSize, qty);
+              onClose();
+            }}
+            className="bg-[#4E6E28] hover:bg-[#3A531D] text-white font-bold py-2.5 px-5 rounded-xl text-xs inline-flex items-center gap-1.5 shrink-0 shadow-xs"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            <span>Add to Cart</span>
+          </button>
+        </div>
       </div>
     </div>
   );
 };
-

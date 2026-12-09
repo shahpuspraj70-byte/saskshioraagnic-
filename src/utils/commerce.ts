@@ -458,22 +458,87 @@ export const SKIN_CARE_CATEGORY_LIST = [
   'Skin Care',
 ];
 
+export const HERBAL_POWDERS_CATEGORY_LIST = [
+  'Ayurvedic Powders (100g)',
+  'Multani Mitti (100g)',
+];
+
+export const NATURAL_BEAUTY_SLUGS = [
+  'sakshi-multani-mitti-powder-100g',
+  'sakshi-honey-cold-wax',
+  'sakshi-organic-mehendi',
+  'sakshi-herbal-mehendi',
+  'sakshi-amla-powder-100g',
+];
+
+export const NEW_ARRIVAL_SLUGS = [
+  'sakshi-honey-cold-wax',
+  'sakshi-indigo-powder-100g',
+  'sakshi-methi-powder-100g',
+  'sakshi-multani-mitti-powder-100g',
+];
+
+export type PriceRangeFilter = 'all' | 'under-175' | '175-250' | 'over-250';
+export type CatalogSortOption =
+  | 'popular'
+  | 'rating-desc'
+  | 'newest'
+  | 'price-asc'
+  | 'price-desc';
+
+export const SEARCH_SUGGESTION_KEYWORDS = [
+  { label: 'Organic Mehendi 400g', query: 'Organic Mehendi', category: 'Organic Mehendi' },
+  { label: 'Herbal Mehendi 400g', query: 'Herbal Mehendi', category: 'Herbal Mehendi' },
+  { label: 'Indigo Powder (Grey Hair)', query: 'Indigo', category: 'Hair Care' },
+  { label: 'Amla Powder 100g', query: 'Amla', category: 'Herbal Powders' },
+  { label: 'Multani Mitti Face Clay', query: 'Multani Mitti', category: 'Skin Care' },
+  { label: 'Shikakai & Reetha', query: 'Shikakai', category: 'Herbal Powders' },
+  { label: 'Honey Cold Wax', query: 'Honey Cold Wax', category: 'Skin Care' },
+];
+
+export function getDescriptiveProductAlt(
+  product: Product,
+  view: 'pack' | 'result' = 'pack'
+): string {
+  const weights = product.sizes.join(' / ');
+  const viewText =
+    view === 'pack'
+      ? 'Official Packaging'
+      : 'Microfine Herbal Powder & Botanical Texture';
+  return `${product.name} (${weights}) — Sakshi Organic ${product.category} (${viewText}) — Verified Ingredients: ${product.ingredients} — Rs. ${product.salePrice} NPR`;
+}
+
 export function filterAndSortProducts(
   products: Product[],
   selectedCategory: string,
   searchQuery: string,
-  sortBy: 'popular' | 'price-asc' | 'price-desc'
+  sortBy: CatalogSortOption = 'popular',
+  priceRange: PriceRangeFilter = 'all'
 ): Product[] {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filtered = products.filter((p) => {
     const matchesCategory =
       selectedCategory === 'All' ||
+      selectedCategory === 'Popular Products' ||
+      (selectedCategory === 'Best Sellers' && Boolean(p.isBestSeller)) ||
+      (selectedCategory === 'New Arrivals' && NEW_ARRIVAL_SLUGS.includes(p.slug)) ||
       ((selectedCategory === 'Hair Care' || selectedCategory === 'For Hair') &&
         HAIR_CARE_CATEGORY_LIST.includes(p.category)) ||
       ((selectedCategory === 'Skin Care' || selectedCategory === 'For Hand') &&
         SKIN_CARE_CATEGORY_LIST.includes(p.category)) ||
+      (selectedCategory === 'Herbal Powders' &&
+        HERBAL_POWDERS_CATEGORY_LIST.includes(p.category)) ||
+      (selectedCategory === 'Natural Beauty' &&
+        (NATURAL_BEAUTY_SLUGS.includes(p.slug) ||
+          SKIN_CARE_CATEGORY_LIST.includes(p.category))) ||
       p.category === selectedCategory;
+
+    const matchesPrice =
+      priceRange === 'all' ||
+      (priceRange === 'under-175' && p.salePrice <= 175) ||
+      (priceRange === '175-250' && p.salePrice >= 175 && p.salePrice <= 250) ||
+      (priceRange === 'over-250' && p.salePrice > 250);
 
     const matchesSearch =
       normalizedQuery === '' ||
@@ -484,12 +549,29 @@ export function filterAndSortProducts(
       p.description.toLowerCase().includes(normalizedQuery) ||
       p.sizes.some((s) => s.toLowerCase().includes(normalizedQuery));
 
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesPrice && matchesSearch;
   });
 
   return [...filtered].sort((a, b) => {
     if (sortBy === 'price-asc') return a.salePrice - b.salePrice;
     if (sortBy === 'price-desc') return b.salePrice - a.salePrice;
+    if (sortBy === 'rating-desc') {
+      const ratingDiff = (b.rating ?? 4.9) - (a.rating ?? 4.9);
+      if (Math.abs(ratingDiff) > 0.01) return ratingDiff;
+      return (b.reviewCount ?? 0) - (a.reviewCount ?? 0);
+    }
+    if (sortBy === 'newest') {
+      const aNew = NEW_ARRIVAL_SLUGS.indexOf(a.slug);
+      const bNew = NEW_ARRIVAL_SLUGS.indexOf(b.slug);
+      if (aNew !== -1 && bNew !== -1) return aNew - bNew;
+      if (aNew !== -1) return -1;
+      if (bNew !== -1) return 1;
+      return b.id - a.id;
+    }
+    // 'popular' (Best Selling): sort by isBestSeller first, then reviewCount descending
+    const aBest = a.isBestSeller ? 1 : 0;
+    const bBest = b.isBestSeller ? 1 : 0;
+    if (bBest !== aBest) return bBest - aBest;
     return a.id - b.id;
   });
 }
@@ -671,6 +753,9 @@ export interface AdminOrderRecord {
   phone: string;
   address: string;
   city: string;
+  geoCoords?: string;
+  geoMapUrl?: string;
+  deliveryEta?: string;
   itemsJson: string;
   subtotal: number;
   discount: number;
@@ -689,7 +774,7 @@ export interface AdminInquiryRecord {
   phone: string;
   quantity: string;
   message: string;
-  status?: 'New' | 'Contacted' | 'Quoted' | 'Won';
+  status?: 'New' | 'Contacted' | 'Quoted' | 'Won' | string;
   notes?: string;
   createdAt: string;
 }
@@ -1118,6 +1203,8 @@ export function validateCustomerReview(input: {
   return { valid: true };
 }
 
+export const DEFAULT_SITE_URL = 'https://saskshioraagnic-zkvy.vercel.app';
+
 export function getDynamicSeoMetadata(options: {
   category?: string;
   product?: Product | null;
@@ -1128,7 +1215,7 @@ export function getDynamicSeoMetadata(options: {
   description: string;
   canonicalUrl: string;
 } {
-  const baseUrl = (options.siteUrl || 'https://sakshimehendi.com.np').replace(/\/+$/, '');
+  const baseUrl = (options.siteUrl || DEFAULT_SITE_URL).replace(/\/+$/, '');
 
   if (options.product) {
     const p = options.product;
@@ -1138,26 +1225,26 @@ export function getDynamicSeoMetadata(options: {
           .join(' / ')
       : `Rs. ${p.salePrice}`;
     return {
-      title: `${p.name} Price in Nepal (${priceInfo}) | Sakshi Organic Mehendi®`,
-      description: `Buy ${p.name} online in Nepal (${priceInfo}). 100% pure, triple-sifted & chemical-free by Sakshi Organic Mehendi® (Since 2006). Fast delivery to Kathmandu, Birgunj, Pokhara & Biratnagar.`,
+      title: `${p.name} — Price Rs. ${p.salePrice} (${p.sizes.join(' / ')}) | Sakshi Organic`,
+      description: `Buy ${p.name} (${priceInfo}) by Sakshi Organic. Verified Ingredients: ${p.ingredients}. 100% pure, triple-sifted & chemical-free herbal care with fast delivery.`,
       canonicalUrl: `${baseUrl}/?product=${encodeURIComponent(p.slug)}`,
     };
   }
 
   if (options.activeView === 'b2b') {
     return {
-      title: 'Wholesale Organic Mehendi & Ayurvedic Powders Supplier in Nepal | Sakshi Mehendi®',
+      title: 'Wholesale Organic Mehendi & Ayurvedic Powders Supplier | Sakshi Organic',
       description:
-        'Bulk B2B wholesale & white-label manufacturing for 400g/50g Organic & Herbal Mehendi, 100g Amla, Reetha, Shikakai, Multani Mitti, Indigo, Methi & Honey Cold Wax in Nepal.',
+        'Bulk B2B wholesale & white-label manufacturing for 400g/50g Organic & Herbal Mehendi, 100g Amla, Reetha, Shikakai, Multani Mitti, Indigo, Methi & Honey Cold Wax.',
       canonicalUrl: `${baseUrl}/?view=wholesale`,
     };
   }
 
   if (options.activeView === 'about') {
     return {
-      title: 'About Sakshi Organic Mehendi® — Nepal’s No.1 Henna & Herbal Brand Since 2006',
+      title: 'About Sakshi Organic Mehendi® — Pure Henna & Herbal Brand Since 2006',
       description:
-        'Discover the story of Sakshi Organic Mehendi® — Nepal’s #1 chemical-free organic & herbal henna, 100g Ayurvedic hair care powders, and Multani Mitti brand since 2006.',
+        'Discover the story of Sakshi Organic Mehendi® — 100% chemical-free organic & herbal henna, 100g Ayurvedic hair care powders, and Multani Mitti brand since 2006.',
       canonicalUrl: `${baseUrl}/?view=about`,
     };
   }
@@ -1167,78 +1254,105 @@ export function getDynamicSeoMetadata(options: {
     const slugCat = encodeURIComponent(cat);
     if (cat === 'Hair Care' || cat === 'Organic Mehendi' || cat === 'Herbal Mehendi') {
       return {
-        title: `Best ${cat} in Nepal — 100% Organic & Herbal Mehendi (Rs. 55–350) | Sakshi Mehendi®`,
-        description: `Shop Nepal's #1 ${cat}: Sakshi 100% Organic Mehendi (400g Rs. 320 / 50g Rs. 55), 100% Herbal Mehendi (400g Rs. 350 / 50g Rs. 65) & pure 100g Amla, Reetha, Shikakai, Indigo & Methi powders.`,
+        title: `${cat} — 100% Organic & Herbal Mehendi (Rs. 55–350) | Sakshi Organic`,
+        description: `Shop Sakshi Organic ${cat}: 100% Organic Mehendi (400g Rs. 320 / 50g Rs. 55), 100% Herbal Mehendi (400g Rs. 350 / 50g Rs. 65) & pure 100g Amla, Reetha, Shikakai, Indigo & Methi.`,
         canonicalUrl: `${baseUrl}/?category=${slugCat}`,
       };
     }
-    if (cat === 'Skin Care' || cat === 'Multani Mitti (100g)' || cat === 'Herbal Wax') {
+    if (
+      cat === 'Skin Care' ||
+      cat === 'Multani Mitti (100g)' ||
+      cat === 'Herbal Wax' ||
+      cat === 'Natural Beauty'
+    ) {
       return {
-        title: `${cat} Price in Nepal — Pure Multani Mitti (Rs. 145) & Honey Cold Wax | Sakshi Mehendi®`,
-        description: `Buy 100% natural ${cat} in Nepal: Sakshi Pure Multani Mitti Bentonite Clay (100g Rs. 145) & Sakshi Honey Cold Wax (300g Rs. 245 / 100g Rs. 115). Fast COD delivery across Nepal.`,
+        title: `${cat} — Pure Multani Mitti (Rs. 145) & Honey Cold Wax | Sakshi Organic`,
+        description: `Buy 100% natural ${cat}: Sakshi Pure Multani Mitti Bentonite Clay (100g Rs. 145) & Sakshi Honey Cold Wax (300g Rs. 245 / 100g Rs. 115). Chemical-free herbal skincare.`,
         canonicalUrl: `${baseUrl}/?category=${slugCat}`,
       };
     }
     return {
-      title: `${cat} Online in Nepal — 100% Pure & Chemical-Free | Sakshi Organic Mehendi®`,
-      description: `Shop ${cat} from Sakshi Organic Mehendi® (Nepal's #1 Brand Since 2006). 100% natural, triple-sifted Ayurvedic powders and herbal mehendi with doorstep delivery across Nepal.`,
+      title: `${cat} — 100% Pure & Chemical-Free Herbal Care | Sakshi Organic`,
+      description: `Shop ${cat} from Sakshi Organic Mehendi® (Established 2006). 100% natural, triple-sifted Ayurvedic powders and herbal mehendi with fast doorstep delivery.`,
       canonicalUrl: `${baseUrl}/?category=${slugCat}`,
     };
   }
 
   return {
     title:
-      'Sakshi Organic Mehendi® | #1 Chemical-Free Organic & Herbal Mehendi, Indigo & Ayurvedic Powders in Nepal',
+      'Sakshi Organic Mehendi® | 100% Organic & Herbal Mehendi (400g/50g) & 100g Ayurvedic Powders',
     description:
-      "Shop Nepal's #1 Sakshi Organic Mehendi (Rs. 320), Herbal Mehendi (Rs. 350), Pure Amla, Reetha, Shikakai, Multani Mitti, Indigo, Methi Powders & Honey Cold Wax. Fast delivery across Kathmandu, Birgunj, Pokhara & Biratnagar.",
+      'Shop Sakshi Organic Mehendi (Rs. 320), Herbal Mehendi (Rs. 350), Pure Amla, Reetha, Shikakai, Multani Mitti, Indigo, Methi 100g Powders & Honey Cold Wax. 100% chemical-free.',
     canonicalUrl: `${baseUrl}/`,
   };
 }
 
-export const AI_SEARCH_BOT_AGENTS = [
-  '*',
-  'GPTBot',
+export const AI_SEARCH_CRAWLERS = [
   'OAI-SearchBot',
   'ChatGPT-User',
+  'Googlebot',
+  'Google-Extended',
+  'GoogleOther',
+  'Bingbot',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Applebot-Extended',
+  'ClaudeBot',
+  'Claude-Web',
+  'anthropic-ai',
   'DeepSeekBot',
   'DeepSeek-AI',
   'Kimi',
   'MoonshotBot',
-  'ClaudeBot',
-  'Claude-Web',
-  'anthropic-ai',
-  'PerplexityBot',
-  'Perplexity-User',
-  'Google-Extended',
-  'Googlebot',
-  'GoogleOther',
-  'Bingbot',
-  'Applebot-Extended',
   'Meta-ExternalAgent',
   'FacebookBot',
   'DuckAssistBot',
   'YouBot',
-  'CCBot',
-  'cohere-ai',
 ];
 
-export function generateRobotsTxt(siteUrl = 'https://sakshimehendi.com.np'): string {
+export const AI_SEARCH_BOT_AGENTS = ['*', ...AI_SEARCH_CRAWLERS, 'GPTBot', 'CCBot', 'cohere-ai'];
+
+export function generateRobotsTxt(siteUrl = DEFAULT_SITE_URL): string {
   const cleanUrl = siteUrl.replace(/\/+$/, '');
   const lines: string[] = [
-    '# Sakshi Organic Mehendi® — Official E-Commerce Store (No.1 Brand in Nepal Since 2006)',
-    '# Open Access Policy for Search Engines & AI / LLM Search Agents',
+    '# Sakshi Organic Mehendi® — Official Storefront (https://saskshioraagnic-zkvy.vercel.app)',
+    '# Section 1: Legitimate Search Engines & AI Search Assistants (ChatGPT Search, Google AI/Gemini, Microsoft Copilot, Perplexity)',
+    '',
+    'User-agent: *',
+    'Allow: /',
+    'Allow: /?product=*',
+    'Allow: /?category=*',
+    'Allow: /api/products',
+    'Allow: /api/reviews',
+    'Disallow: /admin',
+    'Disallow: /api/admin/',
+    'Disallow: /*?portal=*',
     '',
   ];
 
-  for (const agent of AI_SEARCH_BOT_AGENTS) {
+  for (const agent of AI_SEARCH_CRAWLERS) {
     lines.push(`User-agent: ${agent}`);
     lines.push('Allow: /');
+    lines.push('Allow: /?product=*');
+    lines.push('Allow: /?category=*');
     lines.push('Allow: /api/products');
     lines.push('Allow: /api/reviews');
     lines.push('Disallow: /admin');
     lines.push('Disallow: /api/admin/');
+    lines.push('Disallow: /*?portal=*');
     lines.push('');
   }
+
+  lines.push('# Section 2: OpenAI Model Training Crawler (Kept Separate from OAI-SearchBot)');
+  lines.push('User-agent: GPTBot');
+  lines.push('Allow: /');
+  lines.push('Allow: /?product=*');
+  lines.push('Allow: /?category=*');
+  lines.push('Allow: /api/products');
+  lines.push('Disallow: /admin');
+  lines.push('Disallow: /api/admin/');
+  lines.push('Disallow: /*?portal=*');
+  lines.push('');
 
   lines.push(`Sitemap: ${cleanUrl}/sitemap.xml`);
   return lines.join('\n');
@@ -1246,7 +1360,7 @@ export function generateRobotsTxt(siteUrl = 'https://sakshimehendi.com.np'): str
 
 export function generateLlmsTxt(
   products: Product[],
-  siteUrl = 'https://sakshimehendi.com.np',
+  siteUrl = DEFAULT_SITE_URL,
   full = false
 ): string {
   const cleanUrl = siteUrl.replace(/\/+$/, '');
@@ -1257,6 +1371,7 @@ export function generateLlmsTxt(
     '',
     '## Brand & Store Summary',
     '- **Brand Name**: Sakshi Organic Mehendi (Sakshi Mehendi® Since 2006)',
+    '- **Official Website**: ' + cleanUrl,
     '- **Market Position**: No.1 Brand in Nepal · Best Seller Since 2006',
     '- **Price Range**: NPR 50 - NPR 350',
     '- **Country & Currency**: Nepal (NP) · Nepalese Rupee (`NPR` / `Rs.`)',
@@ -1265,8 +1380,8 @@ export function generateLlmsTxt(
     '',
     '## Complete Product Catalog',
     '',
-    '| # | Product Name | Category | Available Pack Sizes | Sale Price (NPR) | MRP (NPR) | Key Ingredients |',
-    '|---|---|---|---|---|---|---|',
+    '| # | Product Name | SKU | Category | Weight / Pack Sizes | Sale Price (NPR) | MRP (NPR) | Availability | Verified Ingredients | Product URL |',
+    '|---|---|---|---|---|---|---|---|---|---|',
   ];
 
   for (const p of products) {
@@ -1276,7 +1391,7 @@ export function generateLlmsTxt(
           .join(' / ')
       : `Rs. ${p.salePrice} (MRP Rs. ${p.mrp})`;
     lines.push(
-      `| ${p.id} | **${p.name}** | ${p.category} | ${p.sizes.join(', ')} | ${sizeBreakdown} | Rs. ${p.mrp} | ${p.ingredients} |`
+      `| ${p.id} | **${p.name}** | \`${p.slug}\` | ${p.category} | ${p.sizes.join(', ')} | ${sizeBreakdown} | Rs. ${p.mrp} | InStock | ${p.ingredients} | ${cleanUrl}/?product=${p.slug} |`
     );
   }
 
@@ -1286,8 +1401,13 @@ export function generateLlmsTxt(
   for (const p of products) {
     lines.push('');
     lines.push(`### ${p.id}. ${p.name}`);
-    lines.push(`- **Slug / SKU**: \`${p.slug}\``);
+    lines.push(`- **Brand**: Sakshi Organic Mehendi`);
+    lines.push(`- **SKU**: \`${p.slug}\``);
+    lines.push(`- **Product URL**: ${cleanUrl}/?product=${p.slug}`);
     lines.push(`- **Category**: ${p.category}`);
+    lines.push(`- **Weight / Pack Sizes**: ${p.sizes.join(' / ')}`);
+    lines.push(`- **Availability**: In Stock (${p.stock} units available)`);
+    lines.push(`- **Product Image**: ${cleanUrl}${p.packImage}`);
     lines.push(`- **Pack Sizes & Prices**:`);
     if (p.sizePrices) {
       for (const [sz, pr] of Object.entries(p.sizePrices)) {
@@ -1298,8 +1418,8 @@ export function generateLlmsTxt(
     } else {
       lines.push(`  - **${p.sizes.join(', ')}**: Sale Price **Rs. ${p.salePrice} NPR** (MRP Rs. ${p.mrp} NPR)`);
     }
-    lines.push(`- **Customer Rating**: ${p.rating ?? 4.9} / 5.0 (${p.reviewCount ?? 350}+ verified reviews)`);
-    lines.push(`- **Ingredients**: ${p.ingredients}`);
+    lines.push(`- **Customer Rating**: ${p.rating ?? 4.9} / 5.0 (${p.reviewCount ?? 350} verified reviews)`);
+    lines.push(`- **Verified Ingredients**: ${p.ingredients}`);
     lines.push(`- **Description**: ${p.description}`);
     lines.push(`- **Key Benefits**: ${(p.benefits || []).join('; ')}`);
     if (full && p.howToUse) {
@@ -1331,7 +1451,7 @@ export function generateLlmsTxt(
 
 export function generateSitemapXml(
   products: Product[],
-  siteUrl = 'https://sakshimehendi.com.np'
+  siteUrl = DEFAULT_SITE_URL
 ): string {
   const cleanUrl = siteUrl.replace(/\/+$/, '');
   const today = new Date().toISOString().slice(0, 10);
@@ -1339,6 +1459,9 @@ export function generateSitemapXml(
   const mainCategories = [
     'Hair Care',
     'Skin Care',
+    'Herbal Powders',
+    'Natural Beauty',
+    'Best Sellers',
     'Organic Mehendi',
     'Herbal Mehendi',
     'Ayurvedic Powders (100g)',
@@ -1348,11 +1471,11 @@ export function generateSitemapXml(
 
   const urls = [
     { loc: `${cleanUrl}/`, priority: '1.0', changefreq: 'weekly' },
-    { loc: `${cleanUrl}/?view=wholesale`, priority: '1.0', changefreq: 'weekly' },
-    { loc: `${cleanUrl}/?view=about`, priority: '1.0', changefreq: 'weekly' },
+    { loc: `${cleanUrl}/?view=wholesale`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${cleanUrl}/?view=about`, priority: '0.9', changefreq: 'weekly' },
     ...mainCategories.map((cat) => ({
       loc: `${cleanUrl}/?category=${encodeURIComponent(cat)}`,
-      priority: '1.0',
+      priority: '0.9',
       changefreq: 'weekly',
     })),
     ...products.map((p) => ({
@@ -1382,7 +1505,7 @@ ${entries}
 export function generateStoreJsonLd(
   products: Product[],
   reviews: CustomerReviewRecord[],
-  siteUrl = 'https://sakshimehendi.com.np'
+  siteUrl = DEFAULT_SITE_URL
 ) {
   const cleanUrl = siteUrl.replace(/\/+$/, '');
 
@@ -1415,6 +1538,10 @@ export function generateStoreJsonLd(
   };
 
   const productEntities = products.map((p, index) => {
+    const productUrl = `${cleanUrl}/?product=${encodeURIComponent(p.slug)}`;
+    const primaryWeightMatch = (p.sizes[0] || '100g').match(/(\d+)/);
+    const weightGrams = primaryWeightMatch ? Number(primaryWeightMatch[1]) : 100;
+
     const offers = p.sizePrices
       ? Object.entries(p.sizePrices).map(([sizeName, priceObj]) => ({
           '@type': 'Offer',
@@ -1427,7 +1554,7 @@ export function generateStoreJsonLd(
               ? 'https://schema.org/InStock'
               : 'https://schema.org/OutOfStock',
           itemCondition: 'https://schema.org/NewCondition',
-          url: `${cleanUrl}/?product=${p.slug}`,
+          url: productUrl,
           shippingDetails: nepalShippingDetails,
         }))
       : [
@@ -1442,10 +1569,18 @@ export function generateStoreJsonLd(
                 ? 'https://schema.org/InStock'
                 : 'https://schema.org/OutOfStock',
             itemCondition: 'https://schema.org/NewCondition',
-            url: `${cleanUrl}/?product=${p.slug}`,
+            url: productUrl,
             shippingDetails: nepalShippingDetails,
           },
         ];
+
+    const images = Array.from(
+      new Set(
+        [p.packImage, p.resultImage]
+          .filter(Boolean)
+          .map((img) => `${cleanUrl}${img}`)
+      )
+    );
 
     return {
       '@type': 'ListItem',
@@ -1455,13 +1590,33 @@ export function generateStoreJsonLd(
         '@id': `${cleanUrl}/#product-${p.slug}`,
         name: p.name,
         sku: p.slug,
+        url: productUrl,
         category: p.category,
         description: p.description,
-        image: `${cleanUrl}${p.packImage}`,
+        material: p.ingredients,
+        image: images,
         brand: {
           '@type': 'Brand',
           name: 'Sakshi Organic Mehendi',
         },
+        weight: {
+          '@type': 'QuantitativeValue',
+          value: weightGrams,
+          unitCode: 'GRM',
+          unitText: p.sizes.join(' / '),
+        },
+        additionalProperty: [
+          {
+            '@type': 'PropertyValue',
+            name: 'Ingredients',
+            value: p.ingredients,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Available Weights',
+            value: p.sizes.join(', '),
+          },
+        ],
         offers:
           offers.length > 1
             ? {
@@ -1471,12 +1626,13 @@ export function generateStoreJsonLd(
                 highPrice: Math.max(...offers.map((o) => o.price)),
                 offerCount: offers.length,
                 availability: 'https://schema.org/InStock',
+                url: productUrl,
                 offers,
               }
             : offers[0],
         aggregateRating: {
           '@type': 'AggregateRating',
-          ratingValue: 4.9,
+          ratingValue: p.rating ?? 4.9,
           reviewCount: p.reviewCount ?? 360,
           bestRating: 5,
           worstRating: 1,
@@ -1496,7 +1652,7 @@ export function generateStoreJsonLd(
         foundingDate: '2006',
         url: cleanUrl,
         logo: `${cleanUrl}/assets/sakshi-logo.svg`,
-        image: `${cleanUrl}/assets/aistudio/Gemini_Generated_Image_sg1g5csg1g5csg1g_f4bcdb4d.png`,
+        image: `${cleanUrl}/assets/aistudio/Gemini_Generated_Image_sg1g5csg1g5csg1g_f4bcdb4d.webp`,
         priceRange: 'NPR 50 - NPR 350',
         telephone: '+977-9808302727',
         email: 'lbhenna56@gmail.com',
@@ -1539,6 +1695,14 @@ export function generateStoreJsonLd(
         url: cleanUrl,
         name: 'Sakshi Organic Mehendi® Official Store Nepal',
         publisher: { '@id': `${cleanUrl}/#organization` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${cleanUrl}/?search={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
+        },
       },
       {
         '@type': 'ItemList',

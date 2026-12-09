@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import {
   Heart,
   Leaf,
@@ -21,13 +21,17 @@ import {
   Navigation,
   MessageSquarePlus,
   PackageCheck,
-  Truck,
   ArrowRight,
   Clock,
   Droplets,
+  Search,
+  X,
+  Eye,
+  Filter,
+  History,
 } from 'lucide-react';
 import { useStore } from './store/useStore';
-import { SEED_PRODUCTS, HERO_SLIDES, CATEGORIES } from './data/seedData';
+import { SEED_PRODUCTS, CATEGORIES } from './data/seedData';
 import {
   calculateSavePercent,
   calculateUnitPriceLabel,
@@ -39,20 +43,26 @@ import {
   getDynamicSeoMetadata,
   generateStoreJsonLd,
   calculateCustomBundlePricing,
+  getDescriptiveProductAlt,
+  SEARCH_SUGGESTION_KEYWORDS,
   NEPAL_DELIVERY_HUBS,
   type Product,
   type HeroSlide,
   type CustomerReviewRecord,
+  type PriceRangeFilter,
+  type CatalogSortOption,
 } from './utils/commerce';
 import {
   detectBrowserGeolocation,
   selectPresetNepalHub,
 } from './utils/geoClient';
+import {
+  getResponsiveSrcSet,
+  getThumbnailWebpUrl,
+} from './utils/imageOptimization';
 import { Header } from './components/Header';
 import { HeroCarousel } from './components/HeroCarousel';
-import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartAndCheckout } from './components/CartAndCheckout';
-import { AdminPanel } from './components/AdminPanel';
 import {
   loadLocalCmsState,
   saveLocalCmsState,
@@ -61,49 +71,34 @@ import {
   safeJsonFetch,
 } from './utils/merchantCms';
 
-const INITIAL_REVIEWS: CustomerReviewRecord[] = [
-  {
-    id: 'REV-101',
-    author: 'Sushma Shrestha',
-    role: 'Verified Buyer • Kathmandu',
-    city: 'Kathmandu',
-    rating: 5,
-    productSlug: 'sakshi-organic-mehendi',
-    productName: 'Sakshi 100% Organic Mehendi (400g & 50g)',
-    packSize: '400g Pack',
-    comment:
-      'I buy the 400g Sakshi 100% Organic Mehendi for home and keep the 50g packs for travel. Makes my hair so silky and shiny with zero chemical smell!',
-    verifiedGeo: true,
-    createdAt: '2026-10-15T10:00:00.000Z',
-  },
-  {
-    id: 'REV-102',
-    author: 'Anjali Gurung',
-    role: 'Verified Buyer • Pokhara',
-    city: 'Pokhara',
-    rating: 5,
-    productSlug: 'sakshi-herbal-mehendi',
-    productName: 'Sakshi 100% Herbal Mehendi (400g & 50g)',
-    packSize: '400g Pack',
-    comment:
-      'Sakshi 100% Herbal Mehendi (400g) paired with the 100g Pure Indigo and Amla powders covers 100% of my greys naturally without any hair fall.',
-    verifiedGeo: true,
-    createdAt: '2026-10-18T14:30:00.000Z',
-  },
-  {
-    id: 'REV-103',
-    author: 'Priya Agrawal',
-    role: 'Verified Salon Partner • Biratnagar',
-    city: 'Biratnagar',
-    rating: 5,
-    productSlug: 'sakshi-multani-mitti-powder-100g',
-    productName: 'Sakshi Pure Multani Mitti Powder (100g)',
-    packSize: '100g Pack',
-    comment:
-      'The 100g packs of Multani Mitti, Reetha, Shikakai, and Methi are super fine and triple-sifted. Our salon clients love the instant cooling glow!',
-    verifiedGeo: true,
-    createdAt: '2026-10-20T09:15:00.000Z',
-  },
+const ProductDetailModal = lazy(() =>
+  import('./components/ProductDetailModal').then((m) => ({
+    default: m.ProductDetailModal,
+  }))
+);
+
+const AdminPanel = lazy(() =>
+  import('./components/AdminPanel').then((m) => ({
+    default: m.AdminPanel,
+  }))
+);
+
+const DISCOVERY_CATEGORIES = [
+  'All',
+  'Best Sellers',
+  'Hair Care',
+  'Skin Care',
+  'Herbal Powders',
+  'Natural Beauty',
+  'New Arrivals',
+  ...CATEGORIES,
+];
+
+const PRICE_FILTER_OPTIONS: { id: PriceRangeFilter; label: string }[] = [
+  { id: 'all', label: 'All Prices' },
+  { id: 'under-175', label: 'Under Rs. 175' },
+  { id: '175-250', label: 'Rs. 175 – Rs. 250' },
+  { id: 'over-250', label: 'Above Rs. 250' },
 ];
 
 export default function App() {
@@ -113,7 +108,6 @@ export default function App() {
   const [activeView, setActiveView] = useState<'home' | 'about' | 'b2b' | 'admin'>('home');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [cardSelectedSizes, setCardSelectedSizes] = useState<Record<number, string>>({});
-  const [showAllProducts, setShowAllProducts] = useState(false);
   const [footerClickCount, setFooterClickCount] = useState(0);
 
   // Interactive "Build Your Hair Care Bundle (Save 15%)" State
@@ -157,20 +151,42 @@ export default function App() {
 
   const {
     wishlist,
+    recentlyViewedIds,
     selectedCategory,
     searchQuery,
     sortBy,
+    priceRange,
     deliveryLocation,
     addToCart,
     toggleWishlist,
+    recordRecentlyViewed,
     setCategory,
+    setSearchQuery,
     setSortBy,
+    setPriceRange,
     setDeliveryLocation,
     applyCoupon,
   } = useStore();
 
+  const handleOpenProduct = (prod: Product | null) => {
+    setSelectedProduct(prod);
+    if (prod) {
+      recordRecentlyViewed(prod.id);
+      try {
+        window.history.replaceState(null, '', `/?product=${encodeURIComponent(prod.slug)}`);
+      } catch {
+        // ignore history update error
+      }
+    } else {
+      try {
+        window.history.replaceState(null, '', '/');
+      } catch {
+        // ignore history update error
+      }
+    }
+  };
+
   useEffect(() => {
-    // Block public /admin or #admin routes from bots/crawlers and redirect cleanly to storefront root
     if (
       window.location.pathname.startsWith('/admin') ||
       window.location.hash === '#admin'
@@ -181,7 +197,6 @@ export default function App() {
     }
 
     const params = new URLSearchParams(window.location.search);
-    // Secret merchant portal query/hash trigger (?portal=sakshi-hq or #sakshi-hq)
     if (
       params.get('portal') === 'sakshi-hq' ||
       window.location.hash === '#sakshi-hq'
@@ -195,11 +210,18 @@ export default function App() {
     if (prodSlug) {
       const cleanSlug = sanitizeUserInput(prodSlug, 120);
       const found = SEED_PRODUCTS.find((p) => p.slug === cleanSlug);
-      if (found) setSelectedProduct(found);
+      if (found) {
+        setSelectedProduct(found);
+        recordRecentlyViewed(found.id);
+      }
     }
     const catParam = params.get('category');
     if (catParam) {
       setCategory(sanitizeUserInput(catParam, 80));
+    }
+    const searchParam = params.get('search');
+    if (searchParam) {
+      setSearchQuery(sanitizeUserInput(searchParam, 120));
     }
     const viewParam = params.get('view');
     if (viewParam === 'wholesale') {
@@ -267,7 +289,10 @@ export default function App() {
   };
 
   useEffect(() => {
-    fetchProducts();
+    const timer = window.setTimeout(() => {
+      fetchProducts();
+    }, 1800);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Dynamic Nepal #1 SEO Head Manager: Updates document.title, meta description, OG tags & canonical link
@@ -277,7 +302,7 @@ export default function App() {
         category: selectedCategory,
         product: selectedProduct,
         activeView,
-        siteUrl: 'https://sakshimehendi.com.np',
+        siteUrl: 'https://saskshioraagnic-zkvy.vercel.app',
       });
       document.title = seo.title;
 
@@ -310,7 +335,7 @@ export default function App() {
         const jsonLd = generateStoreJsonLd(
           products,
           reviews,
-          'https://sakshimehendi.com.np'
+          'https://saskshioraagnic-zkvy.vercel.app'
         );
         scriptEl.textContent = JSON.stringify(jsonLd);
       }
@@ -426,7 +451,6 @@ export default function App() {
       return;
     }
 
-    // Vercel static/SPA mode: persist review in local CMS
     const nextState = recordReviewInLocalCms(localRev);
     setReviews(nextState.reviews);
     setRevFeedback({
@@ -441,26 +465,28 @@ export default function App() {
     products,
     selectedCategory,
     searchQuery,
-    sortBy
+    sortBy,
+    priceRange
   );
 
-  // Cap default 'All' grid at 8 items (2 full rows of 4 on desktop) unless user clicks "View All 9 Products"
-  const isDefaultAllView =
-    selectedCategory === 'All' && searchQuery.trim() === '' && !showAllProducts;
-  const visibleProducts = isDefaultAllView
-    ? filteredProducts.slice(0, 8)
-    : filteredProducts;
+  // Featured Herbal Powders (6 Pure 100g Triple-Sifted Powders)
+  const featuredHerbalPowders = products.filter(
+    (p) =>
+      p.category === 'Ayurvedic Powders (100g)' ||
+      p.category === 'Multani Mitti (100g)'
+  );
+
+  // Recently Viewed Products
+  const recentlyViewedProducts = recentlyViewedIds
+    .map((id) => products.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p));
 
   // Bundle Builder Products
   const mehendiOptions = products.filter(
     (p) =>
       p.slug === 'sakshi-organic-mehendi' || p.slug === 'sakshi-herbal-mehendi'
   );
-  const herbOptions = products.filter(
-    (p) =>
-      p.category === 'Ayurvedic Powders (100g)' ||
-      p.category === 'Multani Mitti (100g)'
-  );
+  const herbOptions = featuredHerbalPowders;
   const selectedBundleMehendi =
     mehendiOptions.find((p) => p.slug === bundleMehendiSlug) || mehendiOptions[0];
   const selectedBundleHerbs = bundleHerbSlugs
@@ -575,24 +601,32 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1E2418]">
-      {/* COMPACT ANNOUNCEMENT BAR + SINGLE-ROW STICKY HEADER */}
+    <div className="min-h-screen flex flex-col bg-white text-[#1E2418] overflow-x-hidden">
+      {/* 1. ANNOUNCEMENT BAR + MOBILE-FIRST HEADER */}
       <Header
         products={products}
         activeView={activeView}
         setActiveView={setActiveView}
-        onSelectProduct={setSelectedProduct}
+        onSelectProduct={handleOpenProduct}
       />
 
       {/* VIEW ROUTER */}
       {activeView === 'admin' ? (
-        <AdminPanel
-          onBackToStore={() => setActiveView('home')}
-          onProductsUpdated={fetchProducts}
-        />
+        <Suspense
+          fallback={
+            <div className="max-w-7xl mx-auto px-4 py-16 text-center text-sm text-stone-600 flex-1">
+              Loading Merchant Operations Console...
+            </div>
+          }
+        >
+          <AdminPanel
+            onBackToStore={() => setActiveView('home')}
+            onProductsUpdated={fetchProducts}
+          />
+        </Suspense>
       ) : activeView === 'about' ? (
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10 flex-1">
-          <div className="bg-[#F7F4EB] p-8 sm:p-12 rounded-2xl border border-stone-200 text-center space-y-4">
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-10 flex-1">
+          <div className="bg-[#F7F4EB] p-6 sm:p-12 rounded-2xl border border-stone-200 text-center space-y-4">
             <p className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
               Since 2006 · No.1 Brand in Nepal · Best Seller
             </p>
@@ -621,8 +655,8 @@ export default function App() {
           </div>
         </main>
       ) : activeView === 'b2b' ? (
-        <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full">
-          <div className="bg-[#F7F4EB] p-8 sm:p-12 rounded-2xl border border-stone-200 space-y-6">
+        <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 flex-1 w-full">
+          <div className="bg-[#F7F4EB] p-6 sm:p-12 rounded-2xl border border-stone-200 space-y-6">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
                 B2B Custom Packing &amp; Bulk Salon Supply
@@ -754,42 +788,242 @@ export default function App() {
         </main>
       ) : (
         <main>
-          {/* SECTION 1: HERO CAROUSEL */}
+          {/* 2. HERO BANNER */}
           <HeroCarousel products={products} heroSlides={heroSlides} />
 
-          {/* SECTION 2: OUR PRODUCTS (Capped at 8 items = 2 full rows of 4 by default, expandable to all 9) */}
+          {/* 3. SHOP BY CATEGORY (Immediate Visual Discovery Grid) */}
+          <section
+            id="shop-by-category"
+            aria-label="Shop by Category"
+            className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-10 pb-6 sm:pt-14 sm:pb-8"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
+                  Guided Botanical Discovery
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E2418] mt-0.5">
+                  Shop By Category
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-stone-600">
+                Tap a category below to filter our 100% pure organic &amp; herbal collection
+              </p>
+            </div>
+
+            {/* 2-Column Mobile / 3-Column Tablet / 6-Column Desktop Quick Category Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
+              {[
+                {
+                  title: 'Hair Care',
+                  subtitle: 'Mehendi & Hair Herbs',
+                  count: '7 Products',
+                  filter: 'Hair Care',
+                  img: '/assets/aistudio/Gemini_Generated_Image_sg1g5csg1g5csg1g_f4bcdb4d-400w.webp',
+                },
+                {
+                  title: 'Skin Care',
+                  subtitle: 'Multani Mitti & Wax',
+                  count: '2 Products',
+                  filter: 'Skin Care',
+                  img: '/assets/aistudio/pomelli_photoshoot_image_1_1_1031__6__813bd85d-400w.webp',
+                },
+                {
+                  title: 'Herbal Powders',
+                  subtitle: 'Pure 100g Single Herbs',
+                  count: '6 Powders',
+                  filter: 'Herbal Powders',
+                  img: '/assets/aistudio/pomelli_photoshoot_image_1_1_1031__3__28a03b9f-400w.webp',
+                },
+                {
+                  title: 'Natural Beauty',
+                  subtitle: 'Glow & Grey Coverage',
+                  count: '4 Rituals',
+                  filter: 'Natural Beauty',
+                  img: '/assets/aistudio/pomelli_photoshoot_image_1_1_1031__4__1c41b158-400w.webp',
+                },
+                {
+                  title: 'Best Sellers',
+                  subtitle: 'Top 4.9★ Rated',
+                  count: 'Most Popular',
+                  filter: 'Best Sellers',
+                  img: '/assets/aistudio/Gemini_Generated_Image_agjg47agjg47agjg_bd9ac941-400w.webp',
+                },
+                {
+                  title: 'Product Bundles',
+                  subtitle: '1 Mehendi + 2 Herbs',
+                  count: 'Save 15%',
+                  filter: 'BUNDLE_SCROLL',
+                  img: '/assets/aistudio/Gemini_Generated_Image_ht8tonht8tonht8t_f5b6207e-400w.webp',
+                },
+              ].map((catCard) => {
+                const isActive =
+                  catCard.filter !== 'BUNDLE_SCROLL' &&
+                  selectedCategory === catCard.filter;
+                return (
+                  <button
+                    key={catCard.title}
+                    type="button"
+                    onClick={() => {
+                      if (catCard.filter === 'BUNDLE_SCROLL') {
+                        document
+                          .getElementById('bundle-builder')
+                          ?.scrollIntoView({ behavior: 'smooth' });
+                        return;
+                      }
+                      setCategory(catCard.filter);
+                      document
+                        .getElementById('best-sellers')
+                        ?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className={`group rounded-2xl p-2.5 sm:p-3 text-left border transition-all flex flex-col justify-between ${
+                      isActive
+                        ? 'bg-[#4E6E28] text-white border-[#4E6E28] shadow-md'
+                        : 'bg-[#F7F4EB] hover:bg-[#EFECE1] text-[#1E2418] border-stone-200/90'
+                    }`}
+                  >
+                    <div className="w-full aspect-4/3 rounded-xl overflow-hidden bg-white mb-2 border border-stone-200/60">
+                      <img
+                        src={catCard.img}
+                        alt={`Sakshi Organic ${catCard.title} — ${catCard.subtitle}`}
+                        width={200}
+                        height={150}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div>
+                      <span
+                        className={`inline-block text-[10px] font-bold uppercase tracking-wider ${
+                          isActive ? 'text-amber-200' : 'text-[#4E6E28]'
+                        }`}
+                      >
+                        {catCard.count}
+                      </span>
+                      <h3 className="font-serif font-bold text-sm sm:text-base leading-snug">
+                        {catCard.title}
+                      </h3>
+                      <p
+                        className={`text-[11px] mt-0.5 leading-tight ${
+                          isActive ? 'text-white/85' : 'text-stone-600'
+                        }`}
+                      >
+                        {catCard.subtitle}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* 4. BEST-SELLING PRODUCTS & SMART PRODUCT DISCOVERY CATALOG */}
           <section
             id="best-sellers"
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16"
+            aria-label="Sakshi Organic Product Catalog"
+            className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-10 sm:py-12"
           >
-            <div className="text-center mb-8">
+            <div className="text-center mb-6 sm:mb-8">
               <p className="text-xs font-semibold text-[#4E6E28]">
                 2 Flagship Mehendi (400g &amp; 50g) · 6 Pure Ayurvedic Powders (100g) · Natural Honey Cold Wax
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold mt-1 text-[#1E2418]">
-                Our Products
+              <h2 className="font-serif text-2xl sm:text-4xl font-bold mt-1 text-[#1E2418]">
+                Best-Selling Organic &amp; Herbal Products
               </h2>
             </div>
 
-            {/* Interactive Category Filter Bar + Sort Control */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+            {/* Smart Discovery Toolbar: Search + Suggestions, Category Filter, Price Filter & Sort */}
+            <div className="bg-[#F7F4EB] rounded-2xl p-3 sm:p-5 border border-stone-200/90 mb-6 sm:mb-8 space-y-3.5">
+              {/* Row 1: Catalog Search Input + Sort Selector */}
+              <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div className="relative flex-1 flex items-center bg-white rounded-xl px-3 py-2.5 border border-stone-300 focus-within:border-[#4E6E28]">
+                  <Search className="w-4 h-4 text-stone-500 mr-2 shrink-0" />
+                  <input
+                    type="search"
+                    aria-label="Search products by name, ingredient, or benefit"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search Organic Mehendi 400g, Indigo, Amla, Multani Mitti..."
+                    className="bg-transparent text-xs sm:text-sm text-[#1E2418] placeholder:text-stone-400 focus:outline-none w-full"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      aria-label="Clear search filter"
+                      onClick={() => setSearchQuery('')}
+                      className="text-stone-400 hover:text-stone-700 p-1"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+                  <label
+                    htmlFor="sort-select"
+                    className="text-xs font-bold text-stone-700 whitespace-nowrap flex items-center gap-1"
+                  >
+                    <Filter className="w-3.5 h-3.5 text-[#4E6E28]" />
+                    <span>Sort by:</span>
+                  </label>
+                  <select
+                    id="sort-select"
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as CatalogSortOption)}
+                    className="bg-white text-xs font-bold px-3 py-2.5 rounded-xl border border-stone-300 text-[#1E2418] focus:outline-none focus:border-[#4E6E28]"
+                  >
+                    <option value="popular">Best Selling (Popular)</option>
+                    <option value="rating-desc">Highest Rated (4.9★)</option>
+                    <option value="newest">New Arrivals</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Row 2: Clickable Search Suggestion Keywords */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                <span className="text-[11px] font-bold text-stone-500 shrink-0">
+                  Popular Searches:
+                </span>
+                {SEARCH_SUGGESTION_KEYWORDS.map((kw) => {
+                  const isCurrentSearch =
+                    searchQuery.trim().toLowerCase() === kw.query.toLowerCase();
+                  return (
+                    <button
+                      key={kw.label}
+                      type="button"
+                      onClick={() =>
+                        setSearchQuery(isCurrentSearch ? '' : kw.query)
+                      }
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap shrink-0 transition-colors ${
+                        isCurrentSearch
+                          ? 'bg-[#4E6E28] text-white border-[#4E6E28]'
+                          : 'bg-white text-stone-700 border-stone-200 hover:border-[#4E6E28]'
+                      }`}
+                    >
+                      {kw.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Row 3: Discovery Category Filter Pills */}
               <div
                 role="group"
                 aria-label="Filter products by category"
-                className="flex flex-wrap gap-1.5 bg-[#F7F4EB] p-1.5 rounded-xl border border-stone-200/80"
+                className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1 border-t border-stone-200/80"
               >
-                {['All', 'Hair Care', 'Skin Care', ...CATEGORIES].map((cat) => (
+                {DISCOVERY_CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => {
-                      setCategory(cat);
-                      if (cat !== 'All') setShowAllProducts(true);
-                    }}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    onClick={() => setCategory(cat)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                       selectedCategory === cat
-                        ? 'bg-[#4E6E28] text-white shadow-xs'
-                        : 'text-stone-700 hover:text-[#1E2418] hover:bg-white/60'
+                        ? 'bg-[#4E6E28] text-white shadow-2xs'
+                        : 'bg-white text-stone-700 border border-stone-200/80 hover:border-[#4E6E28] hover:text-[#1E2418]'
                     }`}
                   >
                     {cat}
@@ -797,29 +1031,59 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-2">
-                <label
-                  htmlFor="sort-select"
-                  className="text-xs font-medium text-stone-600 whitespace-nowrap"
+              {/* Row 4: Price Range Filter Pills + Active Count */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-200/80">
+                <div
+                  role="group"
+                  aria-label="Filter products by price range"
+                  className="flex flex-wrap items-center gap-1.5"
                 >
-                  Sort by:
-                </label>
-                <select
-                  id="sort-select"
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-[#F7F4EB] text-xs font-semibold px-3.5 py-2 rounded-xl border border-stone-200 text-[#1E2418]"
-                >
-                  <option value="popular">Best Selling</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                </select>
+                  <span className="text-[11px] font-bold text-stone-500 mr-1">
+                    Price:
+                  </span>
+                  {PRICE_FILTER_OPTIONS.map((pf) => (
+                    <button
+                      key={pf.id}
+                      type="button"
+                      onClick={() => setPriceRange(pf.id)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors whitespace-nowrap ${
+                        priceRange === pf.id
+                          ? 'bg-[#1E2418] text-white'
+                          : 'bg-white text-stone-700 border border-stone-200 hover:border-[#4E6E28]'
+                      }`}
+                    >
+                      {pf.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2 text-xs text-stone-600 font-semibold">
+                  <span>
+                    Showing <strong>{filteredProducts.length}</strong> of{' '}
+                    {products.length} products
+                  </span>
+                  {(selectedCategory !== 'All' ||
+                    searchQuery.trim() !== '' ||
+                    priceRange !== 'all') && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCategory('All');
+                        setSearchQuery('');
+                        setPriceRange('all');
+                      }}
+                      className="text-[#4E6E28] font-bold underline"
+                    >
+                      Reset All
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* 2-Column Mobile, 4-Column Desktop Product Grid */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              {visibleProducts.map((product) => {
+            {/* 2-COLUMN MOBILE PRODUCT GRID (Zero container overflow at 320px - 430px, full names, stacked buttons) */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5 lg:gap-6">
+              {filteredProducts.map((product) => {
                 const selectedSize =
                   cardSelectedSizes[product.id] || product.sizes[0] || '100g Pack';
                 const { mrp: activeMrp, salePrice: activeSalePrice } =
@@ -835,178 +1099,207 @@ export default function App() {
                 const reviewCount = product.reviewCount ?? 320;
                 const shortSizeLabel = selectedSize
                   .replace(' Pack', '')
-                  .replace(' Tin', '')
-                  .toUpperCase();
+                  .replace(' Tin', '');
+                const productCanonicalUrl = `https://saskshioraagnic-zkvy.vercel.app/?product=${encodeURIComponent(
+                  product.slug
+                )}`;
 
                 return (
                   <article
                     key={product.id}
-                    className="group flex flex-col bg-white rounded-2xl border border-stone-200/80 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                    itemScope
+                    itemType="https://schema.org/Product"
+                    className="group flex flex-col justify-between bg-white rounded-2xl border border-stone-200/90 p-2.5 sm:p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md min-w-0 overflow-hidden"
                   >
-                    {/* Square Image Container with Secondary Image & Botanical Ingredients Hover State */}
-                    <div className="relative aspect-square w-full bg-[#F7F4EB] rounded-xl overflow-hidden">
-                      {savePercent > 0 && (
-                        <span className="absolute top-2.5 right-2.5 z-20 bg-[#4E6E28] text-white text-[11px] font-bold px-2 py-0.5 rounded tabular-nums">
-                          Save {savePercent}%
-                        </span>
-                      )}
+                    {/* Crawlable Schema.org Product Microdata */}
+                    <meta itemProp="sku" content={`SAKSHI-${product.slug}`} />
+                    <meta itemProp="brand" content="Sakshi Organic Mehendi" />
+                    <meta itemProp="category" content={product.category} />
+                    <meta itemProp="description" content={product.description} />
+                    <link itemProp="url" href={productCanonicalUrl} />
 
-                      <button
-                        type="button"
-                        aria-label={
-                          isWishlisted
-                            ? `Remove ${product.name} from wishlist`
-                            : `Add ${product.name} to wishlist`
-                        }
-                        onClick={() => toggleWishlist(product.id)}
-                        className="absolute top-2.5 left-2.5 z-20 bg-white/90 hover:bg-white p-1.5 rounded-full shadow-xs transition-colors"
-                      >
-                        <Heart
-                          className={`w-4 h-4 ${
-                            isWishlisted
-                              ? 'fill-red-600 text-red-600'
-                              : 'text-stone-600'
-                          }`}
-                        />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProduct(product)}
-                        aria-label={`View details for ${product.name}`}
-                        className="w-full h-full block p-1.5 focus:outline-none relative"
-                      >
-                        {/* Primary Studio Product Photo */}
-                        <img
-                          src={product.packImage}
-                          alt={product.name}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          className={`w-full h-full object-cover rounded-lg transition-all duration-500 group-hover:scale-105 ${
-                            product.resultImage && product.resultImage !== product.packImage
-                              ? 'group-hover:opacity-0'
-                              : ''
-                          }`}
-                        />
-
-                        {/* Secondary Studio Photo on Hover (when distinct) */}
-                        {product.resultImage && product.resultImage !== product.packImage && (
-                          <img
-                            src={product.resultImage}
-                            alt={`${product.name} studio showcase`}
-                            loading="lazy"
-                            referrerPolicy="no-referrer"
-                            className="absolute inset-1.5 w-[calc(100%-0.75rem)] h-[calc(100%-0.75rem)] object-cover rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                          />
+                    <div>
+                      {/* 1. Consistent Square Image Container + 2. Wishlist Button + 8. Discount Badge */}
+                      <div className="relative aspect-square w-full bg-[#F7F4EB] rounded-xl overflow-hidden">
+                        {savePercent > 0 && (
+                          <span className="absolute top-2 right-2 z-20 bg-[#4E6E28] text-white text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md tabular-nums shadow-2xs">
+                            Save {savePercent}%
+                          </span>
                         )}
 
-                        {/* Hover Back-of-Pack Ingredients & Texture Drawer */}
-                        <div className="absolute inset-x-1.5 bottom-1.5 rounded-lg bg-[#1E2418]/90 backdrop-blur-xs text-white p-2.5 text-left opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 pointer-events-none">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-[#D8A128]">
-                            {product.specifications?.form || 'Triple-Sifted 300-Mesh Powder'}
-                          </p>
-                          <p className="text-[11px] text-stone-100 line-clamp-2 mt-0.5 leading-snug">
-                            <strong>Ingredients:</strong> {product.ingredients}
-                          </p>
-                        </div>
-                      </button>
-                    </div>
-
-                    {/* Product Metadata, Interactive Pack Size Selector, Dynamic Price & Live CTA */}
-                    <div className="pt-3 flex-1 flex flex-col justify-between text-center">
-                      <div>
-                        <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-stone-500">
-                          <span className="uppercase tracking-wider text-[#4E6E28] truncate">
-                            {product.category}
-                          </span>
-                          <span>·</span>
-                          <span className="inline-flex items-center gap-1 text-amber-600 font-bold tabular-nums shrink-0">
-                            <Star className="w-3 h-3 fill-amber-400 text-amber-400 shrink-0" />
-                            <span>
-                              {rating.toFixed(1)} ({reviewCount})
-                            </span>
-                          </span>
-                        </div>
-
-                        <h3 className="mt-1">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedProduct(product)}
-                            className="text-xs sm:text-sm font-sans font-semibold text-[#1E2418] hover:text-[#4E6E28] line-clamp-2 text-center"
-                          >
-                            {product.name}
-                          </button>
-                        </h3>
-
-                        {/* Interactive Pack-Size Toggles (Updates Price, Discount & Button Label Live) */}
-                        <div
-                          role="group"
-                          aria-label={`Select pack size for ${product.name}`}
-                          className="mt-2 flex flex-wrap items-center justify-center gap-1.5"
+                        <button
+                          type="button"
+                          aria-label={
+                            isWishlisted
+                              ? `Remove ${product.name} from wishlist`
+                              : `Add ${product.name} to wishlist`
+                          }
+                          onClick={() => toggleWishlist(product.id)}
+                          className="absolute top-2 left-2 z-20 bg-white/95 hover:bg-white w-8 h-8 rounded-full shadow-xs flex items-center justify-center transition-colors"
                         >
-                          {product.sizes.map((size) => {
-                            const sizePriceObj = getProductPriceForSize(product, size);
-                            const isSelected = selectedSize === size;
-                            return (
-                              <button
-                                key={size}
-                                type="button"
-                                aria-pressed={isSelected}
-                                onClick={() =>
-                                  setCardSelectedSizes((prev) => ({
-                                    ...prev,
-                                    [product.id]: size,
-                                  }))
-                                }
-                                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
-                                  isSelected
-                                    ? 'bg-[#4E6E28] text-white border-[#4E6E28] shadow-2xs'
-                                    : 'bg-[#F7F4EB] text-stone-700 border-stone-300 hover:border-[#4E6E28] hover:text-[#1E2418]'
-                                }`}
-                              >
-                                {size} · Rs. {sizePriceObj.salePrice}
-                              </button>
-                            );
-                          })}
-                        </div>
+                          <Heart
+                            className={`w-4 h-4 ${
+                              isWishlisted
+                                ? 'fill-red-600 text-red-600'
+                                : 'text-stone-600'
+                            }`}
+                          />
+                        </button>
 
-                        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm tabular-nums">
-                          <span className="line-through text-stone-400">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenProduct(product)}
+                          aria-label={`View details for ${product.name}`}
+                          className="w-full h-full block p-1.5 focus:outline-none relative"
+                        >
+                          <img
+                            itemProp="image"
+                            src={getThumbnailWebpUrl(product.packImage)}
+                            srcSet={getResponsiveSrcSet(product.packImage)}
+                            sizes="(max-width: 640px) 45vw, 280px"
+                            width={320}
+                            height={320}
+                            alt={getDescriptiveProductAlt(product, 'pack')}
+                            loading="lazy"
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            className={`w-full h-full object-cover rounded-lg transition-all duration-500 group-hover:scale-105 ${
+                              product.resultImage &&
+                              product.resultImage !== product.packImage
+                                ? 'sm:group-hover:opacity-0'
+                                : ''
+                            }`}
+                          />
+
+                          {product.resultImage &&
+                            product.resultImage !== product.packImage && (
+                              <img
+                                src={getThumbnailWebpUrl(product.resultImage)}
+                                srcSet={getResponsiveSrcSet(product.resultImage)}
+                                sizes="(max-width: 640px) 45vw, 280px"
+                                width={320}
+                                height={320}
+                                alt={getDescriptiveProductAlt(product, 'result')}
+                                loading="lazy"
+                                decoding="async"
+                                referrerPolicy="no-referrer"
+                                className="hidden sm:block absolute inset-1.5 w-[calc(100%-0.75rem)] h-[calc(100%-0.75rem)] object-cover rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                              />
+                            )}
+                        </button>
+                      </div>
+
+                      {/* 5. Category & Genuine Rating */}
+                      <div className="pt-2.5 flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] font-semibold text-stone-500">
+                        <span className="uppercase tracking-wider text-[#4E6E28] font-bold">
+                          {product.category.replace(' (100g)', '')}
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 text-amber-600 font-bold tabular-nums shrink-0">
+                          <Star className="w-3 h-3 fill-amber-400 text-amber-400 shrink-0" />
+                          <span>
+                            {rating.toFixed(1)} ({reviewCount})
+                          </span>
+                        </span>
+                      </div>
+
+                      {/* 3. Complete Product Name (Never Truncated!) */}
+                      <h3 className="mt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenProduct(product)}
+                          className="text-left font-serif font-bold text-[13px] sm:text-[15px] leading-snug text-[#1E2418] hover:text-[#4E6E28] transition-colors break-words w-full"
+                        >
+                          <span itemProp="name">{product.name}</span>
+                        </button>
+                      </h3>
+
+                      {/* 4. Clear Product Weight / Pack Size Selector */}
+                      <div
+                        role="group"
+                        aria-label={`Select pack weight for ${product.name}`}
+                        className="mt-2 flex flex-wrap items-center gap-1"
+                      >
+                        {product.sizes.map((size) => {
+                          const isSelected = selectedSize === size;
+                          return (
+                            <button
+                              key={size}
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() =>
+                                setCardSelectedSizes((prev) => ({
+                                  ...prev,
+                                  [product.id]: size,
+                                }))
+                              }
+                              className={`px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold border transition-all cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#4E6E28] text-white border-[#4E6E28]'
+                                  : 'bg-[#F7F4EB] text-stone-700 border-stone-300 hover:border-[#4E6E28]'
+                              }`}
+                            >
+                              {size}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {/* 6. Current Price & 7. Original Price (MRP) */}
+                      <div
+                        itemProp="offers"
+                        itemScope
+                        itemType="https://schema.org/Offer"
+                        className="mt-2.5 flex flex-wrap items-baseline gap-1.5 tabular-nums"
+                      >
+                        <meta itemProp="priceCurrency" content="NPR" />
+                        <meta itemProp="price" content={String(activeSalePrice)} />
+                        <link
+                          itemProp="availability"
+                          href="https://schema.org/InStock"
+                        />
+                        <span className="font-extrabold text-[#1E2418] text-sm sm:text-base">
+                          Rs. {activeSalePrice}
+                        </span>
+                        {activeMrp > activeSalePrice && (
+                          <span className="line-through text-stone-400 text-[11px] sm:text-xs">
                             Rs. {activeMrp}
                           </span>
-                          <span className="font-extrabold text-[#1E2418] text-sm sm:text-base">
-                            Rs. {activeSalePrice}
-                          </span>
-                          <span className="text-[11px] text-[#4E6E28] font-semibold">
-                            ({unitPriceLabel})
-                          </span>
-                        </div>
+                        )}
+                        <span className="text-[10px] sm:text-[11px] text-[#4E6E28] font-semibold">
+                          ({unitPriceLabel})
+                        </span>
                       </div>
+                    </div>
 
-                      <div className="mt-3 flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          aria-label={`Open details for ${product.name}`}
-                          onClick={() => setSelectedProduct(product)}
-                          className="py-2 px-2.5 rounded-lg border border-stone-300 hover:border-[#4E6E28] text-[#1E2418] text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap shrink-0"
-                        >
-                          Details
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            addToCart(
-                              product,
-                              product.shades[0],
-                              selectedSize,
-                              1
-                            )
-                          }
-                          className="flex-1 py-2 px-2.5 rounded-lg bg-[#4E6E28] hover:bg-[#3A531D] text-white text-[11px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap tabular-nums"
-                        >
-                          ADD {shortSizeLabel} — Rs. {activeSalePrice}
-                        </button>
-                      </div>
+                    {/* 9. Full-Width Add-to-Cart Button & 10. Full-Width View-Details Option Inside Card */}
+                    <div className="mt-3 pt-2 border-t border-stone-100 flex flex-col gap-1.5 w-full">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          addToCart(
+                            product,
+                            product.shades[0],
+                            selectedSize,
+                            1
+                          )
+                        }
+                        className="w-full py-2 px-2 rounded-xl bg-[#4E6E28] hover:bg-[#3A531D] active:scale-[0.99] text-white text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1.5 tabular-nums shadow-2xs"
+                      >
+                        <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+                        <span>
+                          Add ({shortSizeLabel}) · Rs. {activeSalePrice}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        aria-label={`View full details for ${product.name}`}
+                        onClick={() => handleOpenProduct(product)}
+                        className="w-full py-1.5 px-2 rounded-xl bg-[#F7F4EB] hover:bg-[#EFECE1] border border-stone-200/90 text-[#1E2418] text-[11px] font-semibold transition-colors flex items-center justify-center gap-1"
+                      >
+                        <Eye className="w-3 h-3 text-[#4E6E28] shrink-0" />
+                        <span>View Details</span>
+                      </button>
                     </div>
                   </article>
                 );
@@ -1014,44 +1307,378 @@ export default function App() {
             </div>
 
             {filteredProducts.length === 0 && (
-              <div className="text-center py-12 bg-[#F7F4EB] rounded-2xl">
-                <p className="text-sm text-stone-600">
-                  No products matched your filter.
+              <div className="text-center py-12 bg-[#F7F4EB] rounded-2xl border border-stone-200 mt-4">
+                <p className="text-sm text-stone-600 font-medium">
+                  No products matched your current search or filter criteria.
                 </p>
                 <button
                   type="button"
-                  onClick={() => setCategory('All')}
-                  className="mt-3 text-xs font-bold text-[#4E6E28] underline"
+                  onClick={() => {
+                    setCategory('All');
+                    setSearchQuery('');
+                    setPriceRange('all');
+                  }}
+                  className="mt-3 px-5 py-2.5 rounded-xl bg-[#4E6E28] text-white text-xs font-bold"
                 >
-                  Reset Filters
-                </button>
-              </div>
-            )}
-
-            {/* Toggle between 8 Best Sellers (2 full rows of 4) and All 9 Products */}
-            {selectedCategory === 'All' && searchQuery.trim() === '' && filteredProducts.length > 8 && (
-              <div className="text-center mt-10">
-                <button
-                  type="button"
-                  onClick={() => setShowAllProducts(!showAllProducts)}
-                  className="bg-[#F7F4EB] hover:bg-[#4E6E28] hover:text-white text-[#1E2418] border border-stone-300 text-xs sm:text-sm font-bold px-8 py-3 rounded-xl transition-colors inline-flex items-center gap-2"
-                >
-                  <span>
-                    {showAllProducts
-                      ? 'Show Top 8 Best Sellers (2 Rows)'
-                      : `View All ${filteredProducts.length} Products (+ Sakshi Honey Cold Wax)`}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
+                  Show All 9 Products
                 </button>
               </div>
             )}
           </section>
 
-          {/* SECTION 3: WHY CHOOSE US (5 BRAND PILLARS) */}
+          {/* 5. FEATURED HERBAL PRODUCTS SPOTLIGHT (6 Pure 100g Ayurvedic Powders) */}
+          <section
+            id="featured-herbal-powders"
+            aria-label="Featured 100g Pure Ayurvedic Herbal Powders"
+            className="bg-[#F7F4EB] py-12 sm:py-14 px-3 sm:px-6 lg:px-8 border-y border-stone-200"
+          >
+            <div className="max-w-7xl mx-auto space-y-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
+                    Triple-Sifted 100g Single-Herb Collection · Zero Fillers
+                  </p>
+                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E2418] mt-1">
+                    Featured 100g Pure Ayurvedic Herbal Powders
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-2xl">
+                    Combine our 100g single-herb botanical powders with Sakshi Organic Mehendi or use standalone for targeted root nutrition, natural jet-black grey coverage, and facial pore detox.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCategory('Herbal Powders');
+                    document
+                      .getElementById('best-sellers')
+                      ?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white border border-stone-300 hover:border-[#4E6E28] text-xs font-bold text-[#1E2418] inline-flex items-center gap-1.5 shrink-0"
+                >
+                  <span>Filter All 6 Powders in Catalog</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#4E6E28]" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {featuredHerbalPowders.map((herb) => (
+                  <div
+                    key={herb.id}
+                    className="bg-white rounded-2xl p-4 border border-stone-200/90 flex items-start gap-3.5 shadow-2xs"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleOpenProduct(herb)}
+                      className="shrink-0 focus:outline-none"
+                    >
+                      <img
+                        src={getThumbnailWebpUrl(herb.packImage)}
+                        alt={getDescriptiveProductAlt(herb, 'pack')}
+                        width={84}
+                        height={84}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-20 h-20 sm:w-22 sm:h-22 rounded-xl object-cover bg-[#F7F4EB] border border-stone-200"
+                      />
+                    </button>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#4E6E28]">
+                          100g Pure Pack
+                        </span>
+                        <span className="text-xs font-extrabold text-[#1E2418] tabular-nums">
+                          Rs. {herb.salePrice}
+                        </span>
+                      </div>
+                      <h3 className="font-serif font-bold text-sm text-[#1E2418] leading-snug">
+                        {herb.name}
+                      </h3>
+                      <p className="text-[11px] text-stone-600 line-clamp-2 leading-relaxed">
+                        {herb.ingredients}
+                      </p>
+                      <div className="pt-1 flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            addToCart(herb, herb.shades[0], '100g Pack', 1)
+                          }
+                          className="px-3 py-1.5 rounded-lg bg-[#4E6E28] hover:bg-[#3A531D] text-white text-[11px] font-bold transition-colors"
+                        >
+                          Add 100g · Rs. {herb.salePrice}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenProduct(herb)}
+                          className="px-2.5 py-1.5 rounded-lg bg-[#F7F4EB] hover:bg-stone-200 text-[#1E2418] text-[11px] font-semibold transition-colors"
+                        >
+                          Details
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* RECENTLY VIEWED PRODUCTS SHELF (Appears dynamically when user views products) */}
+          {recentlyViewedProducts.length > 0 && (
+            <section
+              aria-label="Recently Viewed Products"
+              className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-10 pb-2"
+            >
+              <div className="bg-[#F7F4EB]/70 rounded-2xl p-4 sm:p-5 border border-stone-200/80 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-serif text-base sm:text-lg font-bold text-[#1E2418] flex items-center gap-2">
+                    <History className="w-4 h-4 text-[#4E6E28]" />
+                    <span>Recently Viewed Products</span>
+                  </h2>
+                  <span className="text-[11px] text-stone-500 font-medium">
+                    Tap to reopen product details
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                  {recentlyViewedProducts.map((rv) => (
+                    <button
+                      key={rv.id}
+                      type="button"
+                      onClick={() => handleOpenProduct(rv)}
+                      className="bg-white hover:bg-stone-50 p-2.5 rounded-xl border border-stone-200 text-left flex items-center gap-2.5 transition-colors"
+                    >
+                      <img
+                        src={getThumbnailWebpUrl(rv.packImage)}
+                        alt={getDescriptiveProductAlt(rv, 'pack')}
+                        width={44}
+                        height={44}
+                        loading="lazy"
+                        className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F7F4EB]"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-bold text-[#1E2418] line-clamp-2 leading-tight">
+                          {rv.name}
+                        </p>
+                        <p className="text-[11px] font-extrabold text-[#4E6E28] mt-0.5 tabular-nums">
+                          Rs. {rv.salePrice}
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* 6. BUILD YOUR BUNDLE SECTION (Save 15% with BUNDLE15) */}
+          <section
+            id="bundle-builder"
+            className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-12 sm:py-16"
+          >
+            <div className="bg-[#F7F4EB] rounded-3xl p-4 sm:p-10 border border-stone-200/90 space-y-6 sm:space-y-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-5">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
+                    Custom Ritual Configurator · Automatic 15% Bundle Discount
+                  </p>
+                  <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1E2418] mt-1">
+                    Build Your Hair Care Bundle &amp; Save 15%
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
+                    Pick <strong>1 Flagship Mehendi (400g Family Pack)</strong> + <strong>any 2 Pure 100g Ayurvedic Powders</strong> for a complete chemical-free hair &amp; skin care routine.
+                  </p>
+                </div>
+                <div className="bg-[#4E6E28] text-white px-3.5 py-2 rounded-xl text-xs font-bold self-start md:self-auto">
+                  Bundle Code Applied: BUNDLE15 (15% OFF)
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                {/* Left 8 Cols: Step 1 & Step 2 Pickers */}
+                <div className="lg:col-span-8 space-y-6">
+                  {/* Step 1: Choose 1 Mehendi (400g) */}
+                  <div className="space-y-3">
+                    <h3 className="text-xs sm:text-sm font-bold text-[#1E2418] uppercase tracking-wider">
+                      Step 1: Choose 1 Flagship Mehendi (400g Family Pack)
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      {mehendiOptions.map((item) => {
+                        const active = bundleMehendiSlug === item.slug;
+                        const price400 = getProductPriceForSize(item, '400g Pack').salePrice;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              setBundleMehendiSlug(item.slug);
+                              setBundleFeedback(null);
+                            }}
+                            className={`p-3 rounded-2xl border text-left flex items-center gap-3 transition-all ${
+                              active
+                                ? 'bg-white border-2 border-[#4E6E28] shadow-sm'
+                                : 'bg-white/70 border-stone-200 hover:border-stone-400'
+                            }`}
+                          >
+                            <img
+                              src={getThumbnailWebpUrl(item.packImage)}
+                              width={60}
+                              height={60}
+                              loading="lazy"
+                              decoding="async"
+                              alt={getDescriptiveProductAlt(item, 'pack')}
+                              referrerPolicy="no-referrer"
+                              className="w-15 h-15 rounded-xl object-cover shrink-0 border border-stone-200"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-bold text-[#1E2418] leading-snug">
+                                {item.name}
+                              </p>
+                              <p className="text-[11px] text-stone-500 mt-0.5">
+                                400g Family Pack · Rs. {price400}
+                              </p>
+                              <span
+                                className={`inline-block mt-1 text-[10px] font-bold uppercase tracking-wider ${
+                                  active ? 'text-[#4E6E28]' : 'text-stone-400'
+                                }`}
+                              >
+                                {active ? '✓ Selected for Bundle' : 'Select 400g Pack'}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Step 2: Choose 2 Pure 100g Powders */}
+                  <div className="space-y-3">
+                    <h3 className="text-xs sm:text-sm font-bold text-[#1E2418] uppercase tracking-wider">
+                      Step 2: Pick Any 2 Pure 100g Ayurvedic Powders ({selectedBundleHerbs.length}/2 Selected)
+                    </h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                      {herbOptions.map((herb) => {
+                        const isPicked = bundleHerbSlugs.includes(herb.slug);
+                        return (
+                          <button
+                            key={herb.id}
+                            type="button"
+                            onClick={() => handleToggleBundleHerb(herb.slug)}
+                            className={`p-2.5 sm:p-3 rounded-2xl border text-left flex items-center gap-2.5 transition-all ${
+                              isPicked
+                                ? 'bg-white border-2 border-[#4E6E28] shadow-xs'
+                                : 'bg-white/70 border-stone-200 hover:border-stone-400'
+                            }`}
+                          >
+                            <img
+                              src={getThumbnailWebpUrl(herb.packImage)}
+                              width={44}
+                              height={44}
+                              loading="lazy"
+                              decoding="async"
+                              alt={getDescriptiveProductAlt(herb, 'pack')}
+                              referrerPolicy="no-referrer"
+                              className="w-11 h-11 rounded-lg object-cover shrink-0 border border-stone-200"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-bold text-[#1E2418] leading-tight">
+                                {herb.name.replace('Sakshi Pure ', '').replace(' (100g)', '')}
+                              </p>
+                              <p className="text-[11px] text-[#4E6E28] font-bold tabular-nums mt-0.5">
+                                100g · Rs. {herb.salePrice}
+                              </p>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right 4 Cols: Live Bundle Summary Card */}
+                <div className="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                    <div className="flex items-center gap-2">
+                      <PackageCheck className="w-5 h-5 text-[#4E6E28]" />
+                      <h3 className="font-serif font-bold text-lg text-[#1E2418]">
+                        Your 3-Pack Bundle
+                      </h3>
+                    </div>
+                    <span className="text-xs font-bold text-[#4E6E28]">
+                      Save 15%
+                    </span>
+                  </div>
+
+                  <ul className="space-y-2.5 text-xs">
+                    {selectedBundleMehendi && (
+                      <li className="flex items-center justify-between gap-2">
+                        <span className="font-medium text-stone-700">
+                          1× {selectedBundleMehendi.name.replace(' (400g & 50g)', '')} (400g)
+                        </span>
+                        <span className="font-bold text-[#1E2418] tabular-nums shrink-0">
+                          Rs. {getProductPriceForSize(selectedBundleMehendi, '400g Pack').salePrice}
+                        </span>
+                      </li>
+                    )}
+                    {selectedBundleHerbs.map((h) => (
+                      <li
+                        key={h.id}
+                        className="flex items-center justify-between gap-2"
+                      >
+                        <span className="font-medium text-stone-700">
+                          1× {h.name}
+                        </span>
+                        <span className="font-bold text-[#1E2418] tabular-nums shrink-0">
+                          Rs. {h.salePrice}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="border-t border-stone-200 pt-3 space-y-1.5 text-xs tabular-nums">
+                    <div className="flex justify-between text-stone-500">
+                      <span>Regular Price (3 Packs)</span>
+                      <span className="line-through">
+                        Rs. {bundlePricing.regularTotal}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-[#4E6E28] font-semibold">
+                      <span>15% Bundle Discount</span>
+                      <span>- Rs. {bundlePricing.savingsAmount}</span>
+                    </div>
+                    <div className="flex justify-between text-base font-extrabold text-[#1E2418] pt-1">
+                      <span>Bundle Total</span>
+                      <span>Rs. {bundlePricing.bundlePrice}</span>
+                    </div>
+                  </div>
+
+                  {bundleFeedback && (
+                    <div
+                      role="status"
+                      className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium flex items-center gap-1.5"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#4E6E28] shrink-0" />
+                      <span>{bundleFeedback}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={handleAddBundleToCart}
+                    className="w-full py-3.5 px-4 rounded-xl bg-[#4E6E28] hover:bg-[#3A531D] text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 tabular-nums shadow-xs"
+                  >
+                    <ShoppingBag className="w-4 h-4 shrink-0" />
+                    <span>
+                      Add 3-Pack Bundle — Rs. {bundlePricing.bundlePrice}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 7. WHY CHOOSE SAKSHI ORGANIC (5 Brand Pillars Since 2006) */}
           <section className="bg-[#4E6E28] text-white py-12 sm:py-14 px-4">
             <div className="max-w-7xl mx-auto text-center">
               <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-8">
-                Why Nepal Trusts Sakshi Mehendi® Since 2006
+                Why Choose Sakshi Organic Mehendi® (Since 2006)
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-5 gap-6 sm:gap-8">
                 <div className="flex flex-col items-center">
@@ -1117,496 +1744,19 @@ export default function App() {
             </div>
           </section>
 
-          {/* SECTION 4: SHOP BY CATEGORY */}
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-center mb-10 text-[#1E2418]">
-              Shop By Category
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <button
-                type="button"
-                onClick={() => {
-                  setCategory('Hair Care');
-                  setShowAllProducts(true);
-                  document
-                    .getElementById('best-sellers')
-                    ?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="group relative bg-[#F7F4EB] rounded-2xl overflow-hidden h-72 sm:h-80 p-6 sm:p-8 flex items-center justify-between text-left border border-stone-200/80 hover:shadow-md transition-all gap-4"
-              >
-                <div className="relative z-10 flex flex-col justify-between h-full max-w-[55%]">
-                  <div>
-                    <p className="text-xs font-semibold text-[#4E6E28] mb-1">
-                      400g &amp; 50g Mehendi + 100g Hair Herbs
-                    </p>
-                    <h3 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E2418]">
-                      Hair Care
-                    </h3>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-2">
-                      100% Organic Mehendi (400g/50g), 100% Herbal Mehendi (400g/50g) &amp; 100g Amla, Reetha, Shikakai, Indigo &amp; Methi
-                    </p>
-                  </div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#4E6E28] underline">
-                    Explore Hair Care (7 Products) →
-                  </span>
-                </div>
-                <div className="relative z-10 w-[42%] h-full flex items-center justify-end">
-                  <img
-                    src="/assets/aistudio/Gemini_Generated_Image_sg1g5csg1g5csg1g_f4bcdb4d.png"
-                    alt="Sakshi Hair Care Mehendi & 100g Herbs"
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover rounded-xl shadow-md border border-white group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setCategory('Skin Care');
-                  setShowAllProducts(true);
-                  document
-                    .getElementById('best-sellers')
-                    ?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="group relative bg-[#F7F4EB] rounded-2xl overflow-hidden h-72 sm:h-80 p-6 sm:p-8 flex items-center justify-between text-left border border-stone-200/80 hover:shadow-md transition-all gap-4"
-              >
-                <div className="relative z-10 flex flex-col justify-between h-full max-w-[55%]">
-                  <div>
-                    <p className="text-xs font-semibold text-[#9C641C] mb-1">
-                      Multani Mitti (100g) &amp; Honey Cold Wax
-                    </p>
-                    <h3 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E2418]">
-                      Skin Care
-                    </h3>
-                    <p className="text-xs sm:text-sm text-stone-600 mt-2">
-                      Sakshi Pure Multani Mitti Powder (100g) &amp; Sakshi Honey Cold Wax for De-Tan Glow, Oil Control &amp; Smooth Skin
-                    </p>
-                  </div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#9C641C] underline">
-                    Explore Skin Care (2 Products) →
-                  </span>
-                </div>
-                <div className="relative z-10 w-[42%] h-full flex items-center justify-end">
-                  <img
-                    src="/assets/aistudio/Gemini_Generated_Image_ht8tonht8tonht8t_f5b6207e.png"
-                    alt="Sakshi Skin Care Multani Mitti & Honey Cold Wax"
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover rounded-xl shadow-md border border-white group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-              </button>
-            </div>
-          </section>
-
-          {/* SECTION 5: EDUCATIONAL MIXING GUIDE & NATURAL HAIR COLOR SHADE CHART (Replaces Redundant Product Grids) */}
-          <section className="bg-[#EFECE1] py-14 sm:py-16 px-4 border-y border-stone-200">
-            <div className="max-w-7xl mx-auto space-y-12">
-              <div className="text-center max-w-3xl mx-auto">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
-                  Ayurvedic Ritual Guide · Zero Ammonia · Zero PPD
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E2418] mt-1">
-                  How to Mix &amp; Customize Your Natural Hair Shade
-                </h2>
-                <p className="text-sm text-stone-600 mt-2">
-                  Achieve salon-grade grey coverage and mirror-like shine at home by pairing our 400g/50g Mehendi with pure 100g botanical powders.
-                </p>
-              </div>
-
-              {/* 4-Step Preparation Guide */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div className="bg-white p-5 rounded-2xl border border-stone-200/90 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#4E6E28]">
-                      01. Soak &amp; Infuse
-                    </span>
-                    <Droplets className="w-4 h-4 text-[#4E6E28]" />
-                  </div>
-                  <h3 className="font-serif font-bold text-base text-[#1E2418]">
-                    Warm Water or Black Tea
-                  </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Mix 50g (short hair) or 100g from the 400g Mehendi pack with lukewarm water or brewed black tea in a non-metallic bowl.
-                  </p>
-                </div>
-
-                <div className="bg-white p-5 rounded-2xl border border-stone-200/90 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#4E6E28]">
-                      02. Botanical Release
-                    </span>
-                    <Clock className="w-4 h-4 text-[#4E6E28]" />
-                  </div>
-                  <h3 className="font-serif font-bold text-base text-[#1E2418]">
-                    Rest for 45–60 Minutes
-                  </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Let the triple-sifted microfine paste rest so natural Lawsonia dye molecules and 7 Ayurvedic herbs activate fully.
-                  </p>
-                </div>
-
-                <div className="bg-white p-5 rounded-2xl border border-stone-200/90 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#4E6E28]">
-                      03. Root-to-Tip Coat
-                    </span>
-                    <Sparkles className="w-4 h-4 text-[#4E6E28]" />
-                  </div>
-                  <h3 className="font-serif font-bold text-base text-[#1E2418]">
-                    Apply for 60–90 Minutes
-                  </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Section clean, oil-free hair and apply evenly from roots to ends. Cover with a shower cap to lock in herbal moisture.
-                  </p>
-                </div>
-
-                <div className="bg-white p-5 rounded-2xl border border-stone-200/90 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#4E6E28]">
-                      04. Rinse &amp; Lock Color
-                    </span>
-                    <CheckCircle2 className="w-4 h-4 text-[#4E6E28]" />
-                  </div>
-                  <h3 className="font-serif font-bold text-base text-[#1E2418]">
-                    Plain Water Rinse
-                  </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Rinse with plain lukewarm water. Wait 24–48 hours before washing with Sakshi Reetha &amp; Shikakai for deep color oxidation.
-                  </p>
-                </div>
-              </div>
-
-              {/* Natural Hair Color Shade Chart with 1-Click Recipe Cart Add */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {/* Shade 1: Rich Copper Auburn */}
-                <div className="bg-white rounded-2xl p-6 border border-stone-200 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="w-10 h-10 rounded-full shrink-0 border-2 border-white shadow-md"
-                        style={{
-                          background: 'radial-gradient(circle at 30% 30%, #A94424, #631D0B)',
-                        }}
-                      />
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#4E6E28]">
-                          Shade 01 · Natural Auburn
-                        </p>
-                        <h3 className="font-serif font-bold text-lg text-[#1E2418]">
-                          Rich Copper Auburn Shine
-                        </h3>
-                      </div>
-                    </div>
-                    <p className="text-xs text-stone-600 leading-relaxed">
-                      <strong>Formula:</strong> 100% Sakshi Organic Mehendi (400g Pack) soaked in warm black tea water for 60 mins. Imparts warm auburn highlights and cooling scalp relief.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const org = products.find((p) => p.slug === 'sakshi-organic-mehendi') || products[0];
-                      if (org) addToCart(org, org.shades[0], '400g Pack', 1);
-                    }}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#F7F4EB] hover:bg-[#4E6E28] hover:text-white text-[#1E2418] text-xs font-bold transition-colors tabular-nums"
-                  >
-                    Add Auburn Formula (400g) — Rs. 320
-                  </button>
-                </div>
-
-                {/* Shade 2: Deep Espresso Brown */}
-                <div className="bg-white rounded-2xl p-6 border border-stone-200 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="w-10 h-10 rounded-full shrink-0 border-2 border-white shadow-md"
-                        style={{
-                          background: 'radial-gradient(circle at 30% 30%, #5B3829, #2E1910)',
-                        }}
-                      />
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#4E6E28]">
-                          Shade 02 · Cool Dark Brown
-                        </p>
-                        <h3 className="font-serif font-bold text-lg text-[#1E2418]">
-                          Deep Espresso Brown
-                        </h3>
-                      </div>
-                    </div>
-                    <p className="text-xs text-stone-600 leading-relaxed">
-                      <strong>Formula:</strong> 3 parts Sakshi Herbal Mehendi (400g) + 1 part Sakshi Pure Amla Powder (100g). Vitamin-C tannins tone down red into a rich natural espresso brown.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const herb = products.find((p) => p.slug === 'sakshi-herbal-mehendi');
-                      const amla = products.find((p) => p.slug === 'sakshi-amla-powder-100g');
-                      if (herb) addToCart(herb, herb.shades[0], '400g Pack', 1);
-                      if (amla) addToCart(amla, amla.shades[0], '100g Pack', 1);
-                    }}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#F7F4EB] hover:bg-[#4E6E28] hover:text-white text-[#1E2418] text-xs font-bold transition-colors tabular-nums"
-                  >
-                    Add Brown Duo (Herbal 400g + Amla 100g) — Rs. 515
-                  </button>
-                </div>
-
-                {/* Shade 3: Natural Jet Black */}
-                <div className="bg-white rounded-2xl p-6 border border-stone-200 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="w-10 h-10 rounded-full shrink-0 border-2 border-white shadow-md"
-                        style={{
-                          background: 'radial-gradient(circle at 30% 30%, #2C3038, #0F1115)',
-                        }}
-                      />
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#4E6E28]">
-                          Shade 03 · 100% Grey Coverage
-                        </p>
-                        <h3 className="font-serif font-bold text-lg text-[#1E2418]">
-                          Natural Jet Black (2-Step)
-                        </h3>
-                      </div>
-                    </div>
-                    <p className="text-xs text-stone-600 leading-relaxed">
-                      <strong>Formula:</strong> Step 1: Apply Sakshi Organic Mehendi (400g) &amp; rinse. Step 2: Apply Sakshi Pure Indigo Leaf Powder (100g) for 60 mins for chemical-free black hair.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const org = products.find((p) => p.slug === 'sakshi-organic-mehendi');
-                      const ind = products.find((p) => p.slug === 'sakshi-indigo-powder-100g');
-                      if (org) addToCart(org, org.shades[0], '400g Pack', 1);
-                      if (ind) addToCart(ind, ind.shades[0], '100g Pack', 1);
-                    }}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#F7F4EB] hover:bg-[#4E6E28] hover:text-white text-[#1E2418] text-xs font-bold transition-colors tabular-nums"
-                  >
-                    Add 2-Step Black Kit (Organic 400g + Indigo 100g) — Rs. 530
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 6: INTERACTIVE "BUILD YOUR HAIR CARE BUNDLE — SAVE 15%" (Replaces Raw Price Table) */}
-          <section
-            id="bundle-builder"
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16"
-          >
-            <div className="bg-[#F7F4EB] rounded-3xl p-6 sm:p-10 border border-stone-200/90 space-y-8">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-6">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
-                    Custom Ritual Configurator · Automatic 15% Bundle Discount
-                  </p>
-                  <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E2418] mt-1">
-                    Build Your Hair Care Bundle &amp; Save 15%
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-1">
-                    Pick <strong>1 Flagship Mehendi (400g Family Pack)</strong> + <strong>any 2 Pure 100g Ayurvedic Powders</strong> for a complete chemical-free hair &amp; skin care routine.
-                  </p>
-                </div>
-                <div className="bg-[#4E6E28] text-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap self-start md:self-auto">
-                  Bundle Code Applied: BUNDLE15 (15% OFF)
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                {/* Left 8 Cols: Step 1 & Step 2 Pickers */}
-                <div className="lg:col-span-8 space-y-6">
-                  {/* Step 1: Choose 1 Mehendi (400g) */}
-                  <div className="space-y-3">
-                    <h3 className="text-sm font-bold text-[#1E2418] uppercase tracking-wider">
-                      Step 1: Choose 1 Flagship Mehendi (400g Family Pack)
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {mehendiOptions.map((item) => {
-                        const active = bundleMehendiSlug === item.slug;
-                        const price400 = getProductPriceForSize(item, '400g Pack').salePrice;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => {
-                              setBundleMehendiSlug(item.slug);
-                              setBundleFeedback(null);
-                            }}
-                            className={`p-3.5 rounded-2xl border text-left flex items-center gap-3.5 transition-all ${
-                              active
-                                ? 'bg-white border-2 border-[#4E6E28] shadow-sm'
-                                : 'bg-white/70 border-stone-200 hover:border-stone-400'
-                            }`}
-                          >
-                            <img
-                              src={item.packImage}
-                              alt={item.name}
-                              referrerPolicy="no-referrer"
-                              className="w-16 h-16 rounded-xl object-cover shrink-0 border border-stone-200"
-                            />
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs font-bold text-[#1E2418] truncate">
-                                {item.name}
-                              </p>
-                              <p className="text-[11px] text-stone-500 mt-0.5">
-                                400g Family Pack · Rs. {price400}
-                              </p>
-                              <span
-                                className={`inline-block mt-1 text-[10px] font-bold uppercase tracking-wider ${
-                                  active ? 'text-[#4E6E28]' : 'text-stone-400'
-                                }`}
-                              >
-                                {active ? '✓ Selected for Bundle' : 'Select 400g Pack'}
-                              </span>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Step 2: Choose 2 Pure 100g Powders */}
-                  <div className="space-y-3">
-                    <h3 className="text-sm font-bold text-[#1E2418] uppercase tracking-wider">
-                      Step 2: Pick Any 2 Pure 100g Ayurvedic Powders ({selectedBundleHerbs.length}/2 Selected)
-                    </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                      {herbOptions.map((herb) => {
-                        const isPicked = bundleHerbSlugs.includes(herb.slug);
-                        return (
-                          <button
-                            key={herb.id}
-                            type="button"
-                            onClick={() => handleToggleBundleHerb(herb.slug)}
-                            className={`p-3 rounded-2xl border text-left flex items-center gap-2.5 transition-all ${
-                              isPicked
-                                ? 'bg-white border-2 border-[#4E6E28] shadow-xs'
-                                : 'bg-white/70 border-stone-200 hover:border-stone-400'
-                            }`}
-                          >
-                            <img
-                              src={herb.packImage}
-                              alt={herb.name}
-                              referrerPolicy="no-referrer"
-                              className="w-12 h-12 rounded-lg object-cover shrink-0 border border-stone-200"
-                            />
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs font-bold text-[#1E2418] line-clamp-1">
-                                {herb.name.replace('Sakshi Pure ', '').replace(' (100g)', '')}
-                              </p>
-                              <p className="text-[11px] text-[#4E6E28] font-bold tabular-nums">
-                                100g · Rs. {herb.salePrice}
-                              </p>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right 4 Cols: Live Bundle Summary Card */}
-                <div className="lg:col-span-4 bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-4">
-                  <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-                    <div className="flex items-center gap-2">
-                      <PackageCheck className="w-5 h-5 text-[#4E6E28]" />
-                      <h3 className="font-serif font-bold text-lg text-[#1E2418]">
-                        Your 3-Pack Bundle
-                      </h3>
-                    </div>
-                    <span className="text-xs font-bold text-[#4E6E28]">
-                      Save 15%
-                    </span>
-                  </div>
-
-                  <ul className="space-y-2.5 text-xs">
-                    {selectedBundleMehendi && (
-                      <li className="flex items-center justify-between gap-2">
-                        <span className="font-medium text-stone-700 truncate">
-                          1× {selectedBundleMehendi.name.replace(' (400g & 50g)', '')} (400g)
-                        </span>
-                        <span className="font-bold text-[#1E2418] tabular-nums shrink-0">
-                          Rs. {getProductPriceForSize(selectedBundleMehendi, '400g Pack').salePrice}
-                        </span>
-                      </li>
-                    )}
-                    {selectedBundleHerbs.map((h) => (
-                      <li
-                        key={h.id}
-                        className="flex items-center justify-between gap-2"
-                      >
-                        <span className="font-medium text-stone-700 truncate">
-                          1× {h.name}
-                        </span>
-                        <span className="font-bold text-[#1E2418] tabular-nums shrink-0">
-                          Rs. {h.salePrice}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="border-t border-stone-200 pt-3 space-y-1.5 text-xs tabular-nums">
-                    <div className="flex justify-between text-stone-500">
-                      <span>Regular Price (3 Packs)</span>
-                      <span className="line-through">
-                        Rs. {bundlePricing.regularTotal}
-                      </span>
-                    </div>
-                    <div className="flex justify-between text-[#4E6E28] font-semibold">
-                      <span>15% Bundle Discount</span>
-                      <span>- Rs. {bundlePricing.savingsAmount}</span>
-                    </div>
-                    <div className="flex justify-between text-base font-extrabold text-[#1E2418] pt-1">
-                      <span>Bundle Total</span>
-                      <span>Rs. {bundlePricing.bundlePrice}</span>
-                    </div>
-                  </div>
-
-                  {bundleFeedback && (
-                    <div
-                      role="status"
-                      className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium flex items-center gap-1.5"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#4E6E28] shrink-0" />
-                      <span>{bundleFeedback}</span>
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={handleAddBundleToCart}
-                    className="w-full py-3.5 px-4 rounded-xl bg-[#4E6E28] hover:bg-[#3A531D] text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 tabular-nums shadow-xs"
-                  >
-                    <ShoppingBag className="w-4 h-4" />
-                    <span>
-                      Add 3-Pack Bundle — Rs. {bundlePricing.bundlePrice}
-                    </span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 7: CUSTOMER TESTIMONIALS (Privacy-Safe Verified Buyer Cards with Product Photo, Zero Raw GPS Coords) */}
+          {/* 8. CUSTOMER REVIEWS */}
           <section
             id="customer-reviews"
-            className="bg-[#F7F4EB] py-14 sm:py-16 px-4 border-t border-stone-200"
+            className="bg-[#F7F4EB] py-12 sm:py-16 px-3 sm:px-6 lg:px-8 border-b border-stone-200"
           >
             <div className="max-w-7xl mx-auto">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
                     Verified Nepal Buyers · 4.9★ Store Rating
                   </p>
-                  <h2 className="font-serif text-3xl sm:text-4xl font-bold mt-1 text-[#1E2418]">
-                    What Our Happy Customers Say
+                  <h2 className="font-serif text-2xl sm:text-4xl font-bold mt-1 text-[#1E2418]">
+                    Customer Reviews
                   </h2>
                 </div>
                 <button
@@ -1623,9 +1773,8 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Customer Review Form */}
               {reviewFormOpen && (
-                <div className="mb-10 bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-4">
+                <div className="mb-10 bg-white rounded-2xl p-4 sm:p-8 border border-stone-200 shadow-sm space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
                     <div>
                       <h3 className="font-serif text-xl font-bold text-[#1E2418]">
@@ -1812,14 +1961,14 @@ export default function App() {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
                 {reviews.slice(0, 6).map((rev) => {
                   const reviewedProd =
                     products.find((p) => p.slug === rev.productSlug) || products[0];
                   return (
                     <div
                       key={rev.id}
-                      className="bg-white p-6 rounded-2xl border border-stone-200 flex flex-col justify-between"
+                      className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3">
@@ -1849,9 +1998,12 @@ export default function App() {
                         <div className="flex items-center gap-3 min-w-0">
                           {reviewedProd && (
                             <img
-                              src={reviewedProd.packImage}
-                              alt={rev.productName}
+                              src={getThumbnailWebpUrl(reviewedProd.packImage)}
+                              width={44}
+                              height={44}
+                              alt={getDescriptiveProductAlt(reviewedProd, 'pack')}
                               loading="lazy"
+                              decoding="async"
                               referrerPolicy="no-referrer"
                               className="w-11 h-11 rounded-xl object-cover border border-stone-200 shrink-0"
                             />
@@ -1873,11 +2025,203 @@ export default function App() {
             </div>
           </section>
 
-          {/* SECTION 8: CUSTOMER FAQ & COMPACT SALON WHOLESALE CALLOUT */}
+          {/* 9. EDUCATIONAL CONTENT: MIXING GUIDE & NATURAL HAIR COLOR SHADE CHART */}
+          <section className="bg-[#EFECE1] py-12 sm:py-16 px-3 sm:px-6 lg:px-8 border-b border-stone-200">
+            <div className="max-w-7xl mx-auto space-y-10 sm:space-y-12">
+              <div className="text-center max-w-3xl mx-auto">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#4E6E28]">
+                  Ayurvedic Ritual Guide · Zero Ammonia · Zero PPD
+                </p>
+                <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1E2418] mt-1">
+                  How to Mix &amp; Customize Your Natural Hair Shade
+                </h2>
+                <p className="text-xs sm:text-sm text-stone-600 mt-2">
+                  Achieve salon-grade grey coverage and mirror-like shine at home by pairing our 400g/50g Mehendi with pure 100g botanical powders.
+                </p>
+              </div>
+
+              {/* 4-Step Preparation Guide */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <div className="bg-white p-5 rounded-2xl border border-stone-200/90 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#4E6E28]">
+                      01. Soak &amp; Infuse
+                    </span>
+                    <Droplets className="w-4 h-4 text-[#4E6E28]" />
+                  </div>
+                  <h3 className="font-serif font-bold text-base text-[#1E2418]">
+                    Warm Water or Black Tea
+                  </h3>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Mix 50g (short hair) or 100g from the 400g Mehendi pack with lukewarm water or brewed black tea in a non-metallic bowl.
+                  </p>
+                </div>
+
+                <div className="bg-white p-5 rounded-2xl border border-stone-200/90 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#4E6E28]">
+                      02. Botanical Release
+                    </span>
+                    <Clock className="w-4 h-4 text-[#4E6E28]" />
+                  </div>
+                  <h3 className="font-serif font-bold text-base text-[#1E2418]">
+                    Rest for 45–60 Minutes
+                  </h3>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Let the triple-sifted microfine paste rest so natural Lawsonia dye molecules and 7 Ayurvedic herbs activate fully.
+                  </p>
+                </div>
+
+                <div className="bg-white p-5 rounded-2xl border border-stone-200/90 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#4E6E28]">
+                      03. Root-to-Tip Coat
+                    </span>
+                    <Sparkles className="w-4 h-4 text-[#4E6E28]" />
+                  </div>
+                  <h3 className="font-serif font-bold text-base text-[#1E2418]">
+                    Apply for 60–90 Minutes
+                  </h3>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Section clean, oil-free hair and apply evenly from roots to ends. Cover with a shower cap to lock in herbal moisture.
+                  </p>
+                </div>
+
+                <div className="bg-white p-5 rounded-2xl border border-stone-200/90 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#4E6E28]">
+                      04. Rinse &amp; Lock Color
+                    </span>
+                    <CheckCircle2 className="w-4 h-4 text-[#4E6E28]" />
+                  </div>
+                  <h3 className="font-serif font-bold text-base text-[#1E2418]">
+                    Plain Water Rinse
+                  </h3>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Rinse with plain lukewarm water. Wait 24–48 hours before washing with Sakshi Reetha &amp; Shikakai for deep color oxidation.
+                  </p>
+                </div>
+              </div>
+
+              {/* Natural Hair Color Shade Chart */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <div className="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="w-10 h-10 rounded-full shrink-0 border-2 border-white shadow-md"
+                        style={{
+                          background: 'radial-gradient(circle at 30% 30%, #A94424, #631D0B)',
+                        }}
+                      />
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#4E6E28]">
+                          Shade 01 · Natural Auburn
+                        </p>
+                        <h3 className="font-serif font-bold text-lg text-[#1E2418]">
+                          Rich Copper Auburn Shine
+                        </h3>
+                      </div>
+                    </div>
+                    <p className="text-xs text-stone-600 leading-relaxed">
+                      <strong>Formula:</strong> 100% Sakshi Organic Mehendi (400g Pack) soaked in warm black tea water for 60 mins. Imparts warm auburn highlights and cooling scalp relief.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const org = products.find((p) => p.slug === 'sakshi-organic-mehendi') || products[0];
+                      if (org) addToCart(org, org.shades[0], '400g Pack', 1);
+                    }}
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#F7F4EB] hover:bg-[#4E6E28] hover:text-white text-[#1E2418] text-xs font-bold transition-colors tabular-nums"
+                  >
+                    Add Auburn Formula (400g) — Rs. 320
+                  </button>
+                </div>
+
+                <div className="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="w-10 h-10 rounded-full shrink-0 border-2 border-white shadow-md"
+                        style={{
+                          background: 'radial-gradient(circle at 30% 30%, #5B3829, #2E1910)',
+                        }}
+                      />
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#4E6E28]">
+                          Shade 02 · Cool Dark Brown
+                        </p>
+                        <h3 className="font-serif font-bold text-lg text-[#1E2418]">
+                          Deep Espresso Brown
+                        </h3>
+                      </div>
+                    </div>
+                    <p className="text-xs text-stone-600 leading-relaxed">
+                      <strong>Formula:</strong> 3 parts Sakshi Herbal Mehendi (400g) + 1 part Sakshi Pure Amla Powder (100g). Vitamin-C tannins tone down red into a rich natural espresso brown.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const herb = products.find((p) => p.slug === 'sakshi-herbal-mehendi');
+                      const amla = products.find((p) => p.slug === 'sakshi-amla-powder-100g');
+                      if (herb) addToCart(herb, herb.shades[0], '400g Pack', 1);
+                      if (amla) addToCart(amla, amla.shades[0], '100g Pack', 1);
+                    }}
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#F7F4EB] hover:bg-[#4E6E28] hover:text-white text-[#1E2418] text-xs font-bold transition-colors tabular-nums"
+                  >
+                    Add Brown Duo (Herbal 400g + Amla 100g) — Rs. 515
+                  </button>
+                </div>
+
+                <div className="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="w-10 h-10 rounded-full shrink-0 border-2 border-white shadow-md"
+                        style={{
+                          background: 'radial-gradient(circle at 30% 30%, #2C3038, #0F1115)',
+                        }}
+                      />
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#4E6E28]">
+                          Shade 03 · 100% Grey Coverage
+                        </p>
+                        <h3 className="font-serif font-bold text-lg text-[#1E2418]">
+                          Natural Jet Black (2-Step)
+                        </h3>
+                      </div>
+                    </div>
+                    <p className="text-xs text-stone-600 leading-relaxed">
+                      <strong>Formula:</strong> Step 1: Apply Sakshi Organic Mehendi (400g) &amp; rinse. Step 2: Apply Sakshi Pure Indigo Leaf Powder (100g) for 60 mins for chemical-free black hair.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const org = products.find((p) => p.slug === 'sakshi-organic-mehendi');
+                      const ind = products.find((p) => p.slug === 'sakshi-indigo-powder-100g');
+                      if (org) addToCart(org, org.shades[0], '400g Pack', 1);
+                      if (ind) addToCart(ind, ind.shades[0], '100g Pack', 1);
+                    }}
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#F7F4EB] hover:bg-[#4E6E28] hover:text-white text-[#1E2418] text-xs font-bold transition-colors tabular-nums"
+                  >
+                    Add 2-Step Black Kit (Organic 400g + Indigo 100g) — Rs. 530
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 10. FREQUENTLY ASKED QUESTIONS & WHOLESALE CALLOUT */}
           <section
             id="customer-faq"
             aria-label="Frequently Asked Questions"
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-10"
+            className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10"
           >
             <div className="space-y-6">
               <div className="text-center max-w-2xl mx-auto">
@@ -1928,7 +2272,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Compact 1-Row Salon & Wholesale Partner Strip (Full B2B Form lives on dedicated Wholesale tab) */}
             <div className="bg-[#1E2418] text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-1 text-center md:text-left">
                 <p className="text-xs font-bold uppercase tracking-widest text-[#D8A128]">
@@ -1957,7 +2300,7 @@ export default function App() {
         </main>
       )}
 
-      {/* SECTION 9: FOOTER (WITH NEPAL PAYMENT BADGES & OFFICIAL DOMAIN CONTACT) */}
+      {/* 11. FOOTER */}
       <footer
         id="footer-contact"
         className="bg-[#4E6E28] text-white pt-14 pb-8 px-4 mt-auto"
@@ -1968,7 +2311,11 @@ export default function App() {
             <div className="bg-[#F7F4EB] p-2.5 rounded-xl inline-block">
               <img
                 src="/assets/sakshi-logo.svg"
-                alt="Sakshi Mehendi"
+                alt="Sakshi Organic Mehendi"
+                width={132}
+                height={48}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="h-12 w-auto"
               />
@@ -2107,7 +2454,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* Verified Nepal Payment & Delivery Trust Strip in Footer with Official-Style Gateway Logos */}
+        {/* Verified Nepal Payment & Delivery Trust Strip in Footer */}
         <div className="max-w-7xl mx-auto pt-6 pb-5 border-b border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-semibold text-white/95 mr-1 flex items-center gap-1.5">
@@ -2115,7 +2462,6 @@ export default function App() {
               <span>100% Secure Nepal Payment Gateways:</span>
             </span>
 
-            {/* eSewa Logo Badge */}
             <div
               aria-label="eSewa Digital Wallet"
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80"
@@ -2136,7 +2482,6 @@ export default function App() {
               </span>
             </div>
 
-            {/* Khalti Logo Badge */}
             <div
               aria-label="Khalti Digital Wallet"
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80"
@@ -2158,7 +2503,6 @@ export default function App() {
               </span>
             </div>
 
-            {/* Fonepay QR Logo Badge */}
             <div
               aria-label="Fonepay QR Nepal"
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80"
@@ -2179,7 +2523,6 @@ export default function App() {
               </span>
             </div>
 
-            {/* connectIPS Logo Badge */}
             <div
               aria-label="connectIPS Direct Bank Transfer"
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80"
@@ -2201,7 +2544,6 @@ export default function App() {
               </span>
             </div>
 
-            {/* Cash on Delivery (COD) Badge */}
             <div
               aria-label="Cash on Delivery across Nepal"
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-950 shadow-xs border border-amber-200"
@@ -2250,12 +2592,16 @@ export default function App() {
       </footer>
 
       {/* MODALS & DRAWERS */}
-      <ProductDetailModal
-        product={selectedProduct}
-        allProducts={products}
-        onClose={() => setSelectedProduct(null)}
-        onSelectProduct={setSelectedProduct}
-      />
+      {selectedProduct && (
+        <Suspense fallback={null}>
+          <ProductDetailModal
+            product={selectedProduct}
+            allProducts={products}
+            onClose={() => handleOpenProduct(null)}
+            onSelectProduct={handleOpenProduct}
+          />
+        </Suspense>
+      )}
 
       <CartAndCheckout />
     </div>

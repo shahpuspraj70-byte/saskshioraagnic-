@@ -7,6 +7,11 @@ import {
   type Product,
   type HeroSlide,
 } from '../utils/commerce';
+import {
+  upgradeToWebpUrl,
+  getResponsiveSrcSet,
+  getThumbnailWebpUrl,
+} from '../utils/imageOptimization';
 
 interface HeroCarouselProps {
   products: Product[];
@@ -50,8 +55,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   );
   const showcaseProduct = matchingSlideProducts[0] || products[0];
 
-  const heroPackImg = slide.packImage || showcaseProduct?.packImage;
-  const heroResultImg = slide.resultImage || showcaseProduct?.resultImage;
+  const heroBgImg = upgradeToWebpUrl(slide.image);
+  const heroPackImg = upgradeToWebpUrl(slide.packImage || showcaseProduct?.packImage);
+  const heroResultImg = upgradeToWebpUrl(slide.resultImage || showcaseProduct?.resultImage);
 
   return (
     <section
@@ -59,18 +65,16 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       className="relative overflow-hidden border-b border-stone-200 min-h-[500px] lg:min-h-[530px] flex flex-col justify-between"
       style={{ background: bgGradient }}
     >
-      {/* Layer 1: Subtle Botanical Leaf Texture */}
+      {/* Layer 1: Clearly Visible Full-Bleed Studio Background Image (Optimized WebP + Responsive srcSet) */}
       <img
-        src={`/assets/hero/slide${slide.id}.webp`}
-        alt=""
-        aria-hidden="true"
-        referrerPolicy="no-referrer"
-        className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none"
-      />
-
-      {/* Layer 2: Clearly Visible Full-Bleed Studio Background Image */}
-      <img
-        src={slide.image}
+        src={heroBgImg}
+        srcSet={getResponsiveSrcSet(heroBgImg)}
+        sizes="(max-width: 768px) 400px, 800px"
+        width={800}
+        height={800}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
         alt=""
         aria-hidden="true"
         referrerPolicy="no-referrer"
@@ -79,7 +83,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         }`}
       />
 
-      {/* Layer 3: Directional Scrim — Crisp Readability on Left, Rich Visible Imagery on Right */}
+      {/* Layer 2: Directional Scrim — Crisp Readability on Left, Rich Visible Imagery on Right */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
@@ -127,7 +131,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               {slide.description}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3.5 sm:gap-5">
+            <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-4">
               <button
                 type="button"
                 onClick={() => {
@@ -136,7 +140,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                     .getElementById('best-sellers')
                     ?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="bg-[#4E6E28] text-white border-2 border-[#4E6E28] hover:bg-[#3A531D] hover:border-[#3A531D] font-bold px-7 py-3.5 rounded-full inline-flex items-center gap-2.5 shadow-md transition-colors text-xs sm:text-sm whitespace-nowrap shrink-0"
+                className="bg-[#4E6E28] text-white border-2 border-[#4E6E28] hover:bg-[#3A531D] hover:border-[#3A531D] font-bold px-5 sm:px-7 py-3 sm:py-3.5 rounded-full inline-flex items-center justify-center gap-2 shadow-md transition-colors text-xs sm:text-sm whitespace-nowrap shrink-0"
               >
                 <span>SHOP NOW</span>
                 <ShoppingBag className="w-4 h-4" />
@@ -153,7 +157,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                       1
                     )
                   }
-                  className={`px-5 py-3 rounded-full border-2 font-bold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-4 sm:px-5 py-3 rounded-full border-2 font-bold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 ${
                     isDark
                       ? 'bg-white/15 border-white/50 text-white hover:bg-white hover:text-[#1E2418]'
                       : 'bg-white/90 border-[#1E2418] text-[#1E2418] hover:bg-[#1E2418] hover:text-white'
@@ -166,20 +170,20 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
               {/* Offer Price Callout */}
               <div
-                className={`px-3.5 py-2 rounded-xl border flex items-center gap-2.5 tabular-nums backdrop-blur-md ${
+                className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border flex items-center gap-2 tabular-nums backdrop-blur-md ${
                   isDark
                     ? 'bg-white/15 border-white/30 text-white'
                     : 'bg-white/90 border-stone-300 text-[#1E2418]'
                 }`}
               >
-                <div className="text-[11px] leading-tight">
+                <div className="text-[10px] sm:text-[11px] leading-tight">
                   <span className="block font-semibold opacity-75">Offer Price</span>
                   <span className="line-through opacity-65">
                     Rs. {slide.offerMrp}
                   </span>
                 </div>
                 <span
-                  className={`text-lg sm:text-xl font-extrabold ${
+                  className={`text-base sm:text-xl font-extrabold ${
                     isDark ? 'text-[#D8A128]' : 'text-[#4E6E28]'
                   }`}
                 >
@@ -234,17 +238,30 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
                 {/* Semi-Visible Angled Studio Backdrop Frame */}
                 <img
-                  src={heroResultImg || heroPackImg}
+                  src={getThumbnailWebpUrl(heroResultImg || heroPackImg)}
+                  srcSet={getResponsiveSrcSet(heroResultImg || heroPackImg)}
+                  sizes="(max-width: 640px) 240px, 272px"
+                  width={272}
+                  height={272}
+                  loading="eager"
+                  decoding="async"
                   alt=""
                   aria-hidden="true"
                   referrerPolicy="no-referrer"
                   className="absolute right-1 top-2 w-60 h-60 sm:w-68 sm:h-68 object-cover rounded-3xl opacity-65 rotate-6 shadow-xl ring-1 ring-white/50 pointer-events-none"
                 />
 
-                {/* Main Full-Bleed Studio Product Showcase */}
+                {/* Main Full-Bleed Studio Product Showcase (LCP Element — Eager + High Fetch Priority) */}
                 {heroPackImg && (
                   <img
                     src={heroPackImg}
+                    srcSet={getResponsiveSrcSet(heroPackImg)}
+                    sizes="(max-width: 640px) 256px, 304px"
+                    width={304}
+                    height={304}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
                     alt={showcaseProduct?.name || slide.mainTitle}
                     referrerPolicy="no-referrer"
                     className="relative z-10 w-64 h-64 sm:w-76 sm:h-76 object-cover rounded-3xl shadow-2xl ring-2 ring-white/85 transition-transform duration-500 hover:scale-[1.03]"
@@ -255,7 +272,13 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 {heroResultImg && (
                   <div className="absolute -bottom-2 left-1 sm:left-2 z-20 group">
                     <img
-                      src={heroResultImg}
+                      src={getThumbnailWebpUrl(heroResultImg)}
+                      srcSet={getResponsiveSrcSet(heroResultImg)}
+                      sizes="128px"
+                      width={128}
+                      height={128}
+                      loading="eager"
+                      decoding="async"
                       alt={`${showcaseProduct?.name || slide.mainTitle} companion pack`}
                       referrerPolicy="no-referrer"
                       className="w-28 h-28 sm:w-32 sm:h-32 object-cover rounded-2xl shadow-2xl ring-2 ring-white -rotate-3 transition-transform duration-300 group-hover:rotate-0 group-hover:scale-105"

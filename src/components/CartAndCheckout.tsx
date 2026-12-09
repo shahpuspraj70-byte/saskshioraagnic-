@@ -29,6 +29,7 @@ import {
   recordOrderInLocalCms,
   safeJsonFetch,
 } from '../utils/merchantCms';
+import { getThumbnailWebpUrl } from '../utils/imageOptimization';
 
 export const CartAndCheckout: React.FC = () => {
   const {
@@ -375,8 +376,12 @@ export const CartAndCheckout: React.FC = () => {
                       className="flex gap-4 bg-[#F7F4EB] p-3.5 rounded-2xl border border-stone-200/80"
                     >
                       <img
-                        src={item.product.packImage}
+                        src={getThumbnailWebpUrl(item.product.packImage)}
                         alt={item.product.name}
+                        width={64}
+                        height={64}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-16 h-16 object-contain bg-white rounded-xl p-1 shrink-0"
                       />
