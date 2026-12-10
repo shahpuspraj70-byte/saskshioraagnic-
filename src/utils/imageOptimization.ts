@@ -32,17 +32,27 @@ export function upgradeToWebpUrl(url: string | undefined | null): string {
 export function getResponsiveSrcSet(url: string | undefined | null): string | undefined {
   if (!url) return undefined;
   const cleanUrl = upgradeToWebpUrl(url).split('?')[0];
-  const match = cleanUrl.match(/^\/assets\/aistudio\/([A-Za-z0-9_]+?)(?:-(?:400w|800w))?\.webp$/);
+  const match = cleanUrl.match(
+    /^\/assets\/aistudio\/([A-Za-z0-9_]+?)(?:-(?:320w|400w|480w|640w|800w))?\.webp$/
+  );
   if (!match) return undefined;
   const baseName = match[1];
   if (!AISTUDIO_IMAGE_BASES.has(baseName)) return undefined;
-  return `/assets/aistudio/${baseName}-400w.webp 400w, /assets/aistudio/${baseName}-800w.webp 800w`;
+  return [
+    `/assets/aistudio/${baseName}-320w.webp 320w`,
+    `/assets/aistudio/${baseName}-400w.webp 400w`,
+    `/assets/aistudio/${baseName}-480w.webp 480w`,
+    `/assets/aistudio/${baseName}-640w.webp 640w`,
+    `/assets/aistudio/${baseName}-800w.webp 800w`,
+  ].join(', ');
 }
 
 export function getThumbnailWebpUrl(url: string | undefined | null): string {
   if (!url) return '';
   const cleanUrl = upgradeToWebpUrl(url).split('?')[0];
-  const match = cleanUrl.match(/^\/assets\/aistudio\/([A-Za-z0-9_]+?)(?:-(?:400w|800w))?\.webp$/);
+  const match = cleanUrl.match(
+    /^\/assets\/aistudio\/([A-Za-z0-9_]+?)(?:-(?:320w|400w|480w|640w|800w))?\.webp$/
+  );
   if (!match) return upgradeToWebpUrl(url);
   const baseName = match[1];
   if (!AISTUDIO_IMAGE_BASES.has(baseName)) return upgradeToWebpUrl(url);

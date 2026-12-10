@@ -1,11 +1,40 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+
+function inlineCssPlugin(): Plugin {
+  return {
+    name: 'inline-built-css',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const bundle = ctx.bundle;
+        if (!bundle) return html;
+        return html.replace(
+          /<link\b[^>]*\brel=["']stylesheet["'][^>]*\bhref=["']([^"']+\.css)["'][^>]*>/gi,
+          (fullTag, href: string) => {
+            const bundleKey = href.replace(/^\/+/, '');
+            const asset = bundle[bundleKey];
+            if (asset && asset.type === 'asset') {
+              const cssText =
+                typeof asset.source === 'string'
+                  ? asset.source
+                  : Buffer.from(asset.source).toString('utf-8');
+              delete bundle[bundleKey];
+              return `<style>${cssText}</style>`;
+            }
+            return fullTag;
+          }
+        );
+      },
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), inlineCssPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

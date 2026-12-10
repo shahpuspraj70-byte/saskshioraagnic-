@@ -62,7 +62,6 @@ import {
 } from './utils/imageOptimization';
 import { Header } from './components/Header';
 import { HeroCarousel } from './components/HeroCarousel';
-import { CartAndCheckout } from './components/CartAndCheckout';
 import {
   loadLocalCmsState,
   saveLocalCmsState,
@@ -80,6 +79,12 @@ const ProductDetailModal = lazy(() =>
 const AdminPanel = lazy(() =>
   import('./components/AdminPanel').then((m) => ({
     default: m.AdminPanel,
+  }))
+);
+
+const CartAndCheckout = lazy(() =>
+  import('./components/CartAndCheckout').then((m) => ({
+    default: m.CartAndCheckout,
   }))
 );
 
@@ -150,6 +155,7 @@ export default function App() {
   } | null>(null);
 
   const {
+    isCartOpen,
     wishlist,
     recentlyViewedIds,
     selectedCategory,
@@ -167,6 +173,11 @@ export default function App() {
     setDeliveryLocation,
     applyCoupon,
   } = useStore();
+
+  const [cartActivated, setCartActivated] = useState(false);
+  useEffect(() => {
+    if (isCartOpen) setCartActivated(true);
+  }, [isCartOpen]);
 
   const handleOpenProduct = (prod: Product | null) => {
     setSelectedProduct(prod);
@@ -2603,7 +2614,11 @@ export default function App() {
         </Suspense>
       )}
 
-      <CartAndCheckout />
+      {(isCartOpen || cartActivated) && (
+        <Suspense fallback={null}>
+          <CartAndCheckout />
+        </Suspense>
+      )}
     </div>
   );
 }

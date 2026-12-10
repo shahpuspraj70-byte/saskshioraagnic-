@@ -564,7 +564,10 @@ test('PageSpeed image optimization: all SEED_PRODUCTS and HERO_SLIDES use WebP w
     '/assets/aistudio/pomelli_photoshoot_image_1_1_1031_43a9a173-400w.webp'
   );
   const srcSet = getResponsiveSrcSet('/assets/aistudio/pomelli_photoshoot_image_1_1_1031_43a9a173.webp');
+  assert.ok(srcSet?.includes('-320w.webp 320w'));
   assert.ok(srcSet?.includes('-400w.webp 400w'));
+  assert.ok(srcSet?.includes('-480w.webp 480w'));
+  assert.ok(srcSet?.includes('-640w.webp 640w'));
   assert.ok(srcSet?.includes('-800w.webp 800w'));
 
   const uniqueAssets = new Set<string>();
@@ -585,23 +588,30 @@ test('PageSpeed image optimization: all SEED_PRODUCTS and HERO_SLIDES use WebP w
   let total800wBytes = 0;
   for (const assetUrl of uniqueAssets) {
     const baseDisk = path.join(process.cwd(), 'public', assetUrl);
+    const w320Disk = path.join(process.cwd(), 'public', assetUrl.replace(/\.webp$/, '-320w.webp'));
     const w400Disk = path.join(process.cwd(), 'public', assetUrl.replace(/\.webp$/, '-400w.webp'));
+    const w480Disk = path.join(process.cwd(), 'public', assetUrl.replace(/\.webp$/, '-480w.webp'));
+    const w640Disk = path.join(process.cwd(), 'public', assetUrl.replace(/\.webp$/, '-640w.webp'));
     const w800Disk = path.join(process.cwd(), 'public', assetUrl.replace(/\.webp$/, '-800w.webp'));
 
     assert.ok(fs.existsSync(baseDisk), `Missing base WebP: ${baseDisk}`);
+    assert.ok(fs.existsSync(w320Disk), `Missing 320w WebP: ${w320Disk}`);
     assert.ok(fs.existsSync(w400Disk), `Missing 400w WebP: ${w400Disk}`);
+    assert.ok(fs.existsSync(w480Disk), `Missing 480w WebP: ${w480Disk}`);
+    assert.ok(fs.existsSync(w640Disk), `Missing 640w WebP: ${w640Disk}`);
     assert.ok(fs.existsSync(w800Disk), `Missing 800w WebP: ${w800Disk}`);
+    assert.equal(fs.statSync(baseDisk).size, fs.statSync(w800Disk).size);
 
     total400wBytes += fs.statSync(w400Disk).size;
     total800wBytes += fs.statSync(w800Disk).size;
   }
 
-  // Total 400w WebP payload across all 10 images must be < 250 KiB (actual ~183 KiB, down from 31,297 KiB!)
+  // Total 400w WebP payload across all 10 images must be < 250 KiB (actual ~147 KiB, down from 31,297 KiB!)
   assert.ok(
     total400wBytes < 250 * 1024,
     `Expected total 400w WebP < 250 KiB, got ${Math.round(total400wBytes / 1024)} KiB`
   );
-  // Total 800w WebP payload across all 10 images must be < 700 KiB (actual ~544 KiB, down from 31,297 KiB!)
+  // Total 800w WebP payload across all 10 images must be < 700 KiB (actual ~406 KiB, down from 31,297 KiB!)
   assert.ok(
     total800wBytes < 700 * 1024,
     `Expected total 800w WebP < 700 KiB, got ${Math.round(total800wBytes / 1024)} KiB`

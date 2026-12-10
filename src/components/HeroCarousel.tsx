@@ -69,7 +69,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       <img
         src={heroBgImg}
         srcSet={getResponsiveSrcSet(heroBgImg)}
-        sizes="(max-width: 768px) 400px, 800px"
+        sizes="(max-width: 768px) 100vw, 800px"
         width={800}
         height={800}
         loading="eager"
