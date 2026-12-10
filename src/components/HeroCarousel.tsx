@@ -317,8 +317,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
       {/* Slide Dots & Mobile Prev/Next Controls */}
       <div
-        role="tablist"
-        aria-label="Hero slide indicators"
+        role="group"
+        aria-label="Hero slide controls"
         className="relative z-20 pb-3.5 pt-1 flex items-center justify-center gap-3"
       >
         <button
@@ -337,8 +337,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             <button
               key={s.id}
               type="button"
-              role="tab"
-              aria-selected={idx === safeIndex}
+              aria-current={idx === safeIndex ? 'true' : undefined}
               aria-label={`Slide ${idx + 1}: ${s.mainTitle}`}
               onClick={() => setActiveSlide(idx)}
               className={`h-2.5 rounded-full transition-all ${

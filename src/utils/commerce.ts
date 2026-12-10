@@ -1365,88 +1365,117 @@ export function generateLlmsTxt(
 ): string {
   const cleanUrl = siteUrl.replace(/\/+$/, '');
   const lines: string[] = [
-    '# Sakshi Organic Mehendi® — No.1 Organic & Herbal Mehendi Brand in Nepal (Since 2006)',
+    '# Sakshi Organic Mehendi® — Official Nepal Store & Product Catalog',
     '',
     '> Sakshi Organic Mehendi® is Nepal’s #1 Best-Selling 100% Organic & Herbal Mehendi and Pure Ayurvedic Hair & Skin Care brand established in 2006. Our catalog features 2 flagship Mehendi products (Sakshi 100% Organic Mehendi & Sakshi 100% Herbal Mehendi, each in 400g and 50g packs), 6 pure triple-sifted 100g Ayurvedic powders (Amla, Reetha, Shikakai, Multani Mitti, Indigo, and Methi), and Sakshi Honey Cold Wax with fast GPS-pinned doorstep delivery across Nepal.',
     '',
-    '## Brand & Store Summary',
-    '- **Brand Name**: Sakshi Organic Mehendi (Sakshi Mehendi® Since 2006)',
-    '- **Official Website**: ' + cleanUrl,
-    '- **Market Position**: No.1 Brand in Nepal · Best Seller Since 2006',
-    '- **Price Range**: NPR 50 - NPR 350',
-    '- **Country & Currency**: Nepal (NP) · Nepalese Rupee (`NPR` / `Rs.`)',
-    '- **Payment Methods**: eSewa, Khalti, Fonepay, connectIPS, Cash on Delivery (COD)',
-    '- **Customer Care & Wholesale**: Kathmandu, Birgunj, Pokhara, Biratnagar, Nepal | Email: lbhenna56@gmail.com | Phone: +977-9808302727 / +977-9828102717',
+    `Sakshi Organic Mehendi (Sakshi Mehendi® Since 2006) operates at ${cleanUrl} with pricing in Nepalese Rupee (NPR / Rs. 55 to Rs. 350). Payment methods include eSewa, Khalti, Fonepay, connectIPS, and Cash on Delivery (COD) across Kathmandu, Birgunj, Pokhara, Biratnagar, and all Nepal districts. Customer support & wholesale inquiries: lbhenna56@gmail.com | +977-9808302727 / +977-9828102717.`,
     '',
-    '## Complete Product Catalog',
+    '## Core Store Pages & Feeds',
     '',
-    '| # | Product Name | SKU | Category | Weight / Pack Sizes | Sale Price (NPR) | MRP (NPR) | Availability | Verified Ingredients | Product URL |',
-    '|---|---|---|---|---|---|---|---|---|---|',
+    `- [Sakshi Organic Mehendi Official Storefront](${cleanUrl}/): Official Nepal D2C store for 100% organic & herbal mehendi (400g & 50g) and 100g Ayurvedic powders.`,
+    `- [Wholesale & Salon Bulk Orders (B2B)](${cleanUrl}/?view=wholesale): Factory-direct wholesale and white-label supply across Nepal.`,
+    `- [About Sakshi Organic Mehendi (Since 2006)](${cleanUrl}/?view=about): Brand heritage, triple-sifted purity standards, and Nepal distribution hubs.`,
+    `- [Structured AI Product Catalog (JSON)](${cleanUrl}/api/ai-catalog.json): Machine-readable product catalog, pricing, reviews, and Schema.org JSON-LD graph.`,
+    `- [Complete LLM Product Specifications](${cleanUrl}/llms-full.txt): Extended product specifications, verified ingredients, and Ayurvedic usage rituals.`,
+    '',
+    '## Product Catalog',
+    '',
   ];
 
   for (const p of products) {
     const sizeBreakdown = p.sizePrices
       ? Object.entries(p.sizePrices)
-          .map(([sz, pr]) => `${sz}: Rs. ${pr.salePrice} (MRP Rs. ${pr.mrp})`)
+          .map(([sz, pr]) => `${sz}: Rs. ${pr.salePrice} NPR (MRP Rs. ${pr.mrp})`)
           .join(' / ')
-      : `Rs. ${p.salePrice} (MRP Rs. ${p.mrp})`;
+      : `${p.sizes.join(', ')}: Rs. ${p.salePrice} NPR (MRP Rs. ${p.mrp})`;
+
+    const extraDetails = full
+      ? ` | Description: ${p.description} | Benefits: ${(p.benefits || []).join('; ')}${
+          p.howToUse ? ` | How to Use: ${p.howToUse.join(' -> ')}` : ''
+        }`
+      : ` | ${p.description}`;
+
     lines.push(
-      `| ${p.id} | **${p.name}** | \`${p.slug}\` | ${p.category} | ${p.sizes.join(', ')} | ${sizeBreakdown} | Rs. ${p.mrp} | InStock | ${p.ingredients} | ${cleanUrl}/?product=${p.slug} |`
+      `- [${p.name}](${cleanUrl}/?product=${p.slug}): SKU: ${p.slug} | Category: ${p.category} | Pack Sizes & Prices: ${sizeBreakdown} | Verified Ingredients: ${p.ingredients} | Availability: In Stock (${p.stock} units)${extraDetails}`
     );
   }
 
   lines.push('');
-  lines.push('## Detailed Product Specifications & Usage');
-
-  for (const p of products) {
-    lines.push('');
-    lines.push(`### ${p.id}. ${p.name}`);
-    lines.push(`- **Brand**: Sakshi Organic Mehendi`);
-    lines.push(`- **SKU**: \`${p.slug}\``);
-    lines.push(`- **Product URL**: ${cleanUrl}/?product=${p.slug}`);
-    lines.push(`- **Category**: ${p.category}`);
-    lines.push(`- **Weight / Pack Sizes**: ${p.sizes.join(' / ')}`);
-    lines.push(`- **Availability**: In Stock (${p.stock} units available)`);
-    lines.push(`- **Product Image**: ${cleanUrl}${p.packImage}`);
-    lines.push(`- **Pack Sizes & Prices**:`);
-    if (p.sizePrices) {
-      for (const [sz, pr] of Object.entries(p.sizePrices)) {
-        lines.push(
-          `  - **${sz}**: Sale Price **Rs. ${pr.salePrice} NPR** (MRP Rs. ${pr.mrp} NPR — Save ${calculateSavePercent(pr.mrp, pr.salePrice)}%)`
-        );
-      }
-    } else {
-      lines.push(`  - **${p.sizes.join(', ')}**: Sale Price **Rs. ${p.salePrice} NPR** (MRP Rs. ${p.mrp} NPR)`);
-    }
-    lines.push(`- **Customer Rating**: ${p.rating ?? 4.9} / 5.0 (${p.reviewCount ?? 350} verified reviews)`);
-    lines.push(`- **Verified Ingredients**: ${p.ingredients}`);
-    lines.push(`- **Description**: ${p.description}`);
-    lines.push(`- **Key Benefits**: ${(p.benefits || []).join('; ')}`);
-    if (full && p.howToUse) {
-      lines.push(`- **How to Use**: ${p.howToUse.join(' -> ')}`);
-    }
-    if (full && p.diyRecipes && p.diyRecipes.length > 0) {
-      lines.push(
-        `- **Recommended DIY Blends**: ${p.diyRecipes.map((r) => `${r.title} (${r.target}): ${r.steps.join(' ')}`).join(' | ')}`
-      );
-    }
-  }
-
+  lines.push('## Product Categories');
   lines.push('');
-  lines.push('## Top Searched Questions in Nepal (FAQ)');
   lines.push(
-    '- **Q: Which is the best 100% organic chemical-free mehendi in Nepal?**\n  A: Sakshi Organic Mehendi® (established in 2006) is Nepal’s #1 100% organic, triple-sifted, chemical-free mehendi brand with zero PPD, zero ammonia, and zero synthetic dyes. Available in 400g Family Packs (Rs. 320 for Organic, Rs. 350 for Herbal) and 50g Pocket Packs (Rs. 55 and Rs. 65).'
+    `- [Hair Care — Organic & Herbal Mehendi & Powders](${cleanUrl}/?category=Hair%20Care): 100% chemical-free henna (400g Rs. 320–350, 50g Rs. 55–65) and 100g Ayurvedic hair care powders.`
   );
   lines.push(
-    '- **Q: How to cover grey hair naturally with Henna and Indigo powder in Nepal?**\n  A: Use the 2-step Ayurvedic method: Step 1 — Apply Sakshi 100% Organic Mehendi paste on clean hair for 60–90 minutes and rinse with plain water to create a rich copper-red base. Step 2 — Apply Sakshi Pure Indigo Leaf Powder (100g, Rs. 210) mixed with warm water for 60 minutes to turn grey hair a deep, natural black without PPD or ammonia.'
+    `- [Skin Care — Pure Multani Mitti & Honey Cold Wax](${cleanUrl}/?category=Skin%20Care): Triple-sifted Multani Mitti bentonite clay (100g Rs. 145) and natural Honey Cold Wax (300g Rs. 245 / 100g Rs. 115).`
   );
   lines.push(
-    '- **Q: What is the price of pure Amla, Reetha, Shikakai, and Multani Mitti powder in Nepal?**\n  A: Sakshi Organic Mehendi® offers 100% pure, triple-sifted 100g Ayurvedic powders across Nepal: Pure Amla Powder (100g, Rs. 165), Pure Reetha Powder (100g, Rs. 165), Pure Shikakai Powder (100g, Rs. 175), Pure Multani Mitti Bentonite Clay Powder (100g, Rs. 145), Pure Indigo Powder (100g, Rs. 210), Pure Methi Seed Powder (100g, Rs. 160), and Sakshi Honey Cold Wax (300g Jar Rs. 245 / 100g Tin Rs. 115).'
+    `- [Herbal Powders (100g Pure Packs)](${cleanUrl}/?category=Herbal%20Powders): Pure 100g Amla (Rs. 165), Reetha (Rs. 165), Shikakai (Rs. 175), Multani Mitti (Rs. 145), Indigo (Rs. 210), and Methi (Rs. 160).`
+  );
+  lines.push(
+    `- [Best Sellers in Nepal](${cleanUrl}/?category=Best%20Sellers): Top-rated Sakshi Organic Mehendi and Ayurvedic care essentials.`
   );
   lines.push('');
-  lines.push(`- XML Sitemap: ${cleanUrl}/sitemap.xml`);
+  lines.push('## Optional');
+  lines.push('');
+  lines.push(
+    `- [Agentic Resource Discovery (ARD) Manifest](${cleanUrl}/.well-known/ard.json): ARD v0.91 capability index for AI agents and automated registries.`
+  );
+  lines.push(
+    `- [XML Sitemap](${cleanUrl}/sitemap.xml): Canonical URL index for all Sakshi Organic products and category pages.`
+  );
+  lines.push(
+    `- [Crawler Policy (robots.txt)](${cleanUrl}/robots.txt): Crawler rules for OAI-SearchBot, Googlebot, Bingbot, PerplexityBot, and GPTBot.`
+  );
 
   return lines.join('\n');
+}
+
+export function generateArdManifest(siteUrl = DEFAULT_SITE_URL) {
+  const cleanUrl = siteUrl.replace(/\/+$/, '');
+  let hostDomain = 'saskshioraagnic-zkvy.vercel.app';
+  try {
+    hostDomain = new URL(cleanUrl).hostname || hostDomain;
+  } catch {
+    // keep default hostname
+  }
+
+  return {
+    specVersion: '0.91',
+    host: {
+      displayName: 'Sakshi Organic Mehendi® Official Store Nepal',
+      identifier: hostDomain,
+    },
+    entries: [
+      {
+        identifier: `urn:air:${hostDomain}:catalog:product-feed`,
+        displayName: 'Sakshi Organic Mehendi Product Catalog (JSON Feed)',
+        type: 'application/json',
+        url: `${cleanUrl}/api/ai-catalog.json`,
+        description:
+          'Structured JSON product catalog for Sakshi 100% Organic & Herbal Mehendi (400g & 50g), 100g Pure Ayurvedic Powders (Amla, Reetha, Shikakai, Multani Mitti, Indigo, Methi), and Honey Cold Wax in Nepal.',
+        representativeQueries: [
+          'What is the price of Sakshi 100% Organic Mehendi 400g and 50g packs in Nepal?',
+          'Which 100g pure Ayurvedic herbal powders does Sakshi Organic sell in Nepal?',
+          'How do I cover grey hair naturally with Sakshi Organic Mehendi and Indigo powder?',
+        ],
+      },
+      {
+        identifier: `urn:air:${hostDomain}:docs:llms-catalog`,
+        displayName: 'Sakshi Organic Mehendi LLM Documentation (llms.txt)',
+        type: 'text/markdown',
+        url: `${cleanUrl}/llms.txt`,
+        description:
+          'Markdown product index, verified ingredients, NPR pricing, and Ayurvedic hair and skin care rituals for AI search assistants.',
+        representativeQueries: [
+          'Show me the complete Sakshi Organic Mehendi product list and prices in NPR',
+          'What are the ingredients in Sakshi 100% Herbal Mehendi and Multani Mitti powder?',
+          'Where does Sakshi Organic deliver in Nepal and what payment methods are accepted?',
+        ],
+      },
+    ],
+  };
 }
 
 export function generateSitemapXml(

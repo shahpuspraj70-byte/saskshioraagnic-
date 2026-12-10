@@ -26,7 +26,6 @@ import {
   NEPAL_DELIVERY_HUBS,
   SEARCH_SUGGESTION_KEYWORDS,
   filterAndSortProducts,
-  getDescriptiveProductAlt,
   sanitizeUserInput,
   type Product,
 } from '../utils/commerce';
@@ -307,6 +306,7 @@ export const Header: React.FC<HeaderProps> = ({
                           >
                             <button
                               type="button"
+                              aria-label={`View ${prod.name}`}
                               onClick={() => {
                                 setMegaMenuOpen(false);
                                 onSelectProduct(prod);
@@ -315,7 +315,8 @@ export const Header: React.FC<HeaderProps> = ({
                             >
                               <img
                                 src={getThumbnailWebpUrl(prod.packImage)}
-                                alt={getDescriptiveProductAlt(prod, 'pack')}
+                                alt=""
+                                aria-hidden="true"
                                 width={96}
                                 height={96}
                                 loading="lazy"
@@ -475,6 +476,7 @@ export const Header: React.FC<HeaderProps> = ({
                             <button
                               key={prod.id}
                               type="button"
+                              aria-label={`View ${prod.name} (${prod.category}, Rs. ${prod.salePrice})`}
                               onMouseDown={(e) => e.preventDefault()}
                               onClick={() => {
                                 setDesktopSearchFocused(false);
@@ -484,20 +486,21 @@ export const Header: React.FC<HeaderProps> = ({
                             >
                               <img
                                 src={getThumbnailWebpUrl(prod.packImage)}
-                                alt={getDescriptiveProductAlt(prod, 'pack')}
+                                alt=""
+                                aria-hidden="true"
                                 width={40}
                                 height={40}
                                 loading="lazy"
                                 className="w-10 h-10 rounded-lg object-cover bg-[#F7F4EB] border border-stone-200 shrink-0"
                               />
-                              <div className="min-w-0 flex-1">
-                                <p className="text-xs font-bold text-[#1E2418] truncate">
+                              <span className="min-w-0 flex-1 block">
+                                <span className="block text-xs font-bold text-[#1E2418] truncate">
                                   {prod.name}
-                                </p>
-                                <p className="text-[11px] text-stone-500 truncate">
+                                </span>
+                                <span className="block text-[11px] text-stone-500 truncate">
                                   {prod.category} · {prod.sizes.join(' / ')}
-                                </p>
-                              </div>
+                                </span>
+                              </span>
                               <span className="text-xs font-extrabold text-[#4E6E28] shrink-0 tabular-nums">
                                 Rs. {prod.salePrice}
                               </span>
@@ -766,6 +769,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <button
                         key={prod.id}
                         type="button"
+                        aria-label={`View ${prod.name} (Rs. ${prod.salePrice})`}
                         onClick={() => {
                           setMobileSearchOpen(false);
                           onSelectProduct(prod);
@@ -774,20 +778,21 @@ export const Header: React.FC<HeaderProps> = ({
                       >
                         <img
                           src={getThumbnailWebpUrl(prod.packImage)}
-                          alt={getDescriptiveProductAlt(prod, 'pack')}
+                          alt=""
+                          aria-hidden="true"
                           width={36}
                           height={36}
                           loading="lazy"
                           className="w-9 h-9 rounded-lg object-cover shrink-0"
                         />
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-bold text-[#1E2418] truncate">
+                        <span className="min-w-0 flex-1 block">
+                          <span className="block text-xs font-bold text-[#1E2418] truncate">
                             {prod.name}
-                          </p>
-                          <p className="text-[10px] text-stone-500 truncate">
+                          </span>
+                          <span className="block text-[10px] text-stone-500 truncate">
                             {prod.sizes.join(' / ')}
-                          </p>
-                        </div>
+                          </span>
+                        </span>
                         <span className="text-xs font-extrabold text-[#4E6E28] shrink-0 tabular-nums">
                           Rs. {prod.salePrice}
                         </span>

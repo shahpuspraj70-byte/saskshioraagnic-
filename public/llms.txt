@@ -1,176 +1,38 @@
-# Sakshi Organic Mehendi® — No.1 Organic & Herbal Mehendi Brand in Nepal (Since 2006)
+# Sakshi Organic Mehendi® — Official Nepal Store & Product Catalog
 
 > Sakshi Organic Mehendi® is Nepal’s #1 Best-Selling 100% Organic & Herbal Mehendi and Pure Ayurvedic Hair & Skin Care brand established in 2006. Our catalog features 2 flagship Mehendi products (Sakshi 100% Organic Mehendi & Sakshi 100% Herbal Mehendi, each in 400g and 50g packs), 6 pure triple-sifted 100g Ayurvedic powders (Amla, Reetha, Shikakai, Multani Mitti, Indigo, and Methi), and Sakshi Honey Cold Wax with fast GPS-pinned doorstep delivery across Nepal.
 
-## Brand & Store Summary
-- **Brand Name**: Sakshi Organic Mehendi (Sakshi Mehendi® Since 2006)
-- **Official Website**: https://saskshioraagnic-zkvy.vercel.app
-- **Market Position**: No.1 Brand in Nepal · Best Seller Since 2006
-- **Price Range**: NPR 50 - NPR 350
-- **Country & Currency**: Nepal (NP) · Nepalese Rupee (`NPR` / `Rs.`)
-- **Payment Methods**: eSewa, Khalti, Fonepay, connectIPS, Cash on Delivery (COD)
-- **Customer Care & Wholesale**: Kathmandu, Birgunj, Pokhara, Biratnagar, Nepal | Email: lbhenna56@gmail.com | Phone: +977-9808302727 / +977-9828102717
+Sakshi Organic Mehendi (Sakshi Mehendi® Since 2006) operates at https://saskshioraagnic-zkvy.vercel.app with pricing in Nepalese Rupee (NPR / Rs. 55 to Rs. 350). Payment methods include eSewa, Khalti, Fonepay, connectIPS, and Cash on Delivery (COD) across Kathmandu, Birgunj, Pokhara, Biratnagar, and all Nepal districts. Customer support & wholesale inquiries: lbhenna56@gmail.com | +977-9808302727 / +977-9828102717.
 
-## Complete Product Catalog
+## Core Store Pages & Feeds
 
-| # | Product Name | SKU | Category | Weight / Pack Sizes | Sale Price (NPR) | MRP (NPR) | Availability | Verified Ingredients | Product URL |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Sakshi 100% Organic Mehendi (400g & 50g)** | `sakshi-organic-mehendi` | Organic Mehendi | 400g Pack, 50g Pack | 400g Pack: Rs. 320 (MRP Rs. 420) / 50g Pack: Rs. 55 (MRP Rs. 75) | Rs. 420 | InStock | 100% Pure Organic Lawsonia Inermis (Henna) Leaves & Premium Botanical Herbs — No Added Chemicals, No Ammonia | https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-organic-mehendi |
-| 2 | **Sakshi 100% Herbal Mehendi (400g & 50g)** | `sakshi-herbal-mehendi` | Herbal Mehendi | 400g Pack, 50g Pack | 400g Pack: Rs. 350 (MRP Rs. 460) / 50g Pack: Rs. 65 (MRP Rs. 85) | Rs. 460 | InStock | Organic Henna Leaves, Amla, Shikakai, Reetha, Methi (Fenugreek), Aloe Vera, Hibiscus, Brahmi, Green Tea | https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-herbal-mehendi |
-| 3 | **Sakshi Pure Amla Powder (100g)** | `sakshi-amla-powder-100g` | Ayurvedic Powders (100g) | 100g Pack | 100g Pack: Rs. 165 (MRP Rs. 220) | Rs. 220 | InStock | 100% Pure Organic Phyllanthus Emblica (Deseeded Amla Fruit) Powder | https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-amla-powder-100g |
-| 4 | **Sakshi Pure Reetha Powder (100g)** | `sakshi-reetha-powder-100g` | Ayurvedic Powders (100g) | 100g Pack | 100g Pack: Rs. 165 (MRP Rs. 220) | Rs. 220 | InStock | 100% Pure Organic Sapindus Mukorossi (Deseeded Reetha / Soapnut) Powder | https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-reetha-powder-100g |
-| 5 | **Sakshi Pure Shikakai Powder (100g)** | `sakshi-shikakai-powder-100g` | Ayurvedic Powders (100g) | 100g Pack | 100g Pack: Rs. 175 (MRP Rs. 230) | Rs. 230 | InStock | 100% Pure Organic Acacia Concinna (Shikakai Pods) Powder | https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-shikakai-powder-100g |
-| 6 | **Sakshi Pure Multani Mitti Powder (100g)** | `sakshi-multani-mitti-powder-100g` | Multani Mitti (100g) | 100g Pack | 100g Pack: Rs. 145 (MRP Rs. 195) | Rs. 195 | InStock | 100% Pure Natural Multani Mitti (Hydrated Aluminium Silicate / Bentonite Fuller’s Earth Clay) | https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-multani-mitti-powder-100g |
-| 7 | **Sakshi Pure Indigo Powder (100g)** | `sakshi-indigo-powder-100g` | Ayurvedic Powders (100g) | 100g Pack | 100g Pack: Rs. 210 (MRP Rs. 280) | Rs. 280 | InStock | 100% Pure Organic Indigofera Tinctoria (True Indigo) Shade-Dried Leaf Powder | https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-indigo-powder-100g |
-| 8 | **Sakshi Pure Methi Powder (100g)** | `sakshi-methi-powder-100g` | Ayurvedic Powders (100g) | 100g Pack | 100g Pack: Rs. 160 (MRP Rs. 210) | Rs. 210 | InStock | 100% Pure Organic Trigonella Foenum-Graecum (Methi / Fenugreek Seed) Powder | https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-methi-powder-100g |
-| 9 | **Sakshi Honey Cold Wax (Natural Hair Remover)** | `sakshi-honey-cold-wax` | Herbal Wax | 300g Tin, 100g Pack | 300g Tin: Rs. 245 (MRP Rs. 320) / 100g Pack: Rs. 115 (MRP Rs. 150) | Rs. 320 | InStock | 100% Natural Honey, Sucrose, Lemon Juice Extract, Chamomile & Aqua | https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-honey-cold-wax |
+- [Sakshi Organic Mehendi Official Storefront](https://saskshioraagnic-zkvy.vercel.app/): Official Nepal D2C store for 100% organic & herbal mehendi (400g & 50g) and 100g Ayurvedic powders.
+- [Wholesale & Salon Bulk Orders (B2B)](https://saskshioraagnic-zkvy.vercel.app/?view=wholesale): Factory-direct wholesale and white-label supply across Nepal.
+- [About Sakshi Organic Mehendi (Since 2006)](https://saskshioraagnic-zkvy.vercel.app/?view=about): Brand heritage, triple-sifted purity standards, and Nepal distribution hubs.
+- [Structured AI Product Catalog (JSON)](https://saskshioraagnic-zkvy.vercel.app/api/ai-catalog.json): Machine-readable product catalog, pricing, reviews, and Schema.org JSON-LD graph.
+- [Complete LLM Product Specifications](https://saskshioraagnic-zkvy.vercel.app/llms-full.txt): Extended product specifications, verified ingredients, and Ayurvedic usage rituals.
 
-## Detailed Product Specifications & Usage
+## Product Catalog
 
-### 1. Sakshi 100% Organic Mehendi (400g & 50g)
-- **Brand**: Sakshi Organic Mehendi
-- **SKU**: `sakshi-organic-mehendi`
-- **Product URL**: https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-organic-mehendi
-- **Category**: Organic Mehendi
-- **Weight / Pack Sizes**: 400g Pack / 50g Pack
-- **Availability**: In Stock (220 units available)
-- **Product Image**: https://saskshioraagnic-zkvy.vercel.app/assets/aistudio/pomelli_photoshoot_image_1_1_1031_43a9a173.webp
-- **Pack Sizes & Prices**:
-  - **400g Pack**: Sale Price **Rs. 320 NPR** (MRP Rs. 420 NPR — Save 24%)
-  - **50g Pack**: Sale Price **Rs. 55 NPR** (MRP Rs. 75 NPR — Save 27%)
-- **Customer Rating**: 4.9 / 5.0 (640 verified reviews)
-- **Verified Ingredients**: 100% Pure Organic Lawsonia Inermis (Henna) Leaves & Premium Botanical Herbs — No Added Chemicals, No Ammonia
-- **Description**: Our flagship 100% Organic Mehendi crafted from handpicked, shade-dried Sojat & Himalayan henna leaves with premium herbs. Triple-cloth sifted for deep hair conditioning, natural rich auburn-red color, cooling scalp therapy, and zero chemicals. Available in a 400g Family/Salon Pack and a convenient 50g Single-Use Pack.
-- **Key Benefits**: 100% Pure Organic Lawsonia Inermis leaves — zero PPD, zero ammonia, zero synthetic dye; Available in 400g Family Pack (Rs. 320) and 50g Trial/Single Pack (Rs. 55); Deeply conditions hair shafts, cools the scalp, and imparts rich natural auburn shine; Triple-sifted microfine texture mixes into a silky, lump-free paste in minutes
+- [Sakshi 100% Organic Mehendi (400g & 50g)](https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-organic-mehendi): SKU: sakshi-organic-mehendi | Category: Organic Mehendi | Pack Sizes & Prices: 400g Pack: Rs. 320 NPR (MRP Rs. 420) / 50g Pack: Rs. 55 NPR (MRP Rs. 75) | Verified Ingredients: 100% Pure Organic Lawsonia Inermis (Henna) Leaves & Premium Botanical Herbs — No Added Chemicals, No Ammonia | Availability: In Stock (220 units) | Our flagship 100% Organic Mehendi crafted from handpicked, shade-dried Sojat & Himalayan henna leaves with premium herbs. Triple-cloth sifted for deep hair conditioning, natural rich auburn-red color, cooling scalp therapy, and zero chemicals. Available in a 400g Family/Salon Pack and a convenient 50g Single-Use Pack.
+- [Sakshi 100% Herbal Mehendi (400g & 50g)](https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-herbal-mehendi): SKU: sakshi-herbal-mehendi | Category: Herbal Mehendi | Pack Sizes & Prices: 400g Pack: Rs. 350 NPR (MRP Rs. 460) / 50g Pack: Rs. 65 NPR (MRP Rs. 85) | Verified Ingredients: Organic Henna Leaves, Amla, Shikakai, Reetha, Methi (Fenugreek), Aloe Vera, Hibiscus, Brahmi, Green Tea | Availability: In Stock (210 units) | Sakshi 100% Herbal Hair Henna Powder combines pure organic henna leaves with Amla, Reetha, Shikakai, Methi, Hibiscus, Aloe Vera, and Brahmi. Specially formulated in 400g and 50g packs to arrest hair fall, cover premature greys naturally, and leave hair silky and voluminous.
+- [Sakshi Pure Amla Powder (100g)](https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-amla-powder-100g): SKU: sakshi-amla-powder-100g | Category: Ayurvedic Powders (100g) | Pack Sizes & Prices: 100g Pack: Rs. 165 NPR (MRP Rs. 220) | Verified Ingredients: 100% Pure Organic Phyllanthus Emblica (Deseeded Amla Fruit) Powder | Availability: In Stock (190 units) | 100% pure, triple-sifted Sakshi Organic Amla (Indian Gooseberry) fruit powder in a 100g hygienic pack. Naturally rich in Vitamin C and bio-tannins to boost collagen at the hair follicles, prevent premature greying, darken henna tones naturally, and brighten dull skin.
+- [Sakshi Pure Reetha Powder (100g)](https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-reetha-powder-100g): SKU: sakshi-reetha-powder-100g | Category: Ayurvedic Powders (100g) | Pack Sizes & Prices: 100g Pack: Rs. 165 NPR (MRP Rs. 220) | Verified Ingredients: 100% Pure Organic Sapindus Mukorossi (Deseeded Reetha / Soapnut) Powder | Availability: In Stock (185 units) | 100% pure deseeded Sakshi Organic Reetha (Soapnut / Sapindus Mukorossi) fruit powder in a 100g pack. Enriched with natural saponins that gently cleanse excess scalp oil, sweat, and dandruff without stripping your hair’s natural moisture barrier or fading mehendi color.
+- [Sakshi Pure Shikakai Powder (100g)](https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-shikakai-powder-100g): SKU: sakshi-shikakai-powder-100g | Category: Ayurvedic Powders (100g) | Pack Sizes & Prices: 100g Pack: Rs. 175 NPR (MRP Rs. 230) | Verified Ingredients: 100% Pure Organic Acacia Concinna (Shikakai Pods) Powder | Availability: In Stock (195 units) | Revered in Ayurveda as “Fruit for the Hair”, Sakshi Pure Shikakai Powder (100g) boasts a naturally low pH that detangles knots, soothes itchy scalps, prevents split ends, and boosts silky mirror-like shine.
+- [Sakshi Pure Multani Mitti Powder (100g)](https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-multani-mitti-powder-100g): SKU: sakshi-multani-mitti-powder-100g | Category: Multani Mitti (100g) | Pack Sizes & Prices: 100g Pack: Rs. 145 NPR (MRP Rs. 195) | Verified Ingredients: 100% Pure Natural Multani Mitti (Hydrated Aluminium Silicate / Bentonite Fuller’s Earth Clay) | Availability: In Stock (240 units) | 100% pure, sun-dried and triple-sifted Sakshi Organic Multani Mitti (Fuller’s Earth / Bentonite Clay) in a 100g pack. Deeply draws out excess oil, blackheads, acne impurities, and stubborn sun tan from skin pores while cooling and tightening the complexion naturally.
+- [Sakshi Pure Indigo Powder (100g)](https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-indigo-powder-100g): SKU: sakshi-indigo-powder-100g | Category: Ayurvedic Powders (100g) | Pack Sizes & Prices: 100g Pack: Rs. 210 NPR (MRP Rs. 280) | Verified Ingredients: 100% Pure Organic Indigofera Tinctoria (True Indigo) Shade-Dried Leaf Powder | Availability: In Stock (175 units) | 100% pure shade-dried Sakshi Organic Indigo (Indigofera Tinctoria) leaf powder in a 100g pack. The safest botanical alternative to chemical hair dye—use alongside or after Sakshi 100% Organic Mehendi to achieve rich dark brown to lustrous jet-black grey coverage with zero PPD or ammonia.
+- [Sakshi Pure Methi Powder (100g)](https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-methi-powder-100g): SKU: sakshi-methi-powder-100g | Category: Ayurvedic Powders (100g) | Pack Sizes & Prices: 100g Pack: Rs. 160 NPR (MRP Rs. 210) | Verified Ingredients: 100% Pure Organic Trigonella Foenum-Graecum (Methi / Fenugreek Seed) Powder | Availability: In Stock (180 units) | 100% pure finely milled Sakshi Organic Methi (Fenugreek / Trigonella Foenum-Graecum) seed powder in a 100g pack. Packed with plant proteins, nicotinic acid, and natural mucilage to stop hair fall, eliminate stubborn dandruff, and give dry hair an ultra-silky slip.
+- [Sakshi Honey Cold Wax (Natural Hair Remover)](https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-honey-cold-wax): SKU: sakshi-honey-cold-wax | Category: Herbal Wax | Pack Sizes & Prices: 300g Tin: Rs. 245 NPR (MRP Rs. 320) / 100g Pack: Rs. 115 NPR (MRP Rs. 150) | Verified Ingredients: 100% Natural Honey, Sucrose, Lemon Juice Extract, Chamomile & Aqua | Availability: In Stock (165 units) | Sakshi Honey Cold Wax (LB No.1 Quality) is a 100% natural precision hair remover enriched with pure golden honey and soothing botanical extracts for arms, underarms, and legs. Gently removes unwanted hair from the root while exfoliating dead skin cells and leaving skin silky-smooth without heating burns.
 
-### 2. Sakshi 100% Herbal Mehendi (400g & 50g)
-- **Brand**: Sakshi Organic Mehendi
-- **SKU**: `sakshi-herbal-mehendi`
-- **Product URL**: https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-herbal-mehendi
-- **Category**: Herbal Mehendi
-- **Weight / Pack Sizes**: 400g Pack / 50g Pack
-- **Availability**: In Stock (210 units available)
-- **Product Image**: https://saskshioraagnic-zkvy.vercel.app/assets/aistudio/pomelli_photoshoot_image_1_1_1031__1__903629fe.webp
-- **Pack Sizes & Prices**:
-  - **400g Pack**: Sale Price **Rs. 350 NPR** (MRP Rs. 460 NPR — Save 24%)
-  - **50g Pack**: Sale Price **Rs. 65 NPR** (MRP Rs. 85 NPR — Save 24%)
-- **Customer Rating**: 4.9 / 5.0 (585 verified reviews)
-- **Verified Ingredients**: Organic Henna Leaves, Amla, Shikakai, Reetha, Methi (Fenugreek), Aloe Vera, Hibiscus, Brahmi, Green Tea
-- **Description**: Sakshi 100% Herbal Hair Henna Powder combines pure organic henna leaves with Amla, Reetha, Shikakai, Methi, Hibiscus, Aloe Vera, and Brahmi. Specially formulated in 400g and 50g packs to arrest hair fall, cover premature greys naturally, and leave hair silky and voluminous.
-- **Key Benefits**: Fortified with 7 revered Ayurvedic herbs (Henna, Amla, Shikakai, Reetha, Methi, Hibiscus & Brahmi); Available in 400g Family Value Pack (Rs. 350) and 50g Pocket Pack (Rs. 65); Strengthens weak hair roots, controls dandruff, and promotes thicker hair growth; 100% chemical-free herbal conditioning with rich dark-brownish auburn sheen
+## Product Categories
 
-### 3. Sakshi Pure Amla Powder (100g)
-- **Brand**: Sakshi Organic Mehendi
-- **SKU**: `sakshi-amla-powder-100g`
-- **Product URL**: https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-amla-powder-100g
-- **Category**: Ayurvedic Powders (100g)
-- **Weight / Pack Sizes**: 100g Pack
-- **Availability**: In Stock (190 units available)
-- **Product Image**: https://saskshioraagnic-zkvy.vercel.app/assets/aistudio/pomelli_photoshoot_image_1_1_1031__2__26439bd2.webp
-- **Pack Sizes & Prices**:
-  - **100g Pack**: Sale Price **Rs. 165 NPR** (MRP Rs. 220 NPR — Save 25%)
-- **Customer Rating**: 4.9 / 5.0 (412 verified reviews)
-- **Verified Ingredients**: 100% Pure Organic Phyllanthus Emblica (Deseeded Amla Fruit) Powder
-- **Description**: 100% pure, triple-sifted Sakshi Organic Amla (Indian Gooseberry) fruit powder in a 100g hygienic pack. Naturally rich in Vitamin C and bio-tannins to boost collagen at the hair follicles, prevent premature greying, darken henna tones naturally, and brighten dull skin.
-- **Key Benefits**: Rich natural source of Vitamin C & antioxidants to slow premature hair greying; Strengthens hair follicles from the root and adds natural volume & bounce; Deepens Organic Mehendi stain into a richer, cooler brown shade when mixed together; 100g airtight pack — triple-sifted microfine, zero preservatives or fillers
+- [Hair Care — Organic & Herbal Mehendi & Powders](https://saskshioraagnic-zkvy.vercel.app/?category=Hair%20Care): 100% chemical-free henna (400g Rs. 320–350, 50g Rs. 55–65) and 100g Ayurvedic hair care powders.
+- [Skin Care — Pure Multani Mitti & Honey Cold Wax](https://saskshioraagnic-zkvy.vercel.app/?category=Skin%20Care): Triple-sifted Multani Mitti bentonite clay (100g Rs. 145) and natural Honey Cold Wax (300g Rs. 245 / 100g Rs. 115).
+- [Herbal Powders (100g Pure Packs)](https://saskshioraagnic-zkvy.vercel.app/?category=Herbal%20Powders): Pure 100g Amla (Rs. 165), Reetha (Rs. 165), Shikakai (Rs. 175), Multani Mitti (Rs. 145), Indigo (Rs. 210), and Methi (Rs. 160).
+- [Best Sellers in Nepal](https://saskshioraagnic-zkvy.vercel.app/?category=Best%20Sellers): Top-rated Sakshi Organic Mehendi and Ayurvedic care essentials.
 
-### 4. Sakshi Pure Reetha Powder (100g)
-- **Brand**: Sakshi Organic Mehendi
-- **SKU**: `sakshi-reetha-powder-100g`
-- **Product URL**: https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-reetha-powder-100g
-- **Category**: Ayurvedic Powders (100g)
-- **Weight / Pack Sizes**: 100g Pack
-- **Availability**: In Stock (185 units available)
-- **Product Image**: https://saskshioraagnic-zkvy.vercel.app/assets/aistudio/pomelli_photoshoot_image_1_1_1031__3__28a03b9f.webp
-- **Pack Sizes & Prices**:
-  - **100g Pack**: Sale Price **Rs. 165 NPR** (MRP Rs. 220 NPR — Save 25%)
-- **Customer Rating**: 4.8 / 5.0 (348 verified reviews)
-- **Verified Ingredients**: 100% Pure Organic Sapindus Mukorossi (Deseeded Reetha / Soapnut) Powder
-- **Description**: 100% pure deseeded Sakshi Organic Reetha (Soapnut / Sapindus Mukorossi) fruit powder in a 100g pack. Enriched with natural saponins that gently cleanse excess scalp oil, sweat, and dandruff without stripping your hair’s natural moisture barrier or fading mehendi color.
-- **Key Benefits**: 100% sulphate-free & paraben-free natural foaming hair cleanser (plant saponins); Clears scalp buildup, excess sebum, and flaky dandruff while keeping hair soft; Preserves Organic Mehendi & Indigo hair color longer than chemical shampoos; 100g triple-sifted microfine pack — safe for sensitive scalps and daily/weekly washes
+## Optional
 
-### 5. Sakshi Pure Shikakai Powder (100g)
-- **Brand**: Sakshi Organic Mehendi
-- **SKU**: `sakshi-shikakai-powder-100g`
-- **Product URL**: https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-shikakai-powder-100g
-- **Category**: Ayurvedic Powders (100g)
-- **Weight / Pack Sizes**: 100g Pack
-- **Availability**: In Stock (195 units available)
-- **Product Image**: https://saskshioraagnic-zkvy.vercel.app/assets/aistudio/pomelli_photoshoot_image_1_1_1031__4__1c41b158.webp
-- **Pack Sizes & Prices**:
-  - **100g Pack**: Sale Price **Rs. 175 NPR** (MRP Rs. 230 NPR — Save 24%)
-- **Customer Rating**: 4.9 / 5.0 (376 verified reviews)
-- **Verified Ingredients**: 100% Pure Organic Acacia Concinna (Shikakai Pods) Powder
-- **Description**: Revered in Ayurveda as “Fruit for the Hair”, Sakshi Pure Shikakai Powder (100g) boasts a naturally low pH that detangles knots, soothes itchy scalps, prevents split ends, and boosts silky mirror-like shine.
-- **Key Benefits**: Naturally low-pH herbal conditioner & detangler that keeps hair cuticles smooth; Reduces hair breakage, split ends, and comb tangles from the very first wash; Soothes dry, itchy scalps and promotes strong, healthy hair roots; 100g microfine triple-sifted pack — ideal standalone or blended with Amla, Reetha & Mehendi
-
-### 6. Sakshi Pure Multani Mitti Powder (100g)
-- **Brand**: Sakshi Organic Mehendi
-- **SKU**: `sakshi-multani-mitti-powder-100g`
-- **Product URL**: https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-multani-mitti-powder-100g
-- **Category**: Multani Mitti (100g)
-- **Weight / Pack Sizes**: 100g Pack
-- **Availability**: In Stock (240 units available)
-- **Product Image**: https://saskshioraagnic-zkvy.vercel.app/assets/aistudio/pomelli_photoshoot_image_1_1_1031__6__813bd85d.webp
-- **Pack Sizes & Prices**:
-  - **100g Pack**: Sale Price **Rs. 145 NPR** (MRP Rs. 195 NPR — Save 26%)
-- **Customer Rating**: 4.9 / 5.0 (518 verified reviews)
-- **Verified Ingredients**: 100% Pure Natural Multani Mitti (Hydrated Aluminium Silicate / Bentonite Fuller’s Earth Clay)
-- **Description**: 100% pure, sun-dried and triple-sifted Sakshi Organic Multani Mitti (Fuller’s Earth / Bentonite Clay) in a 100g pack. Deeply draws out excess oil, blackheads, acne impurities, and stubborn sun tan from skin pores while cooling and tightening the complexion naturally.
-- **Key Benefits**: Instantly absorbs excess sebum, unclogs pores, and calms active pimples & acne; Fades stubborn sun tan, pigmentation, and uneven skin tone in 15 minutes; Triple-sifted microfine clay glides smoothly on face, neck, and scalp without grit; 100g hygienic pack — 100% chemical-free, bleach-free, and fragrance-free mineral clay
-
-### 7. Sakshi Pure Indigo Powder (100g)
-- **Brand**: Sakshi Organic Mehendi
-- **SKU**: `sakshi-indigo-powder-100g`
-- **Product URL**: https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-indigo-powder-100g
-- **Category**: Ayurvedic Powders (100g)
-- **Weight / Pack Sizes**: 100g Pack
-- **Availability**: In Stock (175 units available)
-- **Product Image**: https://saskshioraagnic-zkvy.vercel.app/assets/aistudio/Gemini_Generated_Image_agjg47agjg47agjg_bd9ac941.webp
-- **Pack Sizes & Prices**:
-  - **100g Pack**: Sale Price **Rs. 210 NPR** (MRP Rs. 280 NPR — Save 25%)
-- **Customer Rating**: 4.9 / 5.0 (445 verified reviews)
-- **Verified Ingredients**: 100% Pure Organic Indigofera Tinctoria (True Indigo) Shade-Dried Leaf Powder
-- **Description**: 100% pure shade-dried Sakshi Organic Indigo (Indigofera Tinctoria) leaf powder in a 100g pack. The safest botanical alternative to chemical hair dye—use alongside or after Sakshi 100% Organic Mehendi to achieve rich dark brown to lustrous jet-black grey coverage with zero PPD or ammonia.
-- **Key Benefits**: 100% botanical grey hair coverage in rich dark brown or natural jet-black shades; Zero PPD, zero ammonia, zero peroxide — completely safe for dye-sensitive scalps; Pairs seamlessly with Sakshi 100% Organic Mehendi (1-step or 2-step method); 100g vacuum-fresh pack preserves peak natural indigotin leaf pigment
-
-### 8. Sakshi Pure Methi Powder (100g)
-- **Brand**: Sakshi Organic Mehendi
-- **SKU**: `sakshi-methi-powder-100g`
-- **Product URL**: https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-methi-powder-100g
-- **Category**: Ayurvedic Powders (100g)
-- **Weight / Pack Sizes**: 100g Pack
-- **Availability**: In Stock (180 units available)
-- **Product Image**: https://saskshioraagnic-zkvy.vercel.app/assets/aistudio/pomelli_photoshoot_image_1_1_1031__5__5f803341.webp
-- **Pack Sizes & Prices**:
-  - **100g Pack**: Sale Price **Rs. 160 NPR** (MRP Rs. 210 NPR — Save 24%)
-- **Customer Rating**: 4.8 / 5.0 (334 verified reviews)
-- **Verified Ingredients**: 100% Pure Organic Trigonella Foenum-Graecum (Methi / Fenugreek Seed) Powder
-- **Description**: 100% pure finely milled Sakshi Organic Methi (Fenugreek / Trigonella Foenum-Graecum) seed powder in a 100g pack. Packed with plant proteins, nicotinic acid, and natural mucilage to stop hair fall, eliminate stubborn dandruff, and give dry hair an ultra-silky slip.
-- **Key Benefits**: High in plant protein & nicotinic acid to arrest hair fall and stimulate thicker growth; Natural plant mucilage provides intense slip and moisture when mixed into Mehendi packs; Clears dry scalp flakes, dandruff, and postpartum or seasonal hair shedding; 100g triple-sifted microfine pack — rinses out smoothly with zero coarse grit
-
-### 9. Sakshi Honey Cold Wax (Natural Hair Remover)
-- **Brand**: Sakshi Organic Mehendi
-- **SKU**: `sakshi-honey-cold-wax`
-- **Product URL**: https://saskshioraagnic-zkvy.vercel.app/?product=sakshi-honey-cold-wax
-- **Category**: Herbal Wax
-- **Weight / Pack Sizes**: 300g Tin / 100g Pack
-- **Availability**: In Stock (165 units available)
-- **Product Image**: https://saskshioraagnic-zkvy.vercel.app/assets/aistudio/Gemini_Generated_Image_ht8tonht8tonht8t_f5b6207e.webp
-- **Pack Sizes & Prices**:
-  - **300g Tin**: Sale Price **Rs. 245 NPR** (MRP Rs. 320 NPR — Save 23%)
-  - **100g Pack**: Sale Price **Rs. 115 NPR** (MRP Rs. 150 NPR — Save 23%)
-- **Customer Rating**: 4.9 / 5.0 (295 verified reviews)
-- **Verified Ingredients**: 100% Natural Honey, Sucrose, Lemon Juice Extract, Chamomile & Aqua
-- **Description**: Sakshi Honey Cold Wax (LB No.1 Quality) is a 100% natural precision hair remover enriched with pure golden honey and soothing botanical extracts for arms, underarms, and legs. Gently removes unwanted hair from the root while exfoliating dead skin cells and leaving skin silky-smooth without heating burns.
-- **Key Benefits**: 100% natural precision honey formula for smooth hair removal on arms, underarms & legs; Ready-to-use cold wax — gentle on sensitive skin with zero harsh chemical irritation; Enriched with natural honey to moisturize, de-tan, and leave skin soft & glowing; Removes short and stubborn hair from the root for up to 4 weeks of salon smoothness
-
-## Top Searched Questions in Nepal (FAQ)
-- **Q: Which is the best 100% organic chemical-free mehendi in Nepal?**
-  A: Sakshi Organic Mehendi® (established in 2006) is Nepal’s #1 100% organic, triple-sifted, chemical-free mehendi brand with zero PPD, zero ammonia, and zero synthetic dyes. Available in 400g Family Packs (Rs. 320 for Organic, Rs. 350 for Herbal) and 50g Pocket Packs (Rs. 55 and Rs. 65).
-- **Q: How to cover grey hair naturally with Henna and Indigo powder in Nepal?**
-  A: Use the 2-step Ayurvedic method: Step 1 — Apply Sakshi 100% Organic Mehendi paste on clean hair for 60–90 minutes and rinse with plain water to create a rich copper-red base. Step 2 — Apply Sakshi Pure Indigo Leaf Powder (100g, Rs. 210) mixed with warm water for 60 minutes to turn grey hair a deep, natural black without PPD or ammonia.
-- **Q: What is the price of pure Amla, Reetha, Shikakai, and Multani Mitti powder in Nepal?**
-  A: Sakshi Organic Mehendi® offers 100% pure, triple-sifted 100g Ayurvedic powders across Nepal: Pure Amla Powder (100g, Rs. 165), Pure Reetha Powder (100g, Rs. 165), Pure Shikakai Powder (100g, Rs. 175), Pure Multani Mitti Bentonite Clay Powder (100g, Rs. 145), Pure Indigo Powder (100g, Rs. 210), Pure Methi Seed Powder (100g, Rs. 160), and Sakshi Honey Cold Wax (300g Jar Rs. 245 / 100g Tin Rs. 115).
-
-- XML Sitemap: https://saskshioraagnic-zkvy.vercel.app/sitemap.xml
+- [Agentic Resource Discovery (ARD) Manifest](https://saskshioraagnic-zkvy.vercel.app/.well-known/ard.json): ARD v0.91 capability index for AI agents and automated registries.
+- [XML Sitemap](https://saskshioraagnic-zkvy.vercel.app/sitemap.xml): Canonical URL index for all Sakshi Organic products and category pages.
+- [Crawler Policy (robots.txt)](https://saskshioraagnic-zkvy.vercel.app/robots.txt): Crawler rules for OAI-SearchBot, Googlebot, Bingbot, PerplexityBot, and GPTBot.

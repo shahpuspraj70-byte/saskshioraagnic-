@@ -757,5 +757,70 @@ test('AI Product Discovery & Smart Discovery: Schema.org Product/WebSite/Organiz
   }
 });
 
+test('Agent Discoverability: llms.txt follows llmstxt.org recommendations and .well-known/ard.json conforms to ARD v0.91 schema', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { generateLlmsTxt, generateArdManifest, DEFAULT_SITE_URL } = await import('./commerce.ts');
+  const { SEED_PRODUCTS } = await import('../data/seedData.ts');
+
+  const llmsDisk = fs.readFileSync(path.join(process.cwd(), 'public', 'llms.txt'), 'utf-8');
+  const llmsGen = generateLlmsTxt(SEED_PRODUCTS, DEFAULT_SITE_URL, false);
+  assert.equal(llmsDisk, llmsGen);
+
+  const lines = llmsDisk.split('\n');
+  assert.ok(lines[0].startsWith('# '), 'llms.txt must start with an H1 heading');
+  assert.ok(
+    lines.some((l) => l.startsWith('> ')),
+    'llms.txt must include a blockquote summary'
+  );
+
+  // Every non-empty line inside any H2 section must be a valid Markdown link list item: - [Name](url): description
+  let insideH2 = false;
+  let linkCount = 0;
+  for (const line of lines) {
+    if (line.startsWith('## ')) {
+      insideH2 = true;
+      continue;
+    }
+    if (insideH2 && line.trim().length > 0) {
+      assert.match(
+        line,
+        /^- \[[^\]]+\]\(https?:\/\/[^)]+\)(?:: .+)?$/,
+        `H2 section line must be a valid llmstxt.org Markdown link item: ${line}`
+      );
+      linkCount++;
+    }
+  }
+  assert.ok(linkCount >= 15, `Expected at least 15 Markdown links in llms.txt, got ${linkCount}`);
+
+  // Validate ARD v0.91 manifest on disk and from generator
+  const ardDiskRaw = fs.readFileSync(
+    path.join(process.cwd(), 'public', '.well-known', 'ard.json'),
+    'utf-8'
+  );
+  const ardDisk = JSON.parse(ardDiskRaw);
+  const ardGen = generateArdManifest(DEFAULT_SITE_URL);
+  assert.deepEqual(ardDisk, ardGen);
+  assert.equal(ardDisk.specVersion, '0.91');
+  assert.ok(Array.isArray(ardDisk.entries) && ardDisk.entries.length >= 1);
+
+  for (const entry of ardDisk.entries) {
+    assert.match(
+      entry.identifier,
+      /^urn:air:saskshioraagnic-zkvy\.vercel\.app:[a-z0-9_-]+:[a-z0-9_-]+$/
+    );
+    assert.ok(typeof entry.displayName === 'string' && entry.displayName.length > 3);
+    assert.ok(typeof entry.type === 'string' && entry.type.includes('/'));
+    assert.ok(typeof entry.url === 'string' && entry.url.startsWith('https://'));
+    assert.equal('data' in entry, false, 'ARD entry must not define both url and data');
+    assert.ok(
+      Array.isArray(entry.representativeQueries) &&
+        entry.representativeQueries.length >= 2 &&
+        entry.representativeQueries.length <= 5
+    );
+  }
+});
+
+
 
 

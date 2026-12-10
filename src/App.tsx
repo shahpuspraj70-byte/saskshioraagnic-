@@ -875,6 +875,8 @@ export default function App() {
                   <button
                     key={catCard.title}
                     type="button"
+                    aria-label={`${catCard.title} (${catCard.count}) — ${catCard.subtitle}`}
+                    aria-pressed={catCard.filter !== 'BUNDLE_SCROLL' ? isActive : undefined}
                     onClick={() => {
                       if (catCard.filter === 'BUNDLE_SCROLL') {
                         document
@@ -893,18 +895,19 @@ export default function App() {
                         : 'bg-[#F7F4EB] hover:bg-[#EFECE1] text-[#1E2418] border-stone-200/90'
                     }`}
                   >
-                    <div className="w-full aspect-4/3 rounded-xl overflow-hidden bg-white mb-2 border border-stone-200/60">
+                    <span className="block w-full aspect-4/3 rounded-xl overflow-hidden bg-white mb-2 border border-stone-200/60">
                       <img
                         src={catCard.img}
-                        alt={`Sakshi Organic ${catCard.title} — ${catCard.subtitle}`}
+                        alt=""
+                        aria-hidden="true"
                         width={200}
                         height={150}
                         loading="lazy"
                         decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                    </div>
-                    <div>
+                    </span>
+                    <span className="block">
                       <span
                         className={`inline-block text-[10px] font-bold uppercase tracking-wider ${
                           isActive ? 'text-amber-200' : 'text-[#4E6E28]'
@@ -912,17 +915,17 @@ export default function App() {
                       >
                         {catCard.count}
                       </span>
-                      <h3 className="font-serif font-bold text-sm sm:text-base leading-snug">
+                      <span className="block font-serif font-bold text-sm sm:text-base leading-snug">
                         {catCard.title}
-                      </h3>
-                      <p
-                        className={`text-[11px] mt-0.5 leading-tight ${
+                      </span>
+                      <span
+                        className={`block text-[11px] mt-0.5 leading-tight ${
                           isActive ? 'text-white/85' : 'text-stone-600'
                         }`}
                       >
                         {catCard.subtitle}
-                      </p>
-                    </div>
+                      </span>
+                    </span>
                   </button>
                 );
               })}
@@ -1379,12 +1382,14 @@ export default function App() {
                   >
                     <button
                       type="button"
+                      aria-label={`View image and details for ${herb.name}`}
                       onClick={() => handleOpenProduct(herb)}
                       className="shrink-0 focus:outline-none"
                     >
                       <img
                         src={getThumbnailWebpUrl(herb.packImage)}
-                        alt={getDescriptiveProductAlt(herb, 'pack')}
+                        alt=""
+                        aria-hidden="true"
                         width={84}
                         height={84}
                         loading="lazy"
@@ -1410,6 +1415,7 @@ export default function App() {
                       <div className="pt-1 flex items-center gap-2">
                         <button
                           type="button"
+                          aria-label={`Add ${herb.name} 100g Pack to cart for Rs. ${herb.salePrice}`}
                           onClick={() =>
                             addToCart(herb, herb.shades[0], '100g Pack', 1)
                           }
@@ -1419,6 +1425,7 @@ export default function App() {
                         </button>
                         <button
                           type="button"
+                          aria-label={`View details for ${herb.name}`}
                           onClick={() => handleOpenProduct(herb)}
                           className="px-2.5 py-1.5 rounded-lg bg-[#F7F4EB] hover:bg-stone-200 text-[#1E2418] text-[11px] font-semibold transition-colors"
                         >
@@ -1453,25 +1460,27 @@ export default function App() {
                     <button
                       key={rv.id}
                       type="button"
+                      aria-label={`Reopen ${rv.name} (Rs. ${rv.salePrice})`}
                       onClick={() => handleOpenProduct(rv)}
                       className="bg-white hover:bg-stone-50 p-2.5 rounded-xl border border-stone-200 text-left flex items-center gap-2.5 transition-colors"
                     >
                       <img
                         src={getThumbnailWebpUrl(rv.packImage)}
-                        alt={getDescriptiveProductAlt(rv, 'pack')}
+                        alt=""
+                        aria-hidden="true"
                         width={44}
                         height={44}
                         loading="lazy"
                         className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F7F4EB]"
                       />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-[#1E2418] line-clamp-2 leading-tight">
+                      <span className="min-w-0 flex-1 block">
+                        <span className="block text-xs font-bold text-[#1E2418] line-clamp-2 leading-tight">
                           {rv.name}
-                        </p>
-                        <p className="text-[11px] font-extrabold text-[#4E6E28] mt-0.5 tabular-nums">
+                        </span>
+                        <span className="block text-[11px] font-extrabold text-[#4E6E28] mt-0.5 tabular-nums">
                           Rs. {rv.salePrice}
-                        </p>
-                      </div>
+                        </span>
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -1518,6 +1527,10 @@ export default function App() {
                           <button
                             key={item.id}
                             type="button"
+                            aria-pressed={active}
+                            aria-label={`${item.name} — 400g Family Pack, Rs. ${price400} (${
+                              active ? 'Selected for Bundle' : 'Select 400g Pack'
+                            })`}
                             onClick={() => {
                               setBundleMehendiSlug(item.slug);
                               setBundleFeedback(null);
@@ -1534,17 +1547,18 @@ export default function App() {
                               height={60}
                               loading="lazy"
                               decoding="async"
-                              alt={getDescriptiveProductAlt(item, 'pack')}
+                              alt=""
+                              aria-hidden="true"
                               referrerPolicy="no-referrer"
                               className="w-15 h-15 rounded-xl object-cover shrink-0 border border-stone-200"
                             />
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs font-bold text-[#1E2418] leading-snug">
+                            <span className="min-w-0 flex-1 block">
+                              <span className="block text-xs font-bold text-[#1E2418] leading-snug">
                                 {item.name}
-                              </p>
-                              <p className="text-[11px] text-stone-500 mt-0.5">
+                              </span>
+                              <span className="block text-[11px] text-stone-500 mt-0.5">
                                 400g Family Pack · Rs. {price400}
-                              </p>
+                              </span>
                               <span
                                 className={`inline-block mt-1 text-[10px] font-bold uppercase tracking-wider ${
                                   active ? 'text-[#4E6E28]' : 'text-stone-400'
@@ -1552,7 +1566,7 @@ export default function App() {
                               >
                                 {active ? '✓ Selected for Bundle' : 'Select 400g Pack'}
                               </span>
-                            </div>
+                            </span>
                           </button>
                         );
                       })}
@@ -1567,10 +1581,17 @@ export default function App() {
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                       {herbOptions.map((herb) => {
                         const isPicked = bundleHerbSlugs.includes(herb.slug);
+                        const shortHerbName = herb.name
+                          .replace('Sakshi Pure ', '')
+                          .replace(' (100g)', '');
                         return (
                           <button
                             key={herb.id}
                             type="button"
+                            aria-pressed={isPicked}
+                            aria-label={`${shortHerbName} — 100g Pack, Rs. ${herb.salePrice} (${
+                              isPicked ? 'Selected for Bundle' : 'Select for Bundle'
+                            })`}
                             onClick={() => handleToggleBundleHerb(herb.slug)}
                             className={`p-2.5 sm:p-3 rounded-2xl border text-left flex items-center gap-2.5 transition-all ${
                               isPicked
@@ -1584,18 +1605,19 @@ export default function App() {
                               height={44}
                               loading="lazy"
                               decoding="async"
-                              alt={getDescriptiveProductAlt(herb, 'pack')}
+                              alt=""
+                              aria-hidden="true"
                               referrerPolicy="no-referrer"
                               className="w-11 h-11 rounded-lg object-cover shrink-0 border border-stone-200"
                             />
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs font-bold text-[#1E2418] leading-tight">
-                                {herb.name.replace('Sakshi Pure ', '').replace(' (100g)', '')}
-                              </p>
-                              <p className="text-[11px] text-[#4E6E28] font-bold tabular-nums mt-0.5">
+                            <span className="min-w-0 flex-1 block">
+                              <span className="block text-xs font-bold text-[#1E2418] leading-tight">
+                                {shortHerbName}
+                              </span>
+                              <span className="block text-[11px] text-[#4E6E28] font-bold tabular-nums mt-0.5">
                                 100g · Rs. {herb.salePrice}
-                              </p>
-                            </div>
+                              </span>
+                            </span>
                           </button>
                         );
                       })}
@@ -1984,12 +2006,14 @@ export default function App() {
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3">
                           <div
+                            role="img"
                             aria-label={`${rev.rating} out of 5 stars`}
                             className="flex items-center gap-1 text-amber-500"
                           >
                             {[...Array(rev.rating || 5)].map((_, idx) => (
                               <Star
                                 key={idx}
+                                aria-hidden="true"
                                 className="w-4 h-4 fill-amber-400 text-amber-400"
                               />
                             ))}
@@ -2473,10 +2497,7 @@ export default function App() {
               <span>100% Secure Nepal Payment Gateways:</span>
             </span>
 
-            <div
-              aria-label="eSewa Digital Wallet"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80"
-            >
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80">
               <svg
                 viewBox="0 0 32 32"
                 className="w-5 h-5 shrink-0"
@@ -2493,10 +2514,7 @@ export default function App() {
               </span>
             </div>
 
-            <div
-              aria-label="Khalti Digital Wallet"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80"
-            >
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80">
               <svg
                 viewBox="0 0 32 32"
                 className="w-5 h-5 shrink-0"
@@ -2514,10 +2532,7 @@ export default function App() {
               </span>
             </div>
 
-            <div
-              aria-label="Fonepay QR Nepal"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80"
-            >
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80">
               <svg
                 viewBox="0 0 32 32"
                 className="w-5 h-5 shrink-0"
@@ -2534,10 +2549,7 @@ export default function App() {
               </span>
             </div>
 
-            <div
-              aria-label="connectIPS Direct Bank Transfer"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80"
-            >
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white shadow-xs border border-white/80">
               <svg
                 viewBox="0 0 32 32"
                 className="w-5 h-5 shrink-0"
@@ -2555,10 +2567,7 @@ export default function App() {
               </span>
             </div>
 
-            <div
-              aria-label="Cash on Delivery across Nepal"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-950 shadow-xs border border-amber-200"
-            >
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-950 shadow-xs border border-amber-200">
               <svg
                 viewBox="0 0 32 32"
                 className="w-5 h-5 shrink-0"

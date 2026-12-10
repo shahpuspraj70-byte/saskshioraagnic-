@@ -17,6 +17,7 @@ import {
   formatGeoMapUrl,
   generateRobotsTxt,
   generateLlmsTxt,
+  generateArdManifest,
   generateSitemapXml,
   generateStoreJsonLd,
   DEFAULT_SITE_URL,
@@ -295,12 +296,37 @@ const db = loadDatabase();
 function syncStaticSeoFiles() {
   try {
     const publicDir = path.join(process.cwd(), 'public');
+    const wellKnownDir = path.join(publicDir, '.well-known');
+    const publicApiDir = path.join(publicDir, 'api');
     fs.mkdirSync(publicDir, { recursive: true });
+    fs.mkdirSync(wellKnownDir, { recursive: true });
+    fs.mkdirSync(publicApiDir, { recursive: true });
     const siteUrl = DEFAULT_SITE_URL;
     fs.writeFileSync(path.join(publicDir, 'robots.txt'), generateRobotsTxt(siteUrl), 'utf-8');
     fs.writeFileSync(path.join(publicDir, 'llms.txt'), generateLlmsTxt(db.products, siteUrl, false), 'utf-8');
     fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), generateLlmsTxt(db.products, siteUrl, true), 'utf-8');
     fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), generateSitemapXml(db.products, siteUrl), 'utf-8');
+
+    const ardJson = JSON.stringify(generateArdManifest(siteUrl), null, 2);
+    fs.writeFileSync(path.join(wellKnownDir, 'ard.json'), ardJson, 'utf-8');
+    fs.writeFileSync(path.join(wellKnownDir, 'ai-catalog.json'), ardJson, 'utf-8');
+
+    const aiCatalogPayload = JSON.stringify(
+      {
+        brand: 'Sakshi Mehendi®',
+        tagline: 'No.1 Organic & Herbal Mehendi Brand in Nepal Since 2006',
+        currency: 'NPR',
+        country: 'Nepal',
+        aiCrawlerPolicy:
+          'OPEN_ALLOW_ALL_LLMS (ChatGPT, DeepSeek, Kimi, Claude, Perplexity, Gemini, Google, Bing)',
+        products: db.products,
+        reviews: db.reviews,
+        schemaOrgJsonLd: generateStoreJsonLd(db.products, db.reviews, siteUrl),
+      },
+      null,
+      2
+    );
+    fs.writeFileSync(path.join(publicApiDir, 'ai-catalog.json'), aiCatalogPayload, 'utf-8');
   } catch (err) {
     console.error('Failed to write static SEO files:', err);
   }
@@ -335,6 +361,12 @@ async function startServer() {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.send(generateLlmsTxt(db.products, DEFAULT_SITE_URL, true));
+  });
+
+  app.get(['/.well-known/ard.json', '/.well-known/ai-catalog.json'], (_req, res) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.json(generateArdManifest(DEFAULT_SITE_URL));
   });
 
   app.get('/sitemap.xml', (_req, res) => {
